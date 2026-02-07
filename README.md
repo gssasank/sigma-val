@@ -4,6 +4,8 @@ A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated su
 
 > **🎯 Why This Matters**: As LLMs become ubiquitous for summarizing legal documents, medical records, and research papers, **faithfulness** (factual accuracy) becomes paramount. This benchmark provides a rigorous, multi-faceted evaluation framework to measure whether AI summaries are trustworthy, not just fluent.
 
+<img width="1359" height="727" alt="image" src="https://github.com/user-attachments/assets/b24296fd-0042-4c01-877d-f4862572195e" />
+
 ---
 
 ## What This Project Does
