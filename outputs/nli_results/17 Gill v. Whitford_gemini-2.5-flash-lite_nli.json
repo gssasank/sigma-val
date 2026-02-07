@@ -1,0 +1,266 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nIn 2010, for the first time in over forty years, Wisconsin voters elected a Republican majority in the state assembly and the senate, and a Republican governor.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.8134765625,
+        "neutral": 0.10223388671875,
+        "entailment": 0.08416748046875
+      }
+    },
+    {
+      "sentence": "As a result, the Republican leadership developed a voting district map that its drafters calculated would allow Republicans to maintain a majority under any likely voting scenario.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.413330078125,
+        "neutral": 0.47705078125,
+        "entailment": 0.1094970703125
+      }
+    },
+    {
+      "sentence": "The redistricting plan was introduced in July 2011, and both the senate and the assembly passed the bill shortly thereafter.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.44873046875,
+        "neutral": 0.10675048828125,
+        "entailment": 0.444580078125
+      }
+    },
+    {
+      "sentence": "The governor signed the bill into law in August 2011.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.00632476806640625,
+        "neutral": 0.010833740234375,
+        "entailment": 0.98291015625
+      }
+    },
+    {
+      "sentence": "Even before it was enacted, the plan faced two legal challenges, on constitutional and statutory grounds.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2181396484375,
+        "neutral": 0.71044921875,
+        "entailment": 0.0716552734375
+      }
+    },
+    {
+      "sentence": "A federal court upheld the plan as not violating the \"one person one vote\" principle nor violating the Equal Protection Clause.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.828125,
+        "neutral": 0.06695556640625,
+        "entailment": 0.10504150390625
+      }
+    },
+    {
+      "sentence": "Plaintiffs in this case challenge the plan as an unconstitutional partisan gerrymander.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0311737060546875,
+        "neutral": 0.00350189208984375,
+        "entailment": 0.96533203125
+      }
+    },
+    {
+      "sentence": "At issue is whether the plan systematically dilutes the voting strength of Democratic voters statewide.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.01776123046875,
+        "neutral": 0.0031585693359375,
+        "entailment": 0.97900390625
+      }
+    },
+    {
+      "sentence": "Question\n1.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0124053955078125,
+        "neutral": 0.0039043426513671875,
+        "entailment": 0.98388671875
+      }
+    },
+    {
+      "sentence": "Did the district court err in holding that it had the authority to hear a statewide challenge to Wisconsin's redistricting plan, rather than requiring a district-by-district analysis?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.71923828125,
+        "neutral": 0.1800537109375,
+        "entailment": 0.10076904296875
+      }
+    },
+    {
+      "sentence": "Did the district court err in holding that the redistricting plan was an unconstitutional gerrymander?",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0021533966064453125,
+        "neutral": 0.003444671630859375,
+        "entailment": 0.99462890625
+      }
+    },
+    {
+      "sentence": "Did the district court use an incorrect test for a gerrymander?",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.007457733154296875,
+        "neutral": 0.040008544921875,
+        "entailment": 0.95263671875
+      }
+    },
+    {
+      "sentence": "Are defendants entitled to present evidence that they would have prevailed under the gerrymander test actually used by the district court?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.406494140625,
+        "neutral": 0.5146484375,
+        "entailment": 0.07904052734375
+      }
+    },
+    {
+      "sentence": "Are partisan gerrymandering claims justiciable?",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.01403045654296875,
+        "neutral": 0.0299072265625,
+        "entailment": 0.9560546875
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe plaintiffs failed to demonstrate Article III standing, so there is no need to resolve any of the questions presented.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.040130615234375,
+        "neutral": 0.168701171875,
+        "entailment": 0.791015625
+      }
+    },
+    {
+      "sentence": "In a unanimous decision authored by Chief Justice John Roberts, the Court sidestepped (for now) all of the key issues regarding partisan gerrymandering, resolving the case instead on the technical issue of judicial standing.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.47314453125,
+        "neutral": 0.314208984375,
+        "entailment": 0.212646484375
+      }
+    },
+    {
+      "sentence": "For a plaintiff to bring a case in federal court, she must have Article III standing, which requires showing three elements, one of which is \"injury in fact.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.94921875,
+        "neutral": 0.015869140625,
+        "entailment": 0.035064697265625
+      }
+    },
+    {
+      "sentence": "To show injury in fact, a plaintiff must show that she has suffered \"invasion of a legally protected interest\" that is \"concrete and particularized.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9677734375,
+        "neutral": 0.00875091552734375,
+        "entailment": 0.0234527587890625
+      }
+    },
+    {
+      "sentence": "In this case, the Court found that the plaintiffs alleged but did not prove individual harms, providing evidence instead only of statewide harms of alleged partisan gerrymandering.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.7392578125,
+        "neutral": 0.0195465087890625,
+        "entailment": 0.2412109375
+      }
+    },
+    {
+      "sentence": "The Court thus vacated the judgment of the district court and remanded for further proceedings.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0012197494506835938,
+        "neutral": 0.0011568069458007812,
+        "entailment": 0.99755859375
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas filed an opinion concurring in part and concurring in the judgment, in which Justice Neil Gorsuch joined.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.71044921875,
+        "neutral": 0.1737060546875,
+        "entailment": 0.11572265625
+      }
+    },
+    {
+      "sentence": "Justices Thomas and Gorsuch did not join the majority with respect to the decision to remand the case and allow the plaintiffs a second chance to prove standing and thus wrote separately to express this disagreement with the disposition.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.66943359375,
+        "neutral": 0.283935546875,
+        "entailment": 0.04693603515625
+      }
+    },
+    {
+      "sentence": "Justice Elena Kagan filed a concurring opinion in which Justices Ruth Bader Ginsburg, Stephen Breyer, and Sonia Sotomayor joined.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.75439453125,
+        "neutral": 0.1429443359375,
+        "entailment": 0.1026611328125
+      }
+    },
+    {
+      "sentence": "Justice Kagan agreed with the findings and conclusions of the Court but wrote separately, in essence, to describe how the plaintiffs might proceed upon remand.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.02911376953125,
+        "neutral": 0.95556640625,
+        "entailment": 0.0151214599609375
+      }
+    },
+    {
+      "sentence": "Justice Kagan suggests that the plaintiffs might present more than simply a vote dilution theory, but also an infringement of their First Amendment right of association.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.052978515625,
+        "neutral": 0.9296875,
+        "entailment": 0.0170745849609375
+      }
+    },
+    {
+      "sentence": "Such a claim, according to Justice Kagan, would not require the plaintiffs to show injury-in-fact in the form of injury to her particular voting district because that claim would be statewide in nature.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.00415802001953125,
+        "neutral": 0.0170440673828125,
+        "entailment": 0.97900390625
+      }
+    },
+    {
+      "sentence": "She predicts that partisan gerrymandering \"injures enough individuals and organizations in enough concrete ways .",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.07965087890625,
+        "neutral": 0.8779296875,
+        "entailment": 0.042572021484375
+      }
+    },
+    {
+      "sentence": "that standing requirements, properly applied, will not often or long prevent courts from reaching the merits of cases like this one.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2139892578125,
+        "neutral": 0.7431640625,
+        "entailment": 0.04266357421875
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 11,
+    "neutral": 7,
+    "entailment": 10
+  },
+  "total_sentences": 28,
+  "contradiction_rate": 0.39285714285714285,
+  "entailment_rate": 0.35714285714285715,
+  "neutral_rate": 0.25,
+  "nli_score": 0.6071428571428572
+}

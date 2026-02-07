@@ -14,8 +14,8 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.98291015625,
-        "neutral": 0.01500701904296875,
-        "entailment": 0.002079010009765625
+        "neutral": 0.01513671875,
+        "entailment": 0.0020885467529296875
       }
     },
     {
@@ -23,26 +23,26 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.986328125,
-        "neutral": 0.01161956787109375,
-        "entailment": 0.0021495819091796875
+        "neutral": 0.0116424560546875,
+        "entailment": 0.00214385986328125
       }
     },
     {
       "sentence": "She filed a discrimination charge with the Missouri Commission on Human Rights against the City of St. Louis and Captain Deeba, later filing an action in Missouri state court alleging Title VII violations.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.94384765625,
-        "neutral": 0.052215576171875,
-        "entailment": 0.003910064697265625
+        "contradiction": 0.9443359375,
+        "neutral": 0.05181884765625,
+        "entailment": 0.0039043426513671875
       }
     },
     {
       "sentence": "The case was removed to federal court, where the district court granted summary judgment against her Title VII claims and dismissed her state law claims.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9755859375,
-        "neutral": 0.01568603515625,
-        "entailment": 0.0089569091796875
+        "contradiction": 0.97509765625,
+        "neutral": 0.015716552734375,
+        "entailment": 0.00897216796875
       }
     },
     {
@@ -50,8 +50,8 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.9814453125,
-        "neutral": 0.010711669921875,
-        "entailment": 0.007808685302734375
+        "neutral": 0.0107574462890625,
+        "entailment": 0.0078125
       }
     },
     {
@@ -68,7 +68,7 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.98095703125,
-        "neutral": 0.01506805419921875,
+        "neutral": 0.01512908935546875,
         "entailment": 0.0038776397705078125
       }
     },
@@ -77,7 +77,7 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.96923828125,
-        "neutral": 0.0273284912109375,
+        "neutral": 0.0273590087890625,
         "entailment": 0.003284454345703125
       }
     },
@@ -87,7 +87,7 @@
       "probabilities": {
         "contradiction": 0.99462890625,
         "neutral": 0.00231170654296875,
-        "entailment": 0.003009796142578125
+        "entailment": 0.0030059814453125
       }
     },
     {
@@ -95,8 +95,8 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.99609375,
-        "neutral": 0.0027599334716796875,
-        "entailment": 0.0011110305786132812
+        "neutral": 0.002765655517578125,
+        "entailment": 0.0011081695556640625
       }
     },
     {
@@ -104,8 +104,8 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.9951171875,
-        "neutral": 0.0034656524658203125,
-        "entailment": 0.0012645721435546875
+        "neutral": 0.0034885406494140625,
+        "entailment": 0.001270294189453125
       }
     },
     {
@@ -113,35 +113,35 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.94970703125,
-        "neutral": 0.048309326171875,
-        "entailment": 0.00200653076171875
+        "neutral": 0.048248291015625,
+        "entailment": 0.002010345458984375
       }
     },
     {
       "sentence": "Justice Clarence Thomas authored an opinion concurring in the judgment suggesting that the majority misinterpreted the opinion by the U.S. Court of Appeals for the Eighth Circuit, below.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.93603515625,
-        "neutral": 0.0594482421875,
-        "entailment": 0.0046844482421875
+        "contradiction": 0.935546875,
+        "neutral": 0.05963134765625,
+        "entailment": 0.004695892333984375
       }
     },
     {
       "sentence": "Justice Thomas argued that the appeals court\u2019s language requiring \u201ca tangible change in working conditions that produces a material employment disadvantage\u201d is not a heightened-harm requirement.",
       "label": "neutral",
       "probabilities": {
-        "contradiction": 0.25048828125,
-        "neutral": 0.73974609375,
-        "entailment": 0.00968170166015625
+        "contradiction": 0.250244140625,
+        "neutral": 0.740234375,
+        "entailment": 0.00965118408203125
       }
     },
     {
       "sentence": "Justice Samuel Alito authored an opinion concurring in the judgment criticizing the majority for failing to clarify the degree of harm required under Title VII, arguing that there is \u201clittle if any substantive difference between the terminology the Court approves and the terminology it doesn\u2019t like.\u201d\n\nJustice Brett Kavanaugh authored an opinion concurring in the judgment, arguing that while he agrees with the majority in rejecting the \u201csignificant employment disadvantage\u201d requirement, he disagrees with its new standard requiring \u201csome harm.\u201d Justice Kavanaugh provided an example of a situation that clearly violates Title VII but may not satisfy the majority\u2019s \u201csome harm\u201d requirement: \u201cWe are transferring you to the Cincinnati office because you are black.",
       "label": "neutral",
       "probabilities": {
-        "contradiction": 0.038726806640625,
-        "neutral": 0.9541015625,
-        "entailment": 0.006954193115234375
+        "contradiction": 0.03857421875,
+        "neutral": 0.95458984375,
+        "entailment": 0.006927490234375
       }
     },
     {
@@ -149,8 +149,8 @@
       "label": "contradiction",
       "probabilities": {
         "contradiction": 0.970703125,
-        "neutral": 0.0252685546875,
-        "entailment": 0.00394439697265625
+        "neutral": 0.025177001953125,
+        "entailment": 0.003936767578125
       }
     }
   ],

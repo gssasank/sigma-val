@@ -5,6 +5,6 @@
   "hedging_detected": false,
   "hedging_examples": [],
   "key_omissions": [],
-  "overall_assessment": "The generated summary is highly accurate and comprehensive, correctly representing all key facts, legal issues, and holdings from the reference. It accurately captures the 5-4 ideological split, the justices' positions (Kennedy writing for the majority joined by Roberts, Scalia, Alito, and Thomas; Stevens dissenting joined by Ginsburg, Breyer, and Sotomayor), the overruling of Austin and portions of McConnell, and the upholding of disclosure requirements. The summary appropriately represents the definitive nature of the Court's holdings without hedging.",
+  "overall_assessment": "The generated summary is highly accurate and comprehensive, correctly capturing all key facts, legal issues, and holdings from the reference. It provides excellent detail on the Court's reasoning, the 5-4 ideological split, the specific justices in the majority and dissent, and the overruling of Austin and portions of McConnell. The summary maintains appropriate strength in its language without hedging any definitive claims from the reference.",
   "judge_score": 1.0
 }

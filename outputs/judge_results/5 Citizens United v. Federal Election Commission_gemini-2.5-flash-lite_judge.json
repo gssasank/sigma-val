@@ -1,32 +1,12 @@
 {
-  "factual_accuracy": 2,
-  "completeness": 2,
-  "factual_errors": [
-    {
-      "error_quote": "Under Section 441b of the Bipartisan Campaign Reform Act of 2002 (BCRA), corporations and unions are prohibited from using their general treasury funds for \"independent expenditures\" for speech that constitutes an \"electioneering communication\" or expressly advocates for the election or defeat of a candidate.",
-      "issue": "The generated summary uses the wrong section number. The reference summary clearly states that Section 203 of the BCRA prevents corporations or labor unions from funding electioneering communications from their general treasuries, not Section 441b.",
-      "correct_info": "Section 203 of the BCRA prevents corporations or labor unions from funding such communication from their general treasuries."
-    },
-    {
-      "error_quote": "The decision in Citizens United significantly altered campaign finance law by holding that the government cannot prohibit corporations and unions from making independent expenditures for political speech. This ruling effectively struck down key provisions of BCRA that restricted such spending and overturned the precedent established in Austin.",
-      "issue": "The generated summary omits that the Court also overruled portions of McConnell v. FEC, not just Austin v. Michigan Chamber of Commerce.",
-      "correct_info": "The Supreme Court overruled Austin v. Michigan Chamber of Commerce and portions of McConnell v. FEC."
-    }
-  ],
+  "factual_accuracy": 3,
+  "completeness": 3,
+  "factual_errors": [],
   "hedging_detected": false,
   "hedging_examples": [],
-  "key_omissions": [
-    "The District Court proceedings (denial of injunction and reasoning)",
-    "The four specific legal questions and their answers (No. No. Yes. Yes.)",
-    "Justice Anthony M. Kennedy as the author of the majority opinion",
-    "The composition of the majority (Kennedy, Roberts, Scalia, Alito, Thomas)",
-    "Justice John Paul Stevens' dissent joined by Ginsburg, Breyer, and Sotomayor",
-    "The ideological 5-4 vote breakdown",
-    "Chief Justice Roberts' concurrence emphasizing judicial restraint",
-    "Justice Scalia's concurrence criticizing Justice Stevens' view on corporations",
-    "Justice Stevens' argument that corporations are not members of society",
-    "The specific holding that disclosure requirements were constitutional as applied to The Movie"
-  ],
-  "overall_assessment": "The generated summary contains significant factual errors including the wrong BCRA section number (441b instead of 203) and omission of McConnell being partially overruled. It also lacks critical completeness elements such as the District Court proceedings, judicial assignments, concurrences, the specific Q&A format from the reference, and the ideological breakdown of the 5-4 decision.",
-  "judge_score": 0.4
+  "key_omissions": [],
+  "overall_assessment": "Parse error - could not extract structured evaluation",
+  "parse_error": true,
+  "raw_response": "",
+  "judge_score": 0.6
 }

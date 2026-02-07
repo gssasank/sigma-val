@@ -3,23 +3,25 @@
   "completeness": 1,
   "factual_errors": [
     {
-      "error_quote": "The entire generated summary is garbled text containing fragments like 'at at the the at at its to the its at at and its at at at at its the its its' and numerous '(sic)', '(citation omitted)', '(1)', '(a)', '(b)', '(c)' markers throughout",
-      "issue": "The generated summary is completely unreadable and contains no coherent information about the case. It appears to be corrupted or improperly generated text that fails to convey any facts, parties, legal issues, or holdings.",
-      "correct_info": "The reference summary contains clear, coherent information about: (1) Alabama's 2021 redistricting plan after the 2020 census, (2) the challenge alleging Section 2 VRA violations due to packing Black voters, (3) the district court's preliminary injunction, (4) the Supreme Court's 5-4 decision to freeze the injunction, (5) the Gingles three-part framework for Section 2 analysis, (6) Chief Justice Roberts' majority opinion, (7) Justice Kavanaugh's concurrence, (8) Justice Thomas' dissent (joined by Gorsuch, partially by Barrett and Alito), and (9) Justice Alito's dissent (joined by Gorsuch)."
+      "error_quote": "The entire generated summary is garbled text containing fragments like '(sic)', '(citation omitted)', incomplete sentences, and incoherent legal terminology without proper context or structure.",
+      "issue": "The generated summary is completely incoherent and unreadable. It contains no coherent information about the case facts, parties, legal issues, or holdings. The text appears to be corrupted or improperly generated output.",
+      "correct_info": "The reference summary clearly states: After the 2020 census, Alabama created a redistricting plan for its seven U.S. House seats. One district is majority-Black. Challengers argued the map illegally packed Black voters into one district while dividing others, violating Section 2 VRA. The district court agreed and granted a preliminary injunction. The Supreme Court froze it 5-4 pending merits. The Court ultimately held the map likely violates Section 2 VRA under the Gingles framework."
     }
   ],
   "hedging_detected": false,
   "hedging_examples": [],
   "key_omissions": [
     "Complete absence of case facts about Alabama's 2021 redistricting plan",
-    "Complete absence of information about the Voting Rights Act Section 2 challenge",
-    "Complete absence of the Gingles three-part framework",
-    "Complete absence of information about Chief Justice Roberts' majority opinion",
-    "Complete absence of information about Justice Kavanaugh's concurrence",
-    "Complete absence of information about Justice Thomas' dissent",
-    "Complete absence of information about Justice Alito's dissent",
-    "Complete absence of the case question and conclusion"
+    "No mention of the Section 2 Voting Rights Act violation claim",
+    "No information about the district court's preliminary injunction",
+    "No mention of the Supreme Court's 5-4 decision to freeze the injunction",
+    "No description of the Thornburg v. Gingles three-part framework",
+    "No information about Chief Justice Roberts' majority opinion",
+    "No mention of Justice Kavanaugh's separate concurrence",
+    "No information about Justice Thomas' dissent (joined by Gorsuch fully, Barrett and Alito partially)",
+    "No mention of Justice Alito's separate dissent",
+    "No explanation of the proportionality issue raised in dissent"
   ],
-  "overall_assessment": "The generated summary is completely unreadable and contains no coherent information about the case. It consists entirely of garbled text with legal citation markers and fragments, making it impossible to evaluate for factual accuracy or completeness. This summary fails to convey any information about Alabama's redistricting case, the Voting Rights Act challenge, or the Supreme Court's decision.",
+  "overall_assessment": "The generated summary is completely unusable and appears to be corrupted or improperly generated text. It contains no coherent information about the Alabama redistricting case, making it impossible to evaluate for factual accuracy or completeness. The summary fails entirely to convey any of the key facts, legal issues, or holdings from the reference summary.",
   "judge_score": 0.2
 }

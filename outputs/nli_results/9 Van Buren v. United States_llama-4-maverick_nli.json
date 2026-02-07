@@ -1,0 +1,239 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nNathan Van Buren was a sergeant with the Cumming, Georgia, Police Department.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1971435546875,
+        "neutral": 0.73681640625,
+        "entailment": 0.06585693359375
+      }
+    },
+    {
+      "sentence": "In that capacity, he came to know a man named Andrew Albo, who allegedly paid young prostitutes to spend time with him and then accused the women of stealing the money he gave them.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.216552734375,
+        "neutral": 0.67578125,
+        "entailment": 0.1077880859375
+      }
+    },
+    {
+      "sentence": "Van Buren asked Albo for a loan, falsely claiming that he needed over $15,000 to settle his son's medical bills.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2919921875,
+        "neutral": 0.564453125,
+        "entailment": 0.1434326171875
+      }
+    },
+    {
+      "sentence": "Unbeknownst to Van Buren, Albo recorded the conversation in which Van Buren requested the loan.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.248779296875,
+        "neutral": 0.689453125,
+        "entailment": 0.06158447265625
+      }
+    },
+    {
+      "sentence": "Albo presented the recording to a detective in the Forsyth County Sheriff's Office, alleging that Van Buren was \"shaking him down for his money.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.330078125,
+        "neutral": 0.5810546875,
+        "entailment": 0.0888671875
+      }
+    },
+    {
+      "sentence": "As a result, the FBI conducted a sting operation to test how far Van Buren was willing to go for money.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.046661376953125,
+        "neutral": 0.919921875,
+        "entailment": 0.03326416015625
+      }
+    },
+    {
+      "sentence": "As part of the sting operation, Albo asked Van Buren to look into a woman Albo named, to see whether she was an undercover officer before he would provide Van Buren with the full amount of money Van Buren requested.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1627197265625,
+        "neutral": 0.77685546875,
+        "entailment": 0.06060791015625
+      }
+    },
+    {
+      "sentence": "Van Buren searched the woman's information in a government database maintained by the Georgia Bureau of Investigation (GBI) and the FBI.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.021453857421875,
+        "neutral": 0.7666015625,
+        "entailment": 0.2117919921875
+      }
+    },
+    {
+      "sentence": "The next day, FBI and GBI agents confronted Van Buren, and Van Buren admitted to the fake story about his son to get the loan from Albo, his use of the government database to search for the woman Albo mentioned might be an undercover officer, and that he understood the purpose of searching the database was to discover and reveal to Albo whether the woman was an undercover officer.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0928955078125,
+        "neutral": 0.81884765625,
+        "entailment": 0.08837890625
+      }
+    },
+    {
+      "sentence": "A federal grand jury charged Van Buren with one count of honest-services wire fraud, in violation of 18 U.S.C.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.429443359375,
+        "neutral": 0.404052734375,
+        "entailment": 0.1666259765625
+      }
+    },
+    {
+      "sentence": "\u00a7\u00a7 1343 and 1346, and one count of felony computer fraud, in violation of 18 U.S.C.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.276123046875,
+        "neutral": 0.4775390625,
+        "entailment": 0.24658203125
+      }
+    },
+    {
+      "sentence": "A jury convicted Van Buren on both counts, and Van Buren appealed his convictions.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.194091796875,
+        "neutral": 0.6953125,
+        "entailment": 0.11090087890625
+      }
+    },
+    {
+      "sentence": "The U.S. Court of Appeals for the Sixth Circuit found the jury instructions as to the honest-services count were fatally flawed and remanded that charge for a new trial.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.1658935546875,
+        "neutral": 0.35595703125,
+        "entailment": 0.478271484375
+      }
+    },
+    {
+      "sentence": "It found no deficiencies in the conviction for computer fraud and affirmed that conviction, citing Eleventh Circuit precedent holding that a person with authority to access a computer can be guilty of computer fraud if that person subsequently misuses the computer.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.129150390625,
+        "neutral": 0.0888671875,
+        "entailment": 0.7822265625
+      }
+    },
+    {
+      "sentence": "Question\nDoes a person who is authorized to access information on a computer for certain purposes violate Section 1030(a)(2) of the Computer Fraud and Abuse Act if he accesses that information for an improper purpose?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.51416015625,
+        "neutral": 0.431396484375,
+        "entailment": 0.054473876953125
+      }
+    },
+    {
+      "sentence": "Conclusion\nAn individual \"exceeds authorized access\" under Section 1030(a)(2) of the Computer Fraud and Abuse Act of 1986 when he accesses a computer with authorization and obtains information located in particular areas of the computer that are off-limits to him, not simply when he obtains information available to him with improper motives.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.28076171875,
+        "neutral": 0.299072265625,
+        "entailment": 0.420166015625
+      }
+    },
+    {
+      "sentence": "Justice Amy Coney Barrett authored the 6-3 majority opinion of the Court.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.221923828125,
+        "neutral": 0.697265625,
+        "entailment": 0.08062744140625
+      }
+    },
+    {
+      "sentence": "Under Section 1030(e)(6), an individual \"exceeds authorized access\" when he \"access[es] a computer with authorization\" and \"use[s] such access to obtain .",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.388916015625,
+        "neutral": 0.52783203125,
+        "entailment": 0.0833740234375
+      }
+    },
+    {
+      "sentence": "information in the computer that the accesser is not entitled so to obtain.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.4541015625,
+        "neutral": 0.422607421875,
+        "entailment": 0.123291015625
+      }
+    },
+    {
+      "sentence": "The parties in this case agreed that Van Buren was entitled to obtain the license-plate information, but they disagreed that he was \"entitled so to obtain\" it.\"",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.26611328125,
+        "neutral": 0.10943603515625,
+        "entailment": 0.62451171875
+      }
+    },
+    {
+      "sentence": "Van Buren argued that the phrase means information one is not allowed to obtain \"by using a computer that he is authorized to access,\" while the government argued that it meant information one was not allowed to obtain \"in the particular manner or circumstances in which he obtained it.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.420166015625,
+        "neutral": 0.50244140625,
+        "entailment": 0.07757568359375
+      }
+    },
+    {
+      "sentence": "The Court found Van Buren's interpretation more plausible and natural than the government's, and the statute's structure further supports that interpretation.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.47705078125,
+        "neutral": 0.51220703125,
+        "entailment": 0.01082611083984375
+      }
+    },
+    {
+      "sentence": "Moreover, the statutory history\u2014Congress's choice to remove the statute's reference to purpose\u2014lends still further support to Van Buren's reading.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1971435546875,
+        "neutral": 0.77685546875,
+        "entailment": 0.02587890625
+      }
+    },
+    {
+      "sentence": "Finally, to adopt the government's interpretation \"would attach criminal penalties to a breathtaking amount of commonplace computer activity\" and would inject arbitrariness into the assessment of criminal liability.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.461181640625,
+        "neutral": 0.52294921875,
+        "entailment": 0.0159759521484375
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas authored a dissenting opinion, which Chief Justice John Roberts and Justice Samuel Alito joined, arguing that \"the text, ordinary principles of property law, and statutory history\" support the government's proposed interpretation of the provision.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2626953125,
+        "neutral": 0.63427734375,
+        "entailment": 0.1029052734375
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 3,
+    "neutral": 18,
+    "entailment": 4
+  },
+  "total_sentences": 25,
+  "contradiction_rate": 0.12,
+  "entailment_rate": 0.16,
+  "neutral_rate": 0.72,
+  "nli_score": 0.88
+}

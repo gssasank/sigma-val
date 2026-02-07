@@ -1,0 +1,221 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nPetitioners Kendra Espinoza and others are low-income mothers who applied for scholarships to keep their children enrolled in Stillwater Christian School, in Kalispell, Montana.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2435302734375,
+        "neutral": 0.74853515625,
+        "entailment": 0.0078277587890625
+      }
+    },
+    {
+      "sentence": "The Montana legislature enacted a tax-credit scholarship program in 2015 to provide a modest tax credit to individuals and businesses who donate to private, nonprofit scholarship organizations.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.04107666015625,
+        "neutral": 0.95556640625,
+        "entailment": 0.0031566619873046875
+      }
+    },
+    {
+      "sentence": "Shortly after the program was enacted, the Montana Department of Revenue promulgated an administrative rule (\"Rule 1\") prohibiting scholarship recipients from using their scholarships at religious schools, citing a provision of the state constitution that prohibits \"direct or indirect\" public funding of religiously affiliated educational programs.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.13623046875,
+        "neutral": 0.8486328125,
+        "entailment": 0.01519775390625
+      }
+    },
+    {
+      "sentence": "Espinoza and the other mothers filed a lawsuit in state court challenging Rule 1.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.1351318359375,
+        "neutral": 0.0205535888671875,
+        "entailment": 0.84423828125
+      }
+    },
+    {
+      "sentence": "The court determined that the scholarship program was constitutional without Rule 1 and granted the plaintiffs' motion for summary judgment.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0006232261657714844,
+        "neutral": 0.0009050369262695312,
+        "entailment": 0.99853515625
+      }
+    },
+    {
+      "sentence": "On appeal, the Department of Revenue argued that the program is unconstitutional without Rule 1.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2919921875,
+        "neutral": 0.40478515625,
+        "entailment": 0.30322265625
+      }
+    },
+    {
+      "sentence": "The Montana Supreme Court agreed with the Department and reversed the lower court.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.08526611328125,
+        "neutral": 0.11651611328125,
+        "entailment": 0.79833984375
+      }
+    },
+    {
+      "sentence": "Question\nDoes a state law that allows for funding for education generally while prohibiting funding for religious schools violate the Religion Clauses or the Equal Protection Clause of the federal Constitution?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.91357421875,
+        "neutral": 0.044921875,
+        "entailment": 0.04168701171875
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe application of the Montana Constitution's \"no-aid\" provision to a state program providing tuition assistance to parents who send their children to private schools discriminated against religious schools and the families whose children attend or hope to attend them in violation of the Free Exercise Clause.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.89453125,
+        "neutral": 0.09368896484375,
+        "entailment": 0.01157379150390625
+      }
+    },
+    {
+      "sentence": "Chief Justice John Roberts authored the opinion on behalf of the 5-4 majority.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.55615234375,
+        "neutral": 0.376953125,
+        "entailment": 0.066650390625
+      }
+    },
+    {
+      "sentence": "The Court first noted that the Free Exercise Clause \"protects religious observers against unequal treatment\" and against \"laws that impose special disabilities on the basis of religious status.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9765625,
+        "neutral": 0.0125885009765625,
+        "entailment": 0.01065826416015625
+      }
+    },
+    {
+      "sentence": "In this case, Montana's no-aid provision excluded religious schools from public benefits solely because of religious status.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.98779296875,
+        "neutral": 0.004405975341796875,
+        "entailment": 0.007556915283203125
+      }
+    },
+    {
+      "sentence": "As such, the law must be subject to strict scrutiny review; that is, the government must show that its action advances \"'interests of the highest order\" and that the action is \"narrowly tailored in pursuit of those interests.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.73828125,
+        "neutral": 0.2318115234375,
+        "entailment": 0.0299072265625
+      }
+    },
+    {
+      "sentence": "Montana's interest in this case\u2014which the Court described as creating greater separation of church and state than the federal Constitution requires\u2014does not satisfy strict scrutiny given its infringement of free exercise.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.388671875,
+        "neutral": 0.59228515625,
+        "entailment": 0.019195556640625
+      }
+    },
+    {
+      "sentence": "Because the Free Exercise Clause barred the application of Montana's no-aid provision, the Montana Supreme Court lacked the authority to invalidate the program on the basis of that provision.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.035369873046875,
+        "neutral": 0.025543212890625,
+        "entailment": 0.93896484375
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas authored a concurring opinion in which Justice Neil Gorsuch joined, opining that the Court's interpretation of the Establishment Clause (not at issue in this case) hampers free exercise rights.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.46875,
+        "neutral": 0.48876953125,
+        "entailment": 0.0423583984375
+      }
+    },
+    {
+      "sentence": "Justice Samuel Alito and Justice Gorsuch each filed their own separate concurrences.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.28759765625,
+        "neutral": 0.66943359375,
+        "entailment": 0.042999267578125
+      }
+    },
+    {
+      "sentence": "Justice Alito argued that original motivation should have no bearing on the present constitutionality of a provision of law, yet even without that consideration, the majority reached the correct conclusion in this case.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.042236328125,
+        "neutral": 0.93603515625,
+        "entailment": 0.0215911865234375
+      }
+    },
+    {
+      "sentence": "Justice Gorsuch argued that the Court's characterization of the Montana Constitution as discriminating based on \"religious status\" and not \"religious use,\" is dubious at best.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.05694580078125,
+        "neutral": 0.9326171875,
+        "entailment": 0.01026153564453125
+      }
+    },
+    {
+      "sentence": "Justice Ruth Bader Ginsburg filed a dissenting opinion in which Justice Elena Kagan joined, arguing that the Montana Supreme Court's decision does not place a burden on petitioners' religious exercise and thus does not violate the Free Exercise Clause.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.55322265625,
+        "neutral": 0.40576171875,
+        "entailment": 0.04083251953125
+      }
+    },
+    {
+      "sentence": "The Court's precedents establish that neutral government action is not unconstitutional solely because it fails to benefit religious exercise.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.304443359375,
+        "neutral": 0.396728515625,
+        "entailment": 0.298828125
+      }
+    },
+    {
+      "sentence": "Justice Stephen Breyer filed a dissenting opinion, in which Justice Elena Kagan joined in part.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.412841796875,
+        "neutral": 0.51318359375,
+        "entailment": 0.07403564453125
+      }
+    },
+    {
+      "sentence": "Justice Sonia Sotomayor filed a separate dissenting opinion, arguing that the Court in this case resolved a constitutional question not presented, thereby violating \"Article III principles older than the Religion Clause\" itself.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1644287109375,
+        "neutral": 0.8173828125,
+        "entailment": 0.01812744140625
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 7,
+    "neutral": 12,
+    "entailment": 4
+  },
+  "total_sentences": 23,
+  "contradiction_rate": 0.30434782608695654,
+  "entailment_rate": 0.17391304347826086,
+  "neutral_rate": 0.5217391304347826,
+  "nli_score": 0.6956521739130435
+}

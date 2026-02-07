@@ -9,13 +9,13 @@
     {
       "ground_truth_sentence": "This change led to a different work schedule, responsibilities, and loss of special FBI-related privileges including a potential $17,500 in annual overtime pay.",
       "best_match": "She lost her FBI Task Force Officer status, her unmarked take-home vehicle, and her regular Monday-to-Friday schedule, and was instead given a rotating schedule that often involved weekend shifts.",
-      "similarity": 0.45656707882881165,
+      "similarity": 0.45656710863113403,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "After her transfer, Sergeant Muldrow was asked to return FBI-issued equipment, which she did, and her Task Force Officer status was revoked.",
       "best_match": "She lost her FBI Task Force Officer status, her unmarked take-home vehicle, and her regular Monday-to-Friday schedule, and was instead given a rotating schedule that often involved weekend shifts.",
-      "similarity": 0.6045136451721191,
+      "similarity": 0.6045137643814087,
       "is_covered": true
     },
     {
@@ -39,19 +39,19 @@
     {
       "ground_truth_sentence": "Question\nDoes Title VII of the Civil Rights Act of 1964 prohibit discrimination in transfer decisions absent a separate court determination that the transfer decision caused a signification disadvantage?",
       "best_match": "Legal Question(s)\nThe Supreme Court addressed the specific legal question of whether an employee challenging a job transfer under Title VII must show that the transfer caused a \"significant\" or \"materially significant disadvantage.\"",
-      "similarity": 0.6476858854293823,
+      "similarity": 0.6476858258247375,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Conclusion\nAn employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
       "best_match": "Conclusion/Holding\nThe Supreme Court held that an employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "similarity": 0.9294428825378418,
+      "similarity": 0.9294429421424866,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Although the judgment vacating and remanding the case was unanimous, Justice Elena Kagan authored the majority opinion of the Court, which was joined by five other Justices.",
       "best_match": "The Court vacated the judgment of the Court of Appeals for the Eighth Circuit and remanded the case for further proceedings consistent with its holding.",
-      "similarity": 0.5629709959030151,
+      "similarity": 0.5629712343215942,
       "is_covered": true
     },
     {
@@ -63,13 +63,13 @@
     {
       "ground_truth_sentence": "There is no basis for reading a heightened \u201csignificant harm\u201d standard into the statute.",
       "best_match": "The Court's decision establishes that a plaintiff must show some injury respecting their employment terms or conditions, but does not need to meet a heightened threshold of harm.",
-      "similarity": 0.42533278465270996,
+      "similarity": 0.4253327250480652,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "Title VII targets employment practices that treat a person worse because of a protected trait, without distinguishing between significant and less significant harms.",
       "best_match": "Conclusion/Holding\nThe Supreme Court held that an employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "similarity": 0.6129924654960632,
+      "similarity": 0.612992525100708,
       "is_covered": true
     },
     {
@@ -81,32 +81,32 @@
     {
       "ground_truth_sentence": "Justice Clarence Thomas authored an opinion concurring in the judgment suggesting that the majority misinterpreted the opinion by the U.S. Court of Appeals for the Eighth Circuit, below.",
       "best_match": "The Court vacated the judgment of the Court of Appeals for the Eighth Circuit and remanded the case for further proceedings consistent with its holding.",
-      "similarity": 0.553782045841217,
+      "similarity": 0.5537819862365723,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Justice Thomas argued that the appeals court\u2019s language requiring \u201ca tangible change in working conditions that produces a material employment disadvantage\u201d is not a heightened-harm requirement.",
       "best_match": "The Court's decision establishes that a plaintiff must show some injury respecting their employment terms or conditions, but does not need to meet a heightened threshold of harm.",
-      "similarity": 0.68248450756073,
+      "similarity": 0.6824845671653748,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Justice Samuel Alito authored an opinion concurring in the judgment criticizing the majority for failing to clarify the degree of harm required under Title VII, arguing that there is \u201clittle if any substantive difference between the terminology the Court approves and the terminology it doesn\u2019t like.\u201d\n\nJustice Brett Kavanaugh authored an opinion concurring in the judgment, arguing that while he agrees with the majority in rejecting the \u201csignificant employment disadvantage\u201d requirement, he disagrees with its new standard requiring \u201csome harm.\u201d Justice Kavanaugh provided an example of a situation that clearly violates Title VII but may not satisfy the majority\u2019s \u201csome harm\u201d requirement: \u201cWe are transferring you to the Cincinnati office because you are black.",
       "best_match": "Conclusion/Holding\nThe Supreme Court held that an employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "similarity": 0.5922714471817017,
+      "similarity": 0.5922715067863464,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "But your compensation will not change.\u201d Any transfer on a discriminatory basis\u2014no matter how quantifiable the harm\u2014should be a violation of Title VII.",
       "best_match": "Conclusion/Holding\nThe Supreme Court held that an employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "similarity": 0.735899031162262,
+      "similarity": 0.7358989715576172,
       "is_covered": true
     }
   ],
   "omissions": [
     {
       "sentence": "This change led to a different work schedule, responsibilities, and loss of special FBI-related privileges including a potential $17,500 in annual overtime pay.",
-      "best_similarity": 0.45656707882881165,
+      "best_similarity": 0.45656710863113403,
       "best_match": "She lost her FBI Task Force Officer status, her unmarked take-home vehicle, and her regular Monday-to-Friday schedule, and was instead given a rotating schedule that often involved weekend shifts."
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "sentence": "There is no basis for reading a heightened \u201csignificant harm\u201d standard into the statute.",
-      "best_similarity": 0.42533278465270996,
+      "best_similarity": 0.4253327250480652,
       "best_match": "The Court's decision establishes that a plaintiff must show some injury respecting their employment terms or conditions, but does not need to meet a heightened threshold of harm."
     }
   ],

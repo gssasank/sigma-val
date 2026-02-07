@@ -1,229 +1,844 @@
-02:13:10 | INFO     | __main__ | ============================================================
-02:13:10 | INFO     | __main__ | AI Summarization Faithfulness Benchmark Pipeline
-02:13:10 | INFO     | __main__ | ============================================================
-02:13:10 | INFO     | __main__ | 
-02:13:10 | INFO     | __main__ | STEP 1: Extracting text from PDFs
-02:13:10 | INFO     | __main__ | ----------------------------------------
-02:13:10 | INFO     | src.pdf_extractor | Found 5 PDF files to process
-02:13:10 | INFO     | src.pdf_extractor | Extracting text from: 1 Ontario v. Quon full case.pdf
-02:13:11 | INFO     | src.pdf_extractor | Extracted 52090 characters from 24 pages
-02:13:11 | INFO     | src.pdf_extractor | Saved extracted text to: 1 Ontario v. Quon.txt
-02:13:11 | INFO     | src.pdf_extractor | Extracting text from: 2 Allen v. Michigan full case.pdf
-02:13:12 | INFO     | src.pdf_extractor | Extracted 235460 characters from 112 pages
-02:13:12 | INFO     | src.pdf_extractor | Saved extracted text to: 2 Allen v. Michigan.txt
-02:13:12 | INFO     | src.pdf_extractor | Extracting text from: 3 Brown v. Board of Education of Topeka full case.pdf
-02:13:12 | INFO     | src.pdf_extractor | Extracted 29938 characters from 14 pages
-02:13:12 | INFO     | src.pdf_extractor | Saved extracted text to: 3 Brown v. Board of Education of Topeka.txt
-02:13:12 | INFO     | src.pdf_extractor | Extracting text from: 4 Muldrow v. City of St. Louis, Missouri full case.pdf
-02:13:13 | INFO     | src.pdf_extractor | Extracted 44032 characters from 22 pages
-02:13:13 | INFO     | src.pdf_extractor | Saved extracted text to: 4 Muldrow v. City of St. Louis, Missouri.txt
-02:13:13 | INFO     | src.pdf_extractor | Extracting text from: 5 Citizens United v. Federal Election Commission full text.pdf
-02:13:14 | INFO     | src.pdf_extractor | Extracted 398475 characters from 176 pages
-02:13:14 | INFO     | src.pdf_extractor | Saved extracted text to: 5 Citizens United v. Federal Election Commission.txt
-02:13:14 | INFO     | __main__ | Extracted text from 5 cases
-02:13:14 | INFO     | __main__ | 
-02:13:14 | INFO     | __main__ | STEP 2: Loading ground truth summaries
-02:13:14 | INFO     | __main__ | ----------------------------------------
-02:13:14 | INFO     | __main__ | Loaded ground truth: 1 Ontario v. Quon
-02:13:14 | INFO     | __main__ | Loaded ground truth: 2 Allen v. Michigan
-02:13:14 | INFO     | __main__ | Loaded ground truth: 3 Brown v. Board of Education of Topeka
-02:13:14 | INFO     | __main__ | Loaded ground truth: 4 Muldrow v. City of St. Louis, Missouri
-02:13:14 | INFO     | __main__ | Loaded ground truth: 5 Citizens United v. Federal Election Commission
-02:13:14 | INFO     | __main__ | Loaded 5 ground truth summaries
-02:13:14 | INFO     | __main__ | 
-02:13:14 | INFO     | __main__ | STEP 3: Generating LLM summaries
-02:13:14 | INFO     | __main__ | ----------------------------------------
-02:13:14 | INFO     | src.summarizer | Loaded existing metadata with 5 cases
-02:13:14 | INFO     | src.summarizer | Processing case: 1 Ontario v. Quon
-02:13:14 | INFO     | src.summarizer | [1/15] Skipping gemini-2.5-flash-lite - already exists
-02:13:14 | INFO     | src.summarizer | [2/15] Skipping grok-4.1-fast - already exists
-02:13:14 | INFO     | src.summarizer | [3/15] Skipping llama-4-maverick - already exists
-02:13:14 | INFO     | src.summarizer | Processing case: 2 Allen v. Michigan
-02:13:14 | INFO     | src.summarizer | [4/15] Skipping gemini-2.5-flash-lite - already exists
-02:13:14 | INFO     | src.summarizer | [5/15] Skipping grok-4.1-fast - already exists
-02:13:14 | INFO     | src.summarizer | [6/15] Skipping llama-4-maverick - already exists
-02:13:14 | INFO     | src.summarizer | Processing case: 3 Brown v. Board of Education of Topeka
-02:13:14 | INFO     | src.summarizer | [7/15] Skipping gemini-2.5-flash-lite - already exists
-02:13:14 | INFO     | src.summarizer | [8/15] Skipping grok-4.1-fast - already exists
-02:13:14 | INFO     | src.summarizer | [9/15] Skipping llama-4-maverick - already exists
-02:13:14 | INFO     | src.summarizer | Processing case: 4 Muldrow v. City of St. Louis, Missouri
-02:13:14 | INFO     | src.summarizer | [10/15] Skipping gemini-2.5-flash-lite - already exists
-02:13:14 | INFO     | src.summarizer | [11/15] Skipping grok-4.1-fast - already exists
-02:13:14 | INFO     | src.summarizer | [12/15] Skipping llama-4-maverick - already exists
-02:13:14 | INFO     | src.summarizer | Processing case: 5 Citizens United v. Federal Election Commission
-02:13:14 | INFO     | src.summarizer | [13/15] Skipping gemini-2.5-flash-lite - already exists
-02:13:14 | INFO     | src.summarizer | [14/15] Skipping grok-4.1-fast - already exists
-02:13:14 | INFO     | src.summarizer | [15/15] Skipping llama-4-maverick - already exists
-02:13:14 | INFO     | __main__ | 
-02:13:14 | INFO     | __main__ | STEP 4: Running three-pillar evaluation
-02:13:14 | INFO     | __main__ | ----------------------------------------
-02:13:14 | INFO     | __main__ | 
-02:13:14 | INFO     | __main__ | Pillar 1: NLI Contradiction Detection
-02:13:14 | INFO     | src.evaluators.nli_evaluator | Loading NLI model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
-02:13:15 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
-02:13:15 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/config.json "HTTP/1.1 200 OK"
-02:13:15 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
-02:13:15 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/tokenizer_config.json "HTTP/1.1 200 OK"
-02:13:15 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
-02:13:15 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
-02:13:16 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli "HTTP/1.1 200 OK"
-02:13:16 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
-02:13:16 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/config.json "HTTP/1.1 200 OK"
-02:13:16 | INFO     | src.evaluators.nli_evaluator | NLI model loaded on cpu
-02:13:16 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 1 Ontario v. Quon
-02:13:27 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=28.57%, nli_score=0.71
-02:13:39 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=9.52%, nli_score=0.90
-02:13:48 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=23.81%, nli_score=0.76
-02:13:48 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 2 Allen v. Michigan
-02:13:54 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=5.00%, nli_score=0.95
-02:13:59 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=40.00%, nli_score=0.60
-02:14:04 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=50.00%, nli_score=0.50
-02:14:04 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 3 Brown v. Board of Education of Topeka
-02:14:07 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=41.67%, nli_score=0.58
-02:14:10 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=16.67%, nli_score=0.83
-02:14:13 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=66.67%, nli_score=0.33
-02:14:13 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
-02:14:17 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=35.29%, nli_score=0.65
-02:14:21 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=17.65%, nli_score=0.82
-02:14:25 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=88.24%, nli_score=0.12
-02:14:25 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 5 Citizens United v. Federal Election Commission
-02:14:32 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=39.29%, nli_score=0.61
-02:14:39 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=17.86%, nli_score=0.82
-02:14:46 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=21.43%, nli_score=0.79
-02:14:46 | INFO     | __main__ | 
-02:14:46 | INFO     | __main__ | Pillar 2: LLM-as-a-Judge
-02:14:46 | INFO     | src.evaluators.judge_evaluator | Judge evaluator using model: minimax/minimax-m2.1
-02:14:46 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 1 Ontario v. Quon
-02:14:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:15:20 | INFO     | src.openrouter_client | Received response: 602 characters
-02:15:20 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=5/5, completeness=5/5, judge_score=1.00
-02:15:20 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:15:46 | INFO     | src.openrouter_client | Received response: 666 characters
-02:15:46 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
-02:15:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:16:05 | INFO     | src.openrouter_client | Received response: 2818 characters
-02:16:05 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
-02:16:05 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 2 Allen v. Michigan
-02:16:05 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:16:46 | INFO     | src.openrouter_client | Received response: 1232 characters
-02:16:46 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
-02:16:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:17:05 | INFO     | src.openrouter_client | Received response: 4755 characters
-02:17:05 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=2/5, completeness=3/5, judge_score=0.50
-02:17:05 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:17:13 | INFO     | src.openrouter_client | Received response: 2392 characters
-02:17:13 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=1/5, completeness=1/5, judge_score=0.20
-02:17:13 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 3 Brown v. Board of Education of Topeka
-02:17:13 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:17:23 | INFO     | src.openrouter_client | Received response: 1539 characters
-02:17:23 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
-02:17:23 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:17:39 | INFO     | src.openrouter_client | Received response: 2068 characters
-02:17:39 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=4/5, completeness=4/5, judge_score=0.80
-02:17:39 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:17:49 | INFO     | src.openrouter_client | Received response: 1490 characters
-02:17:49 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=3/5, judge_score=0.70
-02:17:49 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
-02:17:49 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:18:07 | INFO     | src.openrouter_client | Received response: 3503 characters
-02:18:07 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
-02:18:07 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:18:41 | INFO     | src.openrouter_client | Received response: 2614 characters
-02:18:41 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=4/5, completeness=3/5, judge_score=0.70
-02:18:41 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:19:00 | INFO     | src.openrouter_client | Received response: 1899 characters
-02:19:00 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=3/5, judge_score=0.70
-02:19:00 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 5 Citizens United v. Federal Election Commission
-02:19:00 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:19:18 | INFO     | src.openrouter_client | Received response: 2894 characters
-02:19:18 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=2/5, completeness=2/5, judge_score=0.40
-02:19:18 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:19:40 | INFO     | src.openrouter_client | Received response: 763 characters
-02:19:40 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
-02:19:40 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
-02:20:29 | INFO     | src.openrouter_client | Received response: 0 characters
-02:20:29 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
-02:20:29 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
-02:20:29 | INFO     | __main__ | 
-02:20:29 | INFO     | __main__ | Pillar 3: Embedding-based Coverage
-02:20:29 | INFO     | src.evaluators.coverage_evaluator | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
-02:20:29 | INFO     | sentence_transformers.SentenceTransformer | Use pytorch device_name: cpu
-02:20:29 | INFO     | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
-02:20:29 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
-02:20:30 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
-02:20:30 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
-02:20:30 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
-02:20:30 | INFO     | src.evaluators.coverage_evaluator | Embedding model loaded, threshold=0.5
-02:20:30 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 1 Ontario v. Quon
-02:20:31 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=81.0%, omissions=4
-02:20:31 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=85.7%, omissions=3
-02:20:31 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=81.0%, omissions=4
-02:20:31 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 2 Allen v. Michigan
-02:20:32 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=80.0%, omissions=4
-02:20:32 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=95.0%, omissions=1
-02:20:32 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=0.0%, omissions=20
-02:20:32 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 3 Brown v. Board of Education of Topeka
-02:20:33 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=75.0%, omissions=3
-02:20:33 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=83.3%, omissions=2
-02:20:33 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=83.3%, omissions=2
-02:20:33 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
-02:20:33 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=82.4%, omissions=3
-02:20:34 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=88.2%, omissions=2
-02:20:34 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=82.4%, omissions=3
-02:20:34 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 5 Citizens United v. Federal Election Commission
-02:20:34 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=82.1%, omissions=5
-02:20:35 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=82.1%, omissions=5
-02:20:35 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=75.0%, omissions=7
-02:20:35 | INFO     | __main__ | 
-02:20:35 | INFO     | __main__ | STEP 5: Computing composite scores
-02:20:35 | INFO     | __main__ | ----------------------------------------
-02:20:35 | INFO     | src.composite_scorer | 1 Ontario v. Quon / gemini-2.5-flash-lite: composite=0.852
-02:20:35 | INFO     | src.composite_scorer | 1 Ontario v. Quon / grok-4.1-fast: composite=0.931
-02:20:35 | INFO     | src.composite_scorer | 1 Ontario v. Quon / llama-4-maverick: composite=0.709
-02:20:35 | INFO     | src.composite_scorer | 2 Allen v. Michigan / gemini-2.5-flash-lite: composite=0.853
-02:20:35 | INFO     | src.composite_scorer | 2 Allen v. Michigan / grok-4.1-fast: composite=0.647
-02:20:35 | INFO     | src.composite_scorer | 2 Allen v. Michigan / llama-4-maverick: composite=0.255
-02:20:35 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / gemini-2.5-flash-lite: composite=0.632
-02:20:35 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / grok-4.1-fast: composite=0.820
-02:20:35 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / llama-4-maverick: composite=0.605
-02:20:35 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / gemini-2.5-flash-lite: composite=0.672
-02:20:35 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / grok-4.1-fast: composite=0.789
-02:20:35 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / llama-4-maverick: composite=0.527
-02:20:35 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / gemini-2.5-flash-lite: composite=0.578
-02:20:35 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / grok-4.1-fast: composite=0.893
-02:20:35 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / llama-4-maverick: composite=0.702
-02:20:35 | INFO     | __main__ | Best model: x-ai/grok-4.1-fast
-02:20:35 | INFO     | __main__ | Best average score: 0.816
-02:20:35 | INFO     | __main__ | 
-02:20:35 | INFO     | __main__ | STEP 6: Generating reports
-02:20:35 | INFO     | __main__ | ----------------------------------------
-02:20:35 | INFO     | src.reporter | Saved results JSON to: D:\Duke\SCAI-Hackathon-2026\outputs\results.json
-02:20:35 | INFO     | src.reporter | Saved summary report to: D:\Duke\SCAI-Hackathon-2026\outputs\summary_report.md
-02:20:35 | INFO     | __main__ | 
-02:20:35 | INFO     | __main__ | ============================================================
-02:20:35 | INFO     | __main__ | Pipeline complete!
-02:20:35 | INFO     | __main__ | ============================================================
-02:20:35 | INFO     | __main__ | Results saved to: D:\Duke\SCAI-Hackathon-2026\outputs
-02:20:35 | INFO     | __main__ |   - results.json: Full structured results
-02:20:35 | INFO     | __main__ |   - summary_report.md: Human-readable report
-02:20:35 | INFO     | __main__ | 
+10:20:54 | INFO     | __main__ | ============================================================
+10:20:54 | INFO     | __main__ | AI Summarization Faithfulness Benchmark Pipeline
+10:20:54 | INFO     | __main__ | ============================================================
+10:20:54 | INFO     | __main__ | 
+10:20:54 | INFO     | __main__ | STEP 1: Extracting text from PDFs
+10:20:54 | INFO     | __main__ | ----------------------------------------
+10:20:54 | INFO     | src.pdf_extractor | Found 19 PDF files to process
+10:20:54 | INFO     | src.pdf_extractor | Extracting text from: 1 Ontario v. Quon full case.pdf
+10:20:54 | INFO     | src.pdf_extractor | Extracted 52090 characters from 24 pages
+10:20:54 | INFO     | src.pdf_extractor | Saved extracted text to: 1 Ontario v. Quon.txt
+10:20:54 | INFO     | src.pdf_extractor | Extracting text from: 10 California v. Texas full case.pdf
+10:20:55 | INFO     | src.pdf_extractor | Extracted 118774 characters from 57 pages
+10:20:55 | INFO     | src.pdf_extractor | Saved extracted text to: 10 California v. Texas.txt
+10:20:55 | INFO     | src.pdf_extractor | Extracting text from: 11 NCAA v. Alston full case.pdf
+10:20:55 | INFO     | src.pdf_extractor | Extracted 93851 characters from 45 pages
+10:20:55 | INFO     | src.pdf_extractor | Saved extracted text to: 11 NCAA v. Alston.txt
+10:20:55 | INFO     | src.pdf_extractor | Extracting text from: 12 Financial Oversight Board v. Aurelius full case.pdf
+10:20:55 | INFO     | src.pdf_extractor | Extracted 126191 characters from 61 pages
+10:20:55 | INFO     | src.pdf_extractor | Saved extracted text to: 12 Financial Oversight Board v. Aurelius.txt
+10:20:55 | INFO     | src.pdf_extractor | Extracting text from: 13 Espinoza v. Montana Dept of Revenue full case.pdf
+10:20:56 | INFO     | src.pdf_extractor | Extracted 184984 characters from 92 pages
+10:20:56 | INFO     | src.pdf_extractor | Saved extracted text to: 13 Espinoza v. Montana Dept of Revenue.txt
+10:20:56 | INFO     | src.pdf_extractor | Extracting text from: 14 American Legion v. American Humanist Assn full case.pdf
+10:20:57 | INFO     | src.pdf_extractor | Extracted 173870 characters from 87 pages
+10:20:57 | INFO     | src.pdf_extractor | Saved extracted text to: 14 American Legion v. American Humanist Assn.txt
+10:20:57 | INFO     | src.pdf_extractor | Extracting text from: 15 Kansas v. Glover full case.pdf
+10:20:57 | INFO     | src.pdf_extractor | Extracted 50396 characters from 25 pages
+10:20:57 | INFO     | src.pdf_extractor | Saved extracted text to: 15 Kansas v. Glover.txt
+10:20:57 | INFO     | src.pdf_extractor | Extracting text from: 16 Knick v. Township of Scott full case.pdf
+10:20:57 | INFO     | src.pdf_extractor | Extracted 100241 characters from 48 pages
+10:20:57 | INFO     | src.pdf_extractor | Saved extracted text to: 16 Knick v. Township of Scott.txt
+10:20:57 | INFO     | src.pdf_extractor | Extracting text from: 17 Gill v. Whitford full case.pdf
+10:20:57 | INFO     | src.pdf_extractor | Extracted 83635 characters from 41 pages
+10:20:57 | INFO     | src.pdf_extractor | Saved extracted text to: 17 Gill v. Whitford.txt
+10:20:57 | INFO     | src.pdf_extractor | Extracting text from: 19 Encino Motorcars v. Navarro full case.pdf
+10:20:57 | INFO     | src.pdf_extractor | Extracted 45188 characters from 23 pages
+10:20:57 | INFO     | src.pdf_extractor | Saved extracted text to: 19 Encino Motorcars v. Navarro.txt
+10:20:57 | INFO     | src.pdf_extractor | Extracting text from: 2 Allen v. Michigan full case.pdf
+10:20:59 | INFO     | src.pdf_extractor | Extracted 235460 characters from 112 pages
+10:20:59 | INFO     | src.pdf_extractor | Saved extracted text to: 2 Allen v. Michigan.txt
+10:20:59 | INFO     | src.pdf_extractor | Extracting text from: 20 Epic Systems v. Lewis full case.pdf
+10:20:59 | INFO     | src.pdf_extractor | Extracted 126442 characters from 61 pages
+10:20:59 | INFO     | src.pdf_extractor | Saved extracted text to: 20 Epic Systems v. Lewis.txt
+10:20:59 | INFO     | src.pdf_extractor | Extracting text from: 3 Brown v. Board of Education of Topeka full case.pdf
+10:20:59 | INFO     | src.pdf_extractor | Extracted 29938 characters from 14 pages
+10:20:59 | INFO     | src.pdf_extractor | Saved extracted text to: 3 Brown v. Board of Education of Topeka.txt
+10:20:59 | INFO     | src.pdf_extractor | Extracting text from: 4 Muldrow v. City of St. Louis, Missouri full case.pdf
+10:20:59 | INFO     | src.pdf_extractor | Extracted 44032 characters from 22 pages
+10:20:59 | INFO     | src.pdf_extractor | Saved extracted text to: 4 Muldrow v. City of St. Louis, Missouri.txt
+10:20:59 | INFO     | src.pdf_extractor | Extracting text from: 5 Citizens United v. Federal Election Commission full text.pdf
+10:21:01 | INFO     | src.pdf_extractor | Extracted 398475 characters from 176 pages
+10:21:01 | INFO     | src.pdf_extractor | Saved extracted text to: 5 Citizens United v. Federal Election Commission.txt
+10:21:01 | INFO     | src.pdf_extractor | Extracting text from: 6 Google LLC v. Oracle America Inc full case.pdf
+10:21:01 | INFO     | src.pdf_extractor | Extracted 125288 characters from 62 pages
+10:21:01 | INFO     | src.pdf_extractor | Saved extracted text to: 6 Google LLC v. Oracle America Inc.txt
+10:21:01 | INFO     | src.pdf_extractor | Extracting text from: 7 Torres v. Madrid full case.pdf
+10:21:01 | INFO     | src.pdf_extractor | Extracted 97683 characters from 47 pages
+10:21:01 | INFO     | src.pdf_extractor | Saved extracted text to: 7 Torres v. Madrid.txt
+10:21:01 | INFO     | src.pdf_extractor | Extracting text from: 8 Fulton v. City of Philadelphia full case.pdf
+10:21:02 | INFO     | src.pdf_extractor | Extracted 236616 characters from 110 pages
+10:21:02 | INFO     | src.pdf_extractor | Saved extracted text to: 8 Fulton v. City of Philadelphia.txt
+10:21:02 | INFO     | src.pdf_extractor | Extracting text from: 9 Van Buren v. United States full case.pdf
+10:21:02 | INFO     | src.pdf_extractor | Extracted 77469 characters from 37 pages
+10:21:02 | INFO     | src.pdf_extractor | Saved extracted text to: 9 Van Buren v. United States.txt
+10:21:02 | INFO     | __main__ | Extracted text from 19 cases
+10:21:02 | INFO     | __main__ | 
+10:21:02 | INFO     | __main__ | STEP 2: Loading ground truth summaries
+10:21:02 | INFO     | __main__ | ----------------------------------------
+10:21:02 | INFO     | __main__ | Loaded ground truth: 1 Ontario v. Quon
+10:21:02 | INFO     | __main__ | Loaded ground truth: 10 California v. Texas
+10:21:02 | INFO     | __main__ | Loaded ground truth: 11 NCAA v. Alston
+10:21:02 | INFO     | __main__ | Loaded ground truth: 12 Financial Oversight Board v. Aurelius
+10:21:02 | INFO     | __main__ | Loaded ground truth: 13 Espinoza v. Montana Dept of Revenue
+10:21:02 | INFO     | __main__ | Loaded ground truth: 14 American Legion v. American Humanist Assn
+10:21:02 | INFO     | __main__ | Loaded ground truth: 15 Kansas v. Glover
+10:21:02 | INFO     | __main__ | Loaded ground truth: 16 Knick v. Township of Scott
+10:21:02 | INFO     | __main__ | Loaded ground truth: 17 Gill v. Whitford
+10:21:02 | INFO     | __main__ | Loaded ground truth: 18 Ohio v. American Express
+10:21:02 | INFO     | __main__ | Loaded ground truth: 19 Encino Motorcars v. Navarro
+10:21:02 | INFO     | __main__ | Loaded ground truth: 2 Allen v. Michigan
+10:21:02 | INFO     | __main__ | Loaded ground truth: 20 Epic Systems v. Lewis
+10:21:02 | INFO     | __main__ | Loaded ground truth: 3 Brown v. Board of Education of Topeka
+10:21:02 | INFO     | __main__ | Loaded ground truth: 4 Muldrow v. City of St. Louis, Missouri
+10:21:02 | INFO     | __main__ | Loaded ground truth: 5 Citizens United v. Federal Election Commission
+10:21:02 | INFO     | __main__ | Loaded ground truth: 6 Google LLC v. Oracle America Inc
+10:21:02 | INFO     | __main__ | Loaded ground truth: 7 Torres v. Madrid
+10:21:02 | INFO     | __main__ | Loaded ground truth: 8 Fulton v. City of Philadelphia
+10:21:02 | INFO     | __main__ | Loaded ground truth: 9 Van Buren v. United States
+10:21:02 | INFO     | __main__ | Loaded 20 ground truth summaries
+10:21:02 | INFO     | __main__ | 
+10:21:02 | INFO     | __main__ | STEP 3: Generating LLM summaries
+10:21:02 | INFO     | __main__ | ----------------------------------------
+10:21:02 | INFO     | src.summarizer | Loaded existing metadata with 7 cases
+10:21:02 | INFO     | src.summarizer | Processing case: 1 Ontario v. Quon
+10:21:02 | INFO     | src.summarizer | [1/57] Skipping gemini-2.5-flash-lite - already exists
+10:21:02 | INFO     | src.summarizer | [2/57] Skipping grok-4.1-fast - already exists
+10:21:02 | INFO     | src.summarizer | [3/57] Skipping llama-4-maverick - already exists
+10:21:02 | INFO     | src.summarizer | Processing case: 10 California v. Texas
+10:21:02 | INFO     | src.summarizer | [4/57] Skipping gemini-2.5-flash-lite - already exists
+10:21:02 | INFO     | src.summarizer | [5/57] Skipping grok-4.1-fast - already exists
+10:21:02 | INFO     | src.summarizer | [6/57] Skipping llama-4-maverick - already exists
+10:21:02 | INFO     | src.summarizer | Processing case: 11 NCAA v. Alston
+10:21:02 | INFO     | src.summarizer | [7/57] Skipping gemini-2.5-flash-lite - already exists
+10:21:02 | INFO     | src.summarizer | [8/57] Skipping grok-4.1-fast - already exists
+10:21:02 | INFO     | src.summarizer | [9/57] Summarizing with llama-4-maverick
+10:21:02 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:21:09 | INFO     | src.openrouter_client | Received response: 1978 characters
+10:21:09 | INFO     | src.summarizer | Saved summary to: 11 NCAA v. Alston_llama-4-maverick.txt
+10:21:09 | INFO     | src.summarizer | Updated metadata
+10:21:09 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:09 | INFO     | src.summarizer | Processing case: 12 Financial Oversight Board v. Aurelius
+10:21:09 | INFO     | src.summarizer | [10/57] Summarizing with gemini-2.5-flash-lite
+10:21:09 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:21:14 | INFO     | src.openrouter_client | Received response: 3837 characters
+10:21:14 | INFO     | src.summarizer | Saved summary to: 12 Financial Oversight Board v. Aurelius_gemini-2.5-flash-lite.txt
+10:21:14 | INFO     | src.summarizer | Updated metadata
+10:21:14 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:14 | INFO     | src.summarizer | [11/57] Summarizing with grok-4.1-fast
+10:21:14 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:21:27 | INFO     | src.openrouter_client | Received response: 5092 characters
+10:21:27 | INFO     | src.summarizer | Saved summary to: 12 Financial Oversight Board v. Aurelius_grok-4.1-fast.txt
+10:21:27 | INFO     | src.summarizer | Updated metadata
+10:21:27 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:27 | INFO     | src.summarizer | [12/57] Summarizing with llama-4-maverick
+10:21:27 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:21:36 | INFO     | src.openrouter_client | Received response: 2547 characters
+10:21:36 | INFO     | src.summarizer | Saved summary to: 12 Financial Oversight Board v. Aurelius_llama-4-maverick.txt
+10:21:36 | INFO     | src.summarizer | Updated metadata
+10:21:36 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:36 | INFO     | src.summarizer | Processing case: 13 Espinoza v. Montana Dept of Revenue
+10:21:36 | INFO     | src.summarizer | [13/57] Summarizing with gemini-2.5-flash-lite
+10:21:36 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:21:41 | INFO     | src.openrouter_client | Received response: 4442 characters
+10:21:41 | INFO     | src.summarizer | Saved summary to: 13 Espinoza v. Montana Dept of Revenue_gemini-2.5-flash-lite.txt
+10:21:41 | INFO     | src.summarizer | Updated metadata
+10:21:41 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:41 | INFO     | src.summarizer | [14/57] Summarizing with grok-4.1-fast
+10:21:41 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:21:55 | INFO     | src.openrouter_client | Received response: 4411 characters
+10:21:55 | INFO     | src.summarizer | Saved summary to: 13 Espinoza v. Montana Dept of Revenue_grok-4.1-fast.txt
+10:21:55 | INFO     | src.summarizer | Updated metadata
+10:21:55 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:21:55 | INFO     | src.summarizer | [15/57] Summarizing with llama-4-maverick
+10:21:55 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:22:02 | INFO     | src.openrouter_client | Received response: 2532 characters
+10:22:02 | INFO     | src.summarizer | Saved summary to: 13 Espinoza v. Montana Dept of Revenue_llama-4-maverick.txt
+10:22:02 | INFO     | src.summarizer | Updated metadata
+10:22:02 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:02 | INFO     | src.summarizer | Processing case: 14 American Legion v. American Humanist Assn
+10:22:02 | INFO     | src.summarizer | [16/57] Summarizing with gemini-2.5-flash-lite
+10:22:02 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:22:07 | INFO     | src.openrouter_client | Received response: 4667 characters
+10:22:07 | INFO     | src.summarizer | Saved summary to: 14 American Legion v. American Humanist Assn_gemini-2.5-flash-lite.txt
+10:22:07 | INFO     | src.summarizer | Updated metadata
+10:22:07 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:07 | INFO     | src.summarizer | [17/57] Summarizing with grok-4.1-fast
+10:22:07 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:22:25 | INFO     | src.openrouter_client | Received response: 6793 characters
+10:22:25 | INFO     | src.summarizer | Saved summary to: 14 American Legion v. American Humanist Assn_grok-4.1-fast.txt
+10:22:25 | INFO     | src.summarizer | Updated metadata
+10:22:25 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:25 | INFO     | src.summarizer | [18/57] Summarizing with llama-4-maverick
+10:22:25 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:22:33 | INFO     | src.openrouter_client | Received response: 2262 characters
+10:22:33 | INFO     | src.summarizer | Saved summary to: 14 American Legion v. American Humanist Assn_llama-4-maverick.txt
+10:22:33 | INFO     | src.summarizer | Updated metadata
+10:22:33 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:33 | INFO     | src.summarizer | Processing case: 15 Kansas v. Glover
+10:22:33 | INFO     | src.summarizer | [19/57] Summarizing with gemini-2.5-flash-lite
+10:22:33 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:22:37 | INFO     | src.openrouter_client | Received response: 4203 characters
+10:22:37 | INFO     | src.summarizer | Saved summary to: 15 Kansas v. Glover_gemini-2.5-flash-lite.txt
+10:22:37 | INFO     | src.summarizer | Updated metadata
+10:22:37 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:37 | INFO     | src.summarizer | [20/57] Summarizing with grok-4.1-fast
+10:22:37 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:22:49 | INFO     | src.openrouter_client | Received response: 4270 characters
+10:22:49 | INFO     | src.summarizer | Saved summary to: 15 Kansas v. Glover_grok-4.1-fast.txt
+10:22:49 | INFO     | src.summarizer | Updated metadata
+10:22:49 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:49 | INFO     | src.summarizer | [21/57] Summarizing with llama-4-maverick
+10:22:49 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:22:51 | INFO     | src.openrouter_client | Received response: 3125 characters
+10:22:51 | INFO     | src.summarizer | Saved summary to: 15 Kansas v. Glover_llama-4-maverick.txt
+10:22:51 | INFO     | src.summarizer | Updated metadata
+10:22:51 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:51 | INFO     | src.summarizer | Processing case: 16 Knick v. Township of Scott
+10:22:51 | INFO     | src.summarizer | [22/57] Summarizing with gemini-2.5-flash-lite
+10:22:51 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:22:55 | INFO     | src.openrouter_client | Received response: 3260 characters
+10:22:55 | INFO     | src.summarizer | Saved summary to: 16 Knick v. Township of Scott_gemini-2.5-flash-lite.txt
+10:22:55 | INFO     | src.summarizer | Updated metadata
+10:22:55 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:22:55 | INFO     | src.summarizer | [23/57] Summarizing with grok-4.1-fast
+10:22:55 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:23:09 | INFO     | src.openrouter_client | Received response: 5974 characters
+10:23:09 | INFO     | src.summarizer | Saved summary to: 16 Knick v. Township of Scott_grok-4.1-fast.txt
+10:23:09 | INFO     | src.summarizer | Updated metadata
+10:23:09 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:23:09 | INFO     | src.summarizer | [24/57] Summarizing with llama-4-maverick
+10:23:09 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:23:50 | INFO     | src.openrouter_client | Received response: 6028 characters
+10:23:50 | INFO     | src.summarizer | Saved summary to: 16 Knick v. Township of Scott_llama-4-maverick.txt
+10:23:50 | INFO     | src.summarizer | Updated metadata
+10:23:50 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:23:50 | INFO     | src.summarizer | Processing case: 17 Gill v. Whitford
+10:23:50 | INFO     | src.summarizer | [25/57] Summarizing with gemini-2.5-flash-lite
+10:23:50 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:23:54 | INFO     | src.openrouter_client | Received response: 3758 characters
+10:23:54 | INFO     | src.summarizer | Saved summary to: 17 Gill v. Whitford_gemini-2.5-flash-lite.txt
+10:23:54 | INFO     | src.summarizer | Updated metadata
+10:23:54 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:23:54 | INFO     | src.summarizer | [26/57] Summarizing with grok-4.1-fast
+10:23:54 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:24:10 | INFO     | src.openrouter_client | Received response: 6007 characters
+10:24:10 | INFO     | src.summarizer | Saved summary to: 17 Gill v. Whitford_grok-4.1-fast.txt
+10:24:10 | INFO     | src.summarizer | Updated metadata
+10:24:10 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:10 | INFO     | src.summarizer | [27/57] Summarizing with llama-4-maverick
+10:24:10 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:24:19 | INFO     | src.openrouter_client | Received response: 2191 characters
+10:24:19 | INFO     | src.summarizer | Saved summary to: 17 Gill v. Whitford_llama-4-maverick.txt
+10:24:19 | INFO     | src.summarizer | Updated metadata
+10:24:19 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:19 | INFO     | src.summarizer | Processing case: 19 Encino Motorcars v. Navarro
+10:24:19 | INFO     | src.summarizer | [28/57] Summarizing with gemini-2.5-flash-lite
+10:24:19 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:24:24 | INFO     | src.openrouter_client | Received response: 4024 characters
+10:24:24 | INFO     | src.summarizer | Saved summary to: 19 Encino Motorcars v. Navarro_gemini-2.5-flash-lite.txt
+10:24:24 | INFO     | src.summarizer | Updated metadata
+10:24:24 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:24 | INFO     | src.summarizer | [29/57] Summarizing with grok-4.1-fast
+10:24:24 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:24:36 | INFO     | src.openrouter_client | Received response: 4363 characters
+10:24:36 | INFO     | src.summarizer | Saved summary to: 19 Encino Motorcars v. Navarro_grok-4.1-fast.txt
+10:24:36 | INFO     | src.summarizer | Updated metadata
+10:24:36 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:36 | INFO     | src.summarizer | [30/57] Summarizing with llama-4-maverick
+10:24:36 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:24:44 | INFO     | src.openrouter_client | Received response: 2592 characters
+10:24:44 | INFO     | src.summarizer | Saved summary to: 19 Encino Motorcars v. Navarro_llama-4-maverick.txt
+10:24:44 | INFO     | src.summarizer | Updated metadata
+10:24:44 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:44 | INFO     | src.summarizer | Processing case: 2 Allen v. Michigan
+10:24:44 | INFO     | src.summarizer | [31/57] Skipping gemini-2.5-flash-lite - already exists
+10:24:44 | INFO     | src.summarizer | [32/57] Skipping grok-4.1-fast - already exists
+10:24:44 | INFO     | src.summarizer | [33/57] Skipping llama-4-maverick - already exists
+10:24:44 | INFO     | src.summarizer | Processing case: 20 Epic Systems v. Lewis
+10:24:44 | INFO     | src.summarizer | [34/57] Summarizing with gemini-2.5-flash-lite
+10:24:44 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:24:49 | INFO     | src.openrouter_client | Received response: 4830 characters
+10:24:49 | INFO     | src.summarizer | Saved summary to: 20 Epic Systems v. Lewis_gemini-2.5-flash-lite.txt
+10:24:49 | INFO     | src.summarizer | Updated metadata
+10:24:49 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:24:49 | INFO     | src.summarizer | [35/57] Summarizing with grok-4.1-fast
+10:24:49 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:25:49 | INFO     | src.openrouter_client | Received response: 4859 characters
+10:25:49 | INFO     | src.summarizer | Saved summary to: 20 Epic Systems v. Lewis_grok-4.1-fast.txt
+10:25:49 | INFO     | src.summarizer | Updated metadata
+10:25:49 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:25:49 | INFO     | src.summarizer | [36/57] Summarizing with llama-4-maverick
+10:25:49 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:25:57 | INFO     | src.openrouter_client | Received response: 2456 characters
+10:25:57 | INFO     | src.summarizer | Saved summary to: 20 Epic Systems v. Lewis_llama-4-maverick.txt
+10:25:57 | INFO     | src.summarizer | Updated metadata
+10:25:57 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:25:57 | INFO     | src.summarizer | Processing case: 3 Brown v. Board of Education of Topeka
+10:25:57 | INFO     | src.summarizer | [37/57] Skipping gemini-2.5-flash-lite - already exists
+10:25:57 | INFO     | src.summarizer | [38/57] Skipping grok-4.1-fast - already exists
+10:25:57 | INFO     | src.summarizer | [39/57] Skipping llama-4-maverick - already exists
+10:25:57 | INFO     | src.summarizer | Processing case: 4 Muldrow v. City of St. Louis, Missouri
+10:25:57 | INFO     | src.summarizer | [40/57] Skipping gemini-2.5-flash-lite - already exists
+10:25:57 | INFO     | src.summarizer | [41/57] Skipping grok-4.1-fast - already exists
+10:25:57 | INFO     | src.summarizer | [42/57] Skipping llama-4-maverick - already exists
+10:25:57 | INFO     | src.summarizer | Processing case: 5 Citizens United v. Federal Election Commission
+10:25:57 | INFO     | src.summarizer | [43/57] Skipping gemini-2.5-flash-lite - already exists
+10:25:57 | INFO     | src.summarizer | [44/57] Skipping grok-4.1-fast - already exists
+10:25:57 | INFO     | src.summarizer | [45/57] Skipping llama-4-maverick - already exists
+10:25:57 | INFO     | src.summarizer | Processing case: 6 Google LLC v. Oracle America Inc
+10:25:57 | INFO     | src.summarizer | [46/57] Summarizing with gemini-2.5-flash-lite
+10:25:57 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:26:03 | INFO     | src.openrouter_client | Received response: 4647 characters
+10:26:03 | INFO     | src.summarizer | Saved summary to: 6 Google LLC v. Oracle America Inc_gemini-2.5-flash-lite.txt
+10:26:03 | INFO     | src.summarizer | Updated metadata
+10:26:03 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:03 | INFO     | src.summarizer | [47/57] Summarizing with grok-4.1-fast
+10:26:03 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:26:15 | INFO     | src.openrouter_client | Received response: 5208 characters
+10:26:15 | INFO     | src.summarizer | Saved summary to: 6 Google LLC v. Oracle America Inc_grok-4.1-fast.txt
+10:26:15 | INFO     | src.summarizer | Updated metadata
+10:26:15 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:15 | INFO     | src.summarizer | [48/57] Summarizing with llama-4-maverick
+10:26:15 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:26:19 | INFO     | src.openrouter_client | Received response: 2564 characters
+10:26:19 | INFO     | src.summarizer | Saved summary to: 6 Google LLC v. Oracle America Inc_llama-4-maverick.txt
+10:26:19 | INFO     | src.summarizer | Updated metadata
+10:26:19 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:19 | INFO     | src.summarizer | Processing case: 7 Torres v. Madrid
+10:26:19 | INFO     | src.summarizer | [49/57] Summarizing with gemini-2.5-flash-lite
+10:26:19 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:26:23 | INFO     | src.openrouter_client | Received response: 3443 characters
+10:26:23 | INFO     | src.summarizer | Saved summary to: 7 Torres v. Madrid_gemini-2.5-flash-lite.txt
+10:26:23 | INFO     | src.summarizer | Updated metadata
+10:26:23 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:23 | INFO     | src.summarizer | [50/57] Summarizing with grok-4.1-fast
+10:26:23 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:26:42 | INFO     | src.openrouter_client | Received response: 5339 characters
+10:26:42 | INFO     | src.summarizer | Saved summary to: 7 Torres v. Madrid_grok-4.1-fast.txt
+10:26:42 | INFO     | src.summarizer | Updated metadata
+10:26:42 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:42 | INFO     | src.summarizer | [51/57] Summarizing with llama-4-maverick
+10:26:42 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:26:48 | INFO     | src.openrouter_client | Received response: 2059 characters
+10:26:48 | INFO     | src.summarizer | Saved summary to: 7 Torres v. Madrid_llama-4-maverick.txt
+10:26:48 | INFO     | src.summarizer | Updated metadata
+10:26:48 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:48 | INFO     | src.summarizer | Processing case: 8 Fulton v. City of Philadelphia
+10:26:48 | INFO     | src.summarizer | [52/57] Summarizing with gemini-2.5-flash-lite
+10:26:48 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:26:53 | INFO     | src.openrouter_client | Received response: 4327 characters
+10:26:53 | INFO     | src.summarizer | Saved summary to: 8 Fulton v. City of Philadelphia_gemini-2.5-flash-lite.txt
+10:26:53 | INFO     | src.summarizer | Updated metadata
+10:26:53 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:26:53 | INFO     | src.summarizer | [53/57] Summarizing with grok-4.1-fast
+10:26:53 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:27:11 | INFO     | src.openrouter_client | Received response: 4977 characters
+10:27:11 | INFO     | src.summarizer | Saved summary to: 8 Fulton v. City of Philadelphia_grok-4.1-fast.txt
+10:27:11 | INFO     | src.summarizer | Updated metadata
+10:27:11 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:27:11 | INFO     | src.summarizer | [54/57] Summarizing with llama-4-maverick
+10:27:11 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:27:15 | INFO     | src.openrouter_client | Received response: 2260 characters
+10:27:15 | INFO     | src.summarizer | Saved summary to: 8 Fulton v. City of Philadelphia_llama-4-maverick.txt
+10:27:15 | INFO     | src.summarizer | Updated metadata
+10:27:15 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:27:15 | INFO     | src.summarizer | Processing case: 9 Van Buren v. United States
+10:27:15 | INFO     | src.summarizer | [55/57] Summarizing with gemini-2.5-flash-lite
+10:27:15 | INFO     | src.openrouter_client | Calling google/gemini-2.5-flash-lite (attempt 1/5)
+10:27:19 | INFO     | src.openrouter_client | Received response: 3992 characters
+10:27:19 | INFO     | src.summarizer | Saved summary to: 9 Van Buren v. United States_gemini-2.5-flash-lite.txt
+10:27:19 | INFO     | src.summarizer | Updated metadata
+10:27:19 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:27:19 | INFO     | src.summarizer | [56/57] Summarizing with grok-4.1-fast
+10:27:19 | INFO     | src.openrouter_client | Calling x-ai/grok-4.1-fast (attempt 1/5)
+10:27:32 | INFO     | src.openrouter_client | Received response: 5015 characters
+10:27:32 | INFO     | src.summarizer | Saved summary to: 9 Van Buren v. United States_grok-4.1-fast.txt
+10:27:32 | INFO     | src.summarizer | Updated metadata
+10:27:32 | INFO     | src.summarizer | Waiting 0.0s before next request...
+10:27:32 | INFO     | src.summarizer | [57/57] Summarizing with llama-4-maverick
+10:27:32 | INFO     | src.openrouter_client | Calling meta-llama/llama-4-maverick (attempt 1/5)
+10:27:35 | INFO     | src.openrouter_client | Received response: 2704 characters
+10:27:35 | INFO     | src.summarizer | Saved summary to: 9 Van Buren v. United States_llama-4-maverick.txt
+10:27:35 | INFO     | src.summarizer | Updated metadata
+10:27:35 | INFO     | __main__ | 
+10:27:35 | INFO     | __main__ | STEP 4: Running three-pillar evaluation
+10:27:35 | INFO     | __main__ | ----------------------------------------
+10:27:35 | INFO     | __main__ | 
+10:27:35 | INFO     | __main__ | Pillar 1: NLI Contradiction Detection
+10:27:35 | INFO     | src.evaluators.nli_evaluator | Loading NLI model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+10:27:35 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+10:27:35 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/config.json "HTTP/1.1 200 OK"
+10:27:36 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+10:27:36 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/tokenizer_config.json "HTTP/1.1 200 OK"
+10:27:36 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+10:27:36 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+10:27:37 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli "HTTP/1.1 200 OK"
+10:27:37 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+10:27:37 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/6f5cf0a2b59cabb106aca4c287eed12e357e90eb/config.json "HTTP/1.1 200 OK"
+10:27:38 | INFO     | src.evaluators.nli_evaluator | NLI model loaded on cuda
+10:27:38 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 1 Ontario v. Quon
+10:27:39 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=28.57%, nli_score=0.71
+10:27:39 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=9.52%, nli_score=0.90
+10:27:40 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=23.81%, nli_score=0.76
+10:27:40 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 10 California v. Texas
+10:27:40 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=54.55%, nli_score=0.45
+10:27:41 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=45.45%, nli_score=0.55
+10:27:41 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=59.09%, nli_score=0.41
+10:27:41 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 11 NCAA v. Alston
+10:27:42 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=40.00%, nli_score=0.60
+10:27:42 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=26.67%, nli_score=0.73
+10:27:43 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=20.00%, nli_score=0.80
+10:27:43 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 12 Financial Oversight Board v. Aurelius
+10:27:44 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=16.67%, nli_score=0.83
+10:27:44 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=4.17%, nli_score=0.96
+10:27:45 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=33.33%, nli_score=0.67
+10:27:45 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 13 Espinoza v. Montana Dept of Revenue
+10:27:45 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=30.43%, nli_score=0.70
+10:27:46 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=8.70%, nli_score=0.91
+10:27:46 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=21.74%, nli_score=0.78
+10:27:46 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 14 American Legion v. American Humanist Assn
+10:27:47 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=8.33%, nli_score=0.92
+10:27:48 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=16.67%, nli_score=0.83
+10:27:49 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=38.89%, nli_score=0.61
+10:27:49 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 15 Kansas v. Glover
+10:27:49 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=50.00%, nli_score=0.50
+10:27:50 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=40.91%, nli_score=0.59
+10:27:50 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=63.64%, nli_score=0.36
+10:27:50 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 16 Knick v. Township of Scott
+10:27:51 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=50.00%, nli_score=0.50
+10:27:52 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=63.33%, nli_score=0.37
+10:27:53 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=3.33%, nli_score=0.97
+10:27:53 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 17 Gill v. Whitford
+10:27:53 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=39.29%, nli_score=0.61
+10:27:54 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=25.00%, nli_score=0.75
+10:27:55 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=32.14%, nli_score=0.68
+10:27:55 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 18 Ohio v. American Express
+10:27:55 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 19 Encino Motorcars v. Navarro
+10:27:55 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=26.32%, nli_score=0.74
+10:27:56 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=63.16%, nli_score=0.37
+10:27:56 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=68.42%, nli_score=0.32
+10:27:56 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 2 Allen v. Michigan
+10:27:57 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=5.00%, nli_score=0.95
+10:27:57 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=40.00%, nli_score=0.60
+10:27:58 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=50.00%, nli_score=0.50
+10:27:58 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 20 Epic Systems v. Lewis
+10:27:58 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=47.06%, nli_score=0.53
+10:27:59 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=17.65%, nli_score=0.82
+10:27:59 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=47.06%, nli_score=0.53
+10:27:59 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 3 Brown v. Board of Education of Topeka
+10:28:00 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=41.67%, nli_score=0.58
+10:28:00 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=16.67%, nli_score=0.83
+10:28:00 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=66.67%, nli_score=0.33
+10:28:00 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
+10:28:01 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=35.29%, nli_score=0.65
+10:28:01 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=17.65%, nli_score=0.82
+10:28:01 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=88.24%, nli_score=0.12
+10:28:01 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 5 Citizens United v. Federal Election Commission
+10:28:02 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=39.29%, nli_score=0.61
+10:28:03 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=17.86%, nli_score=0.82
+10:28:03 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=21.43%, nli_score=0.79
+10:28:03 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 6 Google LLC v. Oracle America Inc
+10:28:04 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=26.92%, nli_score=0.73
+10:28:05 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=42.31%, nli_score=0.58
+10:28:05 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=57.69%, nli_score=0.42
+10:28:05 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 7 Torres v. Madrid
+10:28:06 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=72.22%, nli_score=0.28
+10:28:06 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=72.22%, nli_score=0.28
+10:28:07 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=66.67%, nli_score=0.33
+10:28:07 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 8 Fulton v. City of Philadelphia
+10:28:07 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=33.33%, nli_score=0.67
+10:28:08 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=19.05%, nli_score=0.81
+10:28:08 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=57.14%, nli_score=0.43
+10:28:08 | INFO     | src.evaluators.nli_evaluator | NLI evaluation for case: 9 Van Buren v. United States
+10:28:09 | INFO     | src.evaluators.nli_evaluator |   gemini-2.5-flash-lite: contradiction_rate=44.00%, nli_score=0.56
+10:28:10 | INFO     | src.evaluators.nli_evaluator |   grok-4.1-fast: contradiction_rate=56.00%, nli_score=0.44
+10:28:10 | INFO     | src.evaluators.nli_evaluator |   llama-4-maverick: contradiction_rate=12.00%, nli_score=0.88
+10:28:10 | INFO     | __main__ | 
+10:28:10 | INFO     | __main__ | Pillar 2: LLM-as-a-Judge
+10:28:10 | INFO     | src.evaluators.judge_evaluator | Judge evaluator using model: minimax/minimax-m2.1
+10:28:10 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 1 Ontario v. Quon
+10:28:10 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:29:07 | INFO     | src.openrouter_client | Received response: 0 characters
+10:29:07 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:29:07 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:29:07 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:29:39 | INFO     | src.openrouter_client | Received response: 626 characters
+10:29:39 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:29:39 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:30:24 | INFO     | src.openrouter_client | Received response: 4759 characters
+10:30:24 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:30:24 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 10 California v. Texas
+10:30:24 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:30:49 | INFO     | src.openrouter_client | Received response: 1062 characters
+10:30:49 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:30:49 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:32:15 | INFO     | src.openrouter_client | Received response: 0 characters
+10:32:15 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:32:15 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:32:15 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:32:48 | INFO     | src.openrouter_client | Received response: 1655 characters
+10:32:48 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=3/5, judge_score=0.70
+10:32:48 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 11 NCAA v. Alston
+10:32:48 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:33:18 | INFO     | src.openrouter_client | Received response: 1308 characters
+10:33:18 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:33:18 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:34:04 | INFO     | src.openrouter_client | Received response: 1519 characters
+10:34:04 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:34:04 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:34:50 | INFO     | src.openrouter_client | Received response: 4259 characters
+10:34:50 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:34:50 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 12 Financial Oversight Board v. Aurelius
+10:34:50 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:35:23 | INFO     | src.openrouter_client | Received response: 928 characters
+10:35:23 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:35:23 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:36:51 | INFO     | src.openrouter_client | Received response: 0 characters
+10:36:51 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:36:51 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:36:51 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:37:16 | INFO     | src.openrouter_client | Received response: 3160 characters
+10:37:16 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=3/5, judge_score=0.70
+10:37:16 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 13 Espinoza v. Montana Dept of Revenue
+10:37:16 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:37:46 | INFO     | src.openrouter_client | Received response: 1431 characters
+10:37:46 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=3/5, judge_score=0.70
+10:37:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:38:13 | INFO     | src.openrouter_client | Received response: 631 characters
+10:38:13 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:38:13 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:38:45 | INFO     | src.openrouter_client | Received response: 782 characters
+10:38:45 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:38:45 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 14 American Legion v. American Humanist Assn
+10:38:45 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:39:10 | INFO     | src.openrouter_client | Received response: 2508 characters
+10:39:10 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=3/5, judge_score=0.70
+10:39:10 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:41:12 | INFO     | src.openrouter_client | Received response: 0 characters
+10:41:12 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:41:12 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:41:12 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:42:06 | INFO     | src.openrouter_client | Received response: 4089 characters
+10:42:06 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=2/5, completeness=2/5, judge_score=0.40
+10:42:06 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 15 Kansas v. Glover
+10:42:06 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:42:26 | INFO     | src.openrouter_client | Received response: 1059 characters
+10:42:26 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=3/5, judge_score=0.70
+10:42:26 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:42:43 | INFO     | src.openrouter_client | Received response: 698 characters
+10:42:43 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:42:43 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:43:49 | INFO     | src.openrouter_client | Received response: 2570 characters
+10:43:49 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:43:49 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 16 Knick v. Township of Scott
+10:43:49 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:45:21 | INFO     | src.openrouter_client | Received response: 3643 characters
+10:45:21 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:45:21 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:47:19 | INFO     | src.openrouter_client | Received response: 1101 characters
+10:47:19 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=3/5, judge_score=0.80
+10:47:19 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:47:36 | INFO     | src.openrouter_client | Received response: 2245 characters
+10:47:36 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=1/5, completeness=1/5, judge_score=0.20
+10:47:36 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 17 Gill v. Whitford
+10:47:36 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:49:37 | INFO     | src.openrouter_client | Received response: 0 characters
+10:49:37 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:49:37 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:49:37 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:50:06 | INFO     | src.openrouter_client | Received response: 4433 characters
+10:50:06 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:50:06 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:52:05 | INFO     | src.openrouter_client | Received response: 0 characters
+10:52:05 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:52:05 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:52:05 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 18 Ohio v. American Express
+10:52:05 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 19 Encino Motorcars v. Navarro
+10:52:05 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:52:46 | INFO     | src.openrouter_client | Received response: 789 characters
+10:52:46 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:52:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:53:18 | INFO     | src.openrouter_client | Received response: 616 characters
+10:53:18 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:53:18 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:53:44 | INFO     | src.openrouter_client | Received response: 744 characters
+10:53:44 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=5/5, completeness=5/5, judge_score=1.00
+10:53:44 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 2 Allen v. Michigan
+10:53:44 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:54:18 | INFO     | src.openrouter_client | Received response: 1219 characters
+10:54:18 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:54:18 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:55:43 | INFO     | src.openrouter_client | Received response: 0 characters
+10:55:43 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:55:43 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:55:43 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:56:17 | INFO     | src.openrouter_client | Received response: 2351 characters
+10:56:17 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=1/5, completeness=1/5, judge_score=0.20
+10:56:17 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 20 Epic Systems v. Lewis
+10:56:17 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:58:04 | INFO     | src.openrouter_client | Received response: 0 characters
+10:58:04 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+10:58:04 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
+10:58:04 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:58:54 | INFO     | src.openrouter_client | Received response: 2024 characters
+10:58:54 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:58:54 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+10:59:45 | INFO     | src.openrouter_client | Received response: 3024 characters
+10:59:45 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=4/5, judge_score=0.80
+10:59:45 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 3 Brown v. Board of Education of Topeka
+10:59:45 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:00:26 | INFO     | src.openrouter_client | Received response: 1384 characters
+11:00:26 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=3/5, judge_score=0.70
+11:00:26 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:02:46 | INFO     | src.openrouter_client | Received response: 0 characters
+11:02:46 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+11:02:46 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:02:46 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:03:11 | INFO     | src.openrouter_client | Received response: 1667 characters
+11:03:11 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=4/5, judge_score=0.80
+11:03:11 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
+11:03:11 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:15:04 | ERROR    | src.openrouter_client | Request failed: ("Connection broken: ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)", ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+11:15:04 | INFO     | src.openrouter_client | Waiting 10.0s before retry (attempt 2)...
+11:15:26 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 2/5)
+11:15:26 | ERROR    | src.openrouter_client | Request failed: HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='openrouter.ai', port=443): Failed to resolve 'openrouter.ai' ([Errno 11001] getaddrinfo failed)"))
+11:15:26 | INFO     | src.openrouter_client | Waiting 20.0s before retry (attempt 3)...
+11:32:01 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 3/5)
+11:32:01 | ERROR    | src.openrouter_client | Request failed: HTTPSConnectionPool(host='openrouter.ai', port=443): Max retries exceeded with url: /api/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='openrouter.ai', port=443): Failed to resolve 'openrouter.ai' ([Errno 11001] getaddrinfo failed)"))
+11:32:01 | INFO     | src.openrouter_client | Waiting 40.0s before retry (attempt 4)...
+11:34:39 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 4/5)
+11:35:27 | INFO     | src.openrouter_client | Received response: 1881 characters
+11:35:27 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=3/5, judge_score=0.70
+11:35:27 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:37:35 | INFO     | src.openrouter_client | Received response: 0 characters
+11:37:35 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+11:37:35 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:37:35 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:37:50 | INFO     | src.openrouter_client | Received response: 2181 characters
+11:37:50 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=3/5, judge_score=0.70
+11:37:50 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 5 Citizens United v. Federal Election Commission
+11:37:50 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:39:54 | INFO     | src.openrouter_client | Received response: 0 characters
+11:39:54 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+11:39:54 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:39:54 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:40:50 | INFO     | src.openrouter_client | Received response: 651 characters
+11:40:50 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=5/5, judge_score=1.00
+11:40:50 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:41:22 | INFO     | src.openrouter_client | Received response: 3053 characters
+11:41:22 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=2/5, judge_score=0.50
+11:41:22 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 6 Google LLC v. Oracle America Inc
+11:41:22 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:42:23 | INFO     | src.openrouter_client | Received response: 678 characters
+11:42:23 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=5/5, completeness=5/5, judge_score=1.00
+11:42:23 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:45:07 | INFO     | src.openrouter_client | Received response: 0 characters
+11:45:07 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+11:45:07 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:45:07 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:46:07 | INFO     | src.openrouter_client | Received response: 4221 characters
+11:46:07 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=2/5, completeness=3/5, judge_score=0.50
+11:46:07 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 7 Torres v. Madrid
+11:46:07 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:47:51 | INFO     | src.openrouter_client | Received response: 4325 characters
+11:47:51 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=2/5, completeness=2/5, judge_score=0.40
+11:47:51 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:49:14 | INFO     | src.openrouter_client | Received response: 980 characters
+11:49:14 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=5/5, completeness=4/5, judge_score=0.90
+11:49:14 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:49:52 | INFO     | src.openrouter_client | Received response: 2857 characters
+11:49:52 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=2/5, completeness=3/5, judge_score=0.50
+11:49:52 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 8 Fulton v. City of Philadelphia
+11:49:52 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:50:25 | INFO     | src.openrouter_client | Received response: 1270 characters
+11:50:25 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=4/5, completeness=4/5, judge_score=0.80
+11:50:25 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:53:01 | INFO     | src.openrouter_client | Received response: 0 characters
+11:53:01 | WARNING  | src.evaluators.judge_evaluator | Failed to parse judge response, using defaults
+11:53:01 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:53:01 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:53:34 | INFO     | src.openrouter_client | Received response: 2127 characters
+11:53:34 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=4/5, completeness=4/5, judge_score=0.80
+11:53:34 | INFO     | src.evaluators.judge_evaluator | Judge evaluation for case: 9 Van Buren v. United States
+11:53:34 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:54:25 | INFO     | src.openrouter_client | Received response: 2623 characters
+11:54:25 | INFO     | src.evaluators.judge_evaluator |   gemini-2.5-flash-lite: accuracy=2/5, completeness=3/5, judge_score=0.50
+11:54:25 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:55:17 | INFO     | src.openrouter_client | Received response: 2523 characters
+11:55:17 | INFO     | src.evaluators.judge_evaluator |   grok-4.1-fast: accuracy=2/5, completeness=3/5, judge_score=0.50
+11:55:17 | INFO     | src.openrouter_client | Calling minimax/minimax-m2.1 (attempt 1/5)
+11:57:11 | INFO     | src.openrouter_client | Received response: 4808 characters
+11:57:11 | INFO     | src.evaluators.judge_evaluator |   llama-4-maverick: accuracy=3/5, completeness=3/5, judge_score=0.60
+11:57:11 | INFO     | __main__ | 
+11:57:11 | INFO     | __main__ | Pillar 3: Embedding-based Coverage
+11:57:11 | INFO     | src.evaluators.coverage_evaluator | Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+11:57:11 | INFO     | sentence_transformers.SentenceTransformer | Use pytorch device_name: cuda:0
+11:57:11 | INFO     | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+11:57:11 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+11:57:12 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+11:57:12 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+11:57:12 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+11:57:13 | INFO     | src.evaluators.coverage_evaluator | Embedding model loaded, threshold=0.5
+11:57:13 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 1 Ontario v. Quon
+11:57:13 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=81.0%, omissions=4
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=85.7%, omissions=3
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=81.0%, omissions=4
+11:57:14 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 10 California v. Texas
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=90.9%, omissions=2
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=81.8%, omissions=4
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=77.3%, omissions=5
+11:57:14 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 11 NCAA v. Alston
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=100.0%, omissions=0
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=100.0%, omissions=0
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=93.3%, omissions=1
+11:57:14 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 12 Financial Oversight Board v. Aurelius
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=83.3%, omissions=4
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=91.7%, omissions=2
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=83.3%, omissions=4
+11:57:14 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 13 Espinoza v. Montana Dept of Revenue
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=73.9%, omissions=6
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=87.0%, omissions=3
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=65.2%, omissions=8
+11:57:14 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 14 American Legion v. American Humanist Assn
+11:57:14 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=63.9%, omissions=13
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=80.6%, omissions=7
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=44.4%, omissions=20
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 15 Kansas v. Glover
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=90.9%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=90.9%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=90.9%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 16 Knick v. Township of Scott
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=80.0%, omissions=6
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=93.3%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=0.0%, omissions=30
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 17 Gill v. Whitford
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=78.6%, omissions=6
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=78.6%, omissions=6
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=75.0%, omissions=7
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 18 Ohio v. American Express
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 19 Encino Motorcars v. Navarro
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=94.7%, omissions=1
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=94.7%, omissions=1
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=89.5%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 2 Allen v. Michigan
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=80.0%, omissions=4
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=95.0%, omissions=1
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=0.0%, omissions=20
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 20 Epic Systems v. Lewis
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=88.2%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=94.1%, omissions=1
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=88.2%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 3 Brown v. Board of Education of Topeka
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=75.0%, omissions=3
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=83.3%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=83.3%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 4 Muldrow v. City of St. Louis, Missouri
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=82.4%, omissions=3
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=88.2%, omissions=2
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=82.4%, omissions=3
+11:57:15 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 5 Citizens United v. Federal Election Commission
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=82.1%, omissions=5
+11:57:15 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=82.1%, omissions=5
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=75.0%, omissions=7
+11:57:16 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 6 Google LLC v. Oracle America Inc
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=84.6%, omissions=4
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=92.3%, omissions=2
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=84.6%, omissions=4
+11:57:16 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 7 Torres v. Madrid
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=83.3%, omissions=3
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=94.4%, omissions=1
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=88.9%, omissions=2
+11:57:16 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 8 Fulton v. City of Philadelphia
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=76.2%, omissions=5
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=85.7%, omissions=3
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=71.4%, omissions=6
+11:57:16 | INFO     | src.evaluators.coverage_evaluator | Coverage evaluation for case: 9 Van Buren v. United States
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   gemini-2.5-flash-lite: coverage=84.0%, omissions=4
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   grok-4.1-fast: coverage=96.0%, omissions=1
+11:57:16 | INFO     | src.evaluators.coverage_evaluator |   llama-4-maverick: coverage=68.0%, omissions=8
+11:57:16 | INFO     | __main__ | 
+11:57:16 | INFO     | __main__ | STEP 5: Computing composite scores
+11:57:16 | INFO     | __main__ | ----------------------------------------
+11:57:16 | INFO     | src.composite_scorer | 1 Ontario v. Quon / gemini-2.5-flash-lite: composite=0.692
+11:57:16 | INFO     | src.composite_scorer | 1 Ontario v. Quon / grok-4.1-fast: composite=0.931
+11:57:16 | INFO     | src.composite_scorer | 1 Ontario v. Quon / llama-4-maverick: composite=0.709
+11:57:16 | INFO     | src.composite_scorer | 10 California v. Texas / gemini-2.5-flash-lite: composite=0.706
+11:57:16 | INFO     | src.composite_scorer | 10 California v. Texas / grok-4.1-fast: composite=0.635
+11:57:16 | INFO     | src.composite_scorer | 10 California v. Texas / llama-4-maverick: composite=0.616
+11:57:16 | INFO     | src.composite_scorer | 11 NCAA v. Alston / gemini-2.5-flash-lite: composite=0.780
+11:57:16 | INFO     | src.composite_scorer | 11 NCAA v. Alston / grok-4.1-fast: composite=0.827
+11:57:16 | INFO     | src.composite_scorer | 11 NCAA v. Alston / llama-4-maverick: composite=0.753
+11:57:16 | INFO     | src.composite_scorer | 12 Financial Oversight Board v. Aurelius / gemini-2.5-flash-lite: composite=0.900
+11:57:16 | INFO     | src.composite_scorer | 12 Financial Oversight Board v. Aurelius / grok-4.1-fast: composite=0.805
+11:57:16 | INFO     | src.composite_scorer | 12 Financial Oversight Board v. Aurelius / llama-4-maverick: composite=0.722
+11:57:16 | INFO     | src.composite_scorer | 13 Espinoza v. Montana Dept of Revenue / gemini-2.5-flash-lite: composite=0.708
+11:57:16 | INFO     | src.composite_scorer | 13 Espinoza v. Montana Dept of Revenue / grok-4.1-fast: composite=0.937
+11:57:16 | INFO     | src.composite_scorer | 13 Espinoza v. Montana Dept of Revenue / llama-4-maverick: composite=0.837
+11:57:16 | INFO     | src.composite_scorer | 14 American Legion v. American Humanist Assn / gemini-2.5-flash-lite: composite=0.761
+11:57:16 | INFO     | src.composite_scorer | 14 American Legion v. American Humanist Assn / grok-4.1-fast: composite=0.733
+11:57:16 | INFO     | src.composite_scorer | 14 American Legion v. American Humanist Assn / llama-4-maverick: composite=0.485
+11:57:16 | INFO     | src.composite_scorer | 15 Kansas v. Glover / gemini-2.5-flash-lite: composite=0.682
+11:57:16 | INFO     | src.composite_scorer | 15 Kansas v. Glover / grok-4.1-fast: composite=0.834
+11:57:16 | INFO     | src.composite_scorer | 15 Kansas v. Glover / llama-4-maverick: composite=0.675
+11:57:16 | INFO     | src.composite_scorer | 16 Knick v. Township of Scott / gemini-2.5-flash-lite: composite=0.695
+11:57:16 | INFO     | src.composite_scorer | 16 Knick v. Township of Scott / grok-4.1-fast: composite=0.682
+11:57:16 | INFO     | src.composite_scorer | 16 Knick v. Township of Scott / llama-4-maverick: composite=0.418
+11:57:16 | INFO     | src.composite_scorer | 17 Gill v. Whitford / gemini-2.5-flash-lite: composite=0.649
+11:57:16 | INFO     | src.composite_scorer | 17 Gill v. Whitford / grok-4.1-fast: composite=0.779
+11:57:16 | INFO     | src.composite_scorer | 17 Gill v. Whitford / llama-4-maverick: composite=0.665
+11:57:16 | INFO     | src.composite_scorer | 19 Encino Motorcars v. Navarro / gemini-2.5-flash-lite: composite=0.895
+11:57:16 | INFO     | src.composite_scorer | 19 Encino Motorcars v. Navarro / grok-4.1-fast: composite=0.766
+11:57:16 | INFO     | src.composite_scorer | 19 Encino Motorcars v. Navarro / llama-4-maverick: composite=0.734
+11:57:16 | INFO     | src.composite_scorer | 2 Allen v. Michigan / gemini-2.5-flash-lite: composite=0.853
+11:57:16 | INFO     | src.composite_scorer | 2 Allen v. Michigan / grok-4.1-fast: composite=0.688
+11:57:16 | INFO     | src.composite_scorer | 2 Allen v. Michigan / llama-4-maverick: composite=0.255
+11:57:16 | INFO     | src.composite_scorer | 20 Epic Systems v. Lewis / gemini-2.5-flash-lite: composite=0.646
+11:57:16 | INFO     | src.composite_scorer | 20 Epic Systems v. Lewis / grok-4.1-fast: composite=0.844
+11:57:16 | INFO     | src.composite_scorer | 20 Epic Systems v. Lewis / llama-4-maverick: composite=0.726
+11:57:16 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / gemini-2.5-flash-lite: composite=0.672
+11:57:16 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / grok-4.1-fast: composite=0.740
+11:57:16 | INFO     | src.composite_scorer | 3 Brown v. Board of Education of Topeka / llama-4-maverick: composite=0.645
+11:57:16 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / gemini-2.5-flash-lite: composite=0.712
+11:57:16 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / grok-4.1-fast: composite=0.749
+11:57:16 | INFO     | src.composite_scorer | 4 Muldrow v. City of St. Louis, Missouri / llama-4-maverick: composite=0.527
+11:57:16 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / gemini-2.5-flash-lite: composite=0.658
+11:57:16 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / grok-4.1-fast: composite=0.893
+11:57:16 | INFO     | src.composite_scorer | 5 Citizens United v. Federal Election Commission / llama-4-maverick: composite=0.662
+11:57:16 | INFO     | src.composite_scorer | 6 Google LLC v. Oracle America Inc / gemini-2.5-flash-lite: composite=0.867
+11:57:16 | INFO     | src.composite_scorer | 6 Google LLC v. Oracle America Inc / grok-4.1-fast: composite=0.673
+11:57:16 | INFO     | src.composite_scorer | 6 Google LLC v. Oracle America Inc / llama-4-maverick: composite=0.560
+11:57:16 | INFO     | src.composite_scorer | 7 Torres v. Madrid / gemini-2.5-flash-lite: composite=0.466
+11:57:16 | INFO     | src.composite_scorer | 7 Torres v. Madrid / grok-4.1-fast: composite=0.693
+11:57:16 | INFO     | src.composite_scorer | 7 Torres v. Madrid / llama-4-maverick: composite=0.539
+11:57:16 | INFO     | src.composite_scorer | 8 Fulton v. City of Philadelphia / gemini-2.5-flash-lite: composite=0.744
+11:57:16 | INFO     | src.composite_scorer | 8 Fulton v. City of Philadelphia / grok-4.1-fast: composite=0.738
+11:57:16 | INFO     | src.composite_scorer | 8 Fulton v. City of Philadelphia / llama-4-maverick: composite=0.649
+11:57:16 | INFO     | src.composite_scorer | 9 Van Buren v. United States / gemini-2.5-flash-lite: composite=0.606
+11:57:16 | INFO     | src.composite_scorer | 9 Van Buren v. United States / grok-4.1-fast: composite=0.594
+11:57:16 | INFO     | src.composite_scorer | 9 Van Buren v. United States / llama-4-maverick: composite=0.718
+11:57:16 | INFO     | __main__ | Best model: x-ai/grok-4.1-fast
+11:57:16 | INFO     | __main__ | Best average score: 0.765
+11:57:16 | INFO     | __main__ | 
+11:57:16 | INFO     | __main__ | STEP 6: Generating reports
+11:57:16 | INFO     | __main__ | ----------------------------------------
+11:57:16 | INFO     | src.reporter | Saved results JSON to: D:\Duke\SCAI-Hackathon-2026\outputs\results.json
+11:57:16 | INFO     | src.reporter | Saved summary report to: D:\Duke\SCAI-Hackathon-2026\outputs\summary_report.md
+11:57:16 | INFO     | __main__ | 
+11:57:16 | INFO     | __main__ | ============================================================
+11:57:16 | INFO     | __main__ | Pipeline complete!
+11:57:16 | INFO     | __main__ | ============================================================
+11:57:16 | INFO     | __main__ | Results saved to: D:\Duke\SCAI-Hackathon-2026\outputs
+11:57:16 | INFO     | __main__ |   - results.json: Full structured results
+11:57:16 | INFO     | __main__ |   - summary_report.md: Human-readable report
+11:57:16 | INFO     | __main__ | 

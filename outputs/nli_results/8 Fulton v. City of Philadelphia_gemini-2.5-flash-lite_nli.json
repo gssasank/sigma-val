@@ -1,0 +1,203 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nIn March 2018, the City of Philadelphia barred Catholic Social Services (CSS) from placing children in foster homes because of its policy of not licensing same-sex couples to be foster parents.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.91748046875,
+        "neutral": 0.0693359375,
+        "entailment": 0.0133056640625
+      }
+    },
+    {
+      "sentence": "CSS sued the City of Philadelphia, asking the court to order the city to renew their contract.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.28076171875,
+        "neutral": 0.56005859375,
+        "entailment": 0.1593017578125
+      }
+    },
+    {
+      "sentence": "CSS argued that its right to free exercise of religion and free speech entitled it to reject qualified same-sex couples because they were same-sex couples, rather than for any reason related to their qualifications to care for children.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.444580078125,
+        "neutral": 0.50390625,
+        "entailment": 0.05145263671875
+      }
+    },
+    {
+      "sentence": "The district court denied CSS's motion for a preliminary injunction, and the Third Circuit affirmed, finding that the City's non-discrimination policy was a neutral, generally applicable law and that CSS had not demonstrated that the City targeted CSS for its religious beliefs or was motivated by ill will against its religion.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.88916015625,
+        "neutral": 0.099853515625,
+        "entailment": 0.0109100341796875
+      }
+    },
+    {
+      "sentence": "Question\n1.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.34228515625,
+        "neutral": 0.07275390625,
+        "entailment": 0.5849609375
+      }
+    },
+    {
+      "sentence": "To succeed on their free exercise claim, must plaintiffs prove that the government would allow the same conduct by someone who held different religious views, or only provide sufficient evidence that a law is not neutral and generally applicable?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.77099609375,
+        "neutral": 0.19677734375,
+        "entailment": 0.03228759765625
+      }
+    },
+    {
+      "sentence": "Should the Court revisit its decision in Employment Division v. Smith?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.008636474609375,
+        "neutral": 0.984375,
+        "entailment": 0.00689697265625
+      }
+    },
+    {
+      "sentence": "Does the government violate the First Amendment by conditioning a religious agency's ability to participate in the foster care system on taking actions and making statements that directly contradict the agency's religious beliefs?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.86572265625,
+        "neutral": 0.1248779296875,
+        "entailment": 0.00917816162109375
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe refusal of Philadelphia to contract with CSS for the provision of foster care services unless CSS agrees to certify same-sex couples as foster parents violates the Free Exercise Clause of the First Amendment.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.7197265625,
+        "neutral": 0.2353515625,
+        "entailment": 0.044708251953125
+      }
+    },
+    {
+      "sentence": "Chief Justice John Roberts authored the majority opinion of the Court.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0223846435546875,
+        "neutral": 0.970703125,
+        "entailment": 0.00699615478515625
+      }
+    },
+    {
+      "sentence": "Philadelphia's actions burdened CSS's religious exercise by forcing it either to curtail its mission or to certify same-sex couples as foster parents, in violation of its stated religious beliefs.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.83740234375,
+        "neutral": 0.1434326171875,
+        "entailment": 0.0191192626953125
+      }
+    },
+    {
+      "sentence": "Although the Court held in Employment Division v. Smith that neutral, generally applicable laws may incidentally burden religion, the Philadelphia law was not neutral and generally applicable because it allowed for exceptions to the anti-discrimination requirement at the sole discretion of the Commissioner.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.168701171875,
+        "neutral": 0.802734375,
+        "entailment": 0.0284576416015625
+      }
+    },
+    {
+      "sentence": "Additionally, CSS's actions do not fall within public accommodations laws because certification as a foster parent is not \"made available to the public\" in the usual sense of the phrase.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0731201171875,
+        "neutral": 0.91943359375,
+        "entailment": 0.007442474365234375
+      }
+    },
+    {
+      "sentence": "Thus, the non-discrimination requirement is subject to strict scrutiny, which requires that the government show the law is necessary to achieve a compelling government interest.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.04754638671875,
+        "neutral": 0.93798828125,
+        "entailment": 0.01428985595703125
+      }
+    },
+    {
+      "sentence": "The Court pointed out that the question is not whether the City has a compelling interest in enforcing its non-discrimination policies generally, but whether it has such an interest in denying an exception to CSS.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.62158203125,
+        "neutral": 0.3466796875,
+        "entailment": 0.031646728515625
+      }
+    },
+    {
+      "sentence": "The Court concluded that it did not.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0286712646484375,
+        "neutral": 0.056549072265625,
+        "entailment": 0.91455078125
+      }
+    },
+    {
+      "sentence": "Justice Amy Coney Barrett wrote a separate concurring opinion in which Justice Brett Kavanaugh joined and in which Justice Stephen Breyer joined as to all but the first paragraph.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.24853515625,
+        "neutral": 0.73486328125,
+        "entailment": 0.0168304443359375
+      }
+    },
+    {
+      "sentence": "Justice Barrett acknowledged strong arguments for overruling Smith but agreed with the majority that the facts of the case did not trigger Smith.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.08172607421875,
+        "neutral": 0.90771484375,
+        "entailment": 0.0106048583984375
+      }
+    },
+    {
+      "sentence": "Justice Samuel Alito authored an opinion concurring in the judgment, in which Justices Clarence Thomas and Neil Gorsuch joined.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.182373046875,
+        "neutral": 0.80419921875,
+        "entailment": 0.0135650634765625
+      }
+    },
+    {
+      "sentence": "Justice Alito would overrule Smith, replacing it with a rule that any law that burdens religious exercise must be subject to strict scrutiny.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0019369125366210938,
+        "neutral": 0.99560546875,
+        "entailment": 0.00267791748046875
+      }
+    },
+    {
+      "sentence": "Justice Gorsuch authored an opinion concurring in the judgment, in which Justices Thomas and Alito joined, criticizing the majority's circumvention of Smith.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1949462890625,
+        "neutral": 0.7890625,
+        "entailment": 0.015869140625
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 7,
+    "neutral": 12,
+    "entailment": 2
+  },
+  "total_sentences": 21,
+  "contradiction_rate": 0.3333333333333333,
+  "entailment_rate": 0.09523809523809523,
+  "neutral_rate": 0.5714285714285714,
+  "nli_score": 0.6666666666666667
+}

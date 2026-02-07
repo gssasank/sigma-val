@@ -1,0 +1,212 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nIn 2012, the U.S. Supreme Court upheld the individual mandate of the Affordable Care Act (ACA) against a constitutional challenge by characterizing the penalty for not buying health insurance as a tax, which Congress has the power to impose.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1568603515625,
+        "neutral": 0.47119140625,
+        "entailment": 0.3720703125
+      }
+    },
+    {
+      "sentence": "In 2017, the Republican-controlled Congress enacted an amendment to the ACA that set the penalty for not buying health insurance to zero, but it left the rest of the ACA in place.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.576171875,
+        "neutral": 0.356689453125,
+        "entailment": 0.067138671875
+      }
+    },
+    {
+      "sentence": "Texas and several other states and individuals filed a lawsuit in federal court challenging the individual mandate again, arguing that because the penalty was zero, it can no longer be characterized as a tax and is therefore unconstitutional.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.3154296875,
+        "neutral": 0.63623046875,
+        "entailment": 0.04815673828125
+      }
+    },
+    {
+      "sentence": "California and several other states joined the lawsuit to defend the individual mandate.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.98828125,
+        "neutral": 0.008392333984375,
+        "entailment": 0.0033283233642578125
+      }
+    },
+    {
+      "sentence": "The federal district court held that the individual mandate is now unconstitutional and that as a result, the entire ACA is invalidated because the individual mandate cannot be \"severed\" from the rest of the Act.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.93603515625,
+        "neutral": 0.0465087890625,
+        "entailment": 0.017578125
+      }
+    },
+    {
+      "sentence": "The U.S. Court of Appeals for the Fifth Circuit upheld the district court's conclusion but remanded the case for reconsideration of whether any part of the ACA survives in the absence of the individual mandate.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.83251953125,
+        "neutral": 0.143310546875,
+        "entailment": 0.024078369140625
+      }
+    },
+    {
+      "sentence": "The Supreme Court granted California's petition for review, as well as Texas's cross-petition for review.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.92138671875,
+        "neutral": 0.05322265625,
+        "entailment": 0.0254364013671875
+      }
+    },
+    {
+      "sentence": "Question\nDo the plaintiffs in this case have standing to challenge the individual mandate of the Affordable Care Act (ACA), which now has a penalty of zero for not buying health insurance?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.88525390625,
+        "neutral": 0.10028076171875,
+        "entailment": 0.014434814453125
+      }
+    },
+    {
+      "sentence": "If the plaintiffs have standing, is the individual mandate unconstitutional?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.04913330078125,
+        "neutral": 0.94482421875,
+        "entailment": 0.006206512451171875
+      }
+    },
+    {
+      "sentence": "If the individual mandate is unconstitutional, is it severable from the remainder of the ACA?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.67236328125,
+        "neutral": 0.311279296875,
+        "entailment": 0.016510009765625
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe plaintiffs lack standing to challenge the Affordable Care Act's minimum essential coverage provision.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.005615234375,
+        "neutral": 0.97900390625,
+        "entailment": 0.01519775390625
+      }
+    },
+    {
+      "sentence": "Justice Stephen Breyer authored the 7-2 majority opinion of the Court.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2587890625,
+        "neutral": 0.69482421875,
+        "entailment": 0.046234130859375
+      }
+    },
+    {
+      "sentence": "To have standing to bring a claim in federal court, a plaintiff must \"allege personal injury fairly traceable to the defendant's allegedly unlawful conduct and likely to be redressed by the requested relief.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.55322265625,
+        "neutral": 0.41064453125,
+        "entailment": 0.03607177734375
+      }
+    },
+    {
+      "sentence": "No plaintiff in this case has shown such an injury.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0255889892578125,
+        "neutral": 0.96533203125,
+        "entailment": 0.0089874267578125
+      }
+    },
+    {
+      "sentence": "With respect to the individual plaintiffs, the Court found the injuries they alleged\u2014past and future payments necessary to carry the minimum essential coverage that \u00a75000A(a) requires\u2014not \"fairly traceable\" to the allegedly unlawful conduct.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.52294921875,
+        "neutral": 0.3935546875,
+        "entailment": 0.0833740234375
+      }
+    },
+    {
+      "sentence": "There is no penalty for noncompliance, only the statute's unenforceable language, which alone is insufficient to establish standing.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.6181640625,
+        "neutral": 0.34619140625,
+        "entailment": 0.03558349609375
+      }
+    },
+    {
+      "sentence": "With respect to the state plaintiffs, the Court found the injuries they alleged not traceable to the government's allegedly unlawful conduct.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2119140625,
+        "neutral": 0.7197265625,
+        "entailment": 0.068603515625
+      }
+    },
+    {
+      "sentence": "The state plaintiffs alleged direct and indirect injuries.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1070556640625,
+        "neutral": 0.87841796875,
+        "entailment": 0.01456451416015625
+      }
+    },
+    {
+      "sentence": "The states alleged indirect injuries in the form of increased costs to run state-operated medical insurance programs, but they failed to show how an unenforceable mandate would cause state residents to enroll in valuable benefits programs that they would otherwise forgo.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.03924560546875,
+        "neutral": 0.93994140625,
+        "entailment": 0.0207061767578125
+      }
+    },
+    {
+      "sentence": "The states alleged direct injuries in the form of increased administrative and related expenses, but those expenses are the result of other provisions of the Act, not \u00a75000A(a) and are thus not fairly traceable to the conduct alleged.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.08612060546875,
+        "neutral": 0.85693359375,
+        "entailment": 0.056854248046875
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas authored a concurring opinion, praising Justice Samuel Alito's dissent in this case (describing the \"epic Affordable Care Act trilogy\") but stopping short of agreeing with his opinion in its entirety because Justice Thomas agreed with the majority that the plaintiffs lack standing in this case.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.180908203125,
+        "neutral": 0.63037109375,
+        "entailment": 0.18896484375
+      }
+    },
+    {
+      "sentence": "Justice Samuel Alito authored a dissenting opinion, which Justice Neil Gorsuch joined, arguing that Texas and the other state plaintiffs have standing and that because the \"tax\" imposed by the individual mandate is now $0, the mandate cannot be sustained under the taxing power.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1212158203125,
+        "neutral": 0.845703125,
+        "entailment": 0.032989501953125
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 10,
+    "neutral": 12,
+    "entailment": 0
+  },
+  "total_sentences": 22,
+  "contradiction_rate": 0.45454545454545453,
+  "entailment_rate": 0.0,
+  "neutral_rate": 0.5454545454545454,
+  "nli_score": 0.5454545454545454
+}

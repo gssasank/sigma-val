@@ -1,0 +1,338 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nIn Bladensburg, Maryland, as part of a memorial park honoring veterans is a 40-foot tall cross, which is the subject of this litigation.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1859130859375,
+        "neutral": 0.5302734375,
+        "entailment": 0.28369140625
+      }
+    },
+    {
+      "sentence": "Construction on the cross began in 1918, and it was widely described using Christian terms and celebrated in Christian services.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.05828857421875,
+        "neutral": 0.2012939453125,
+        "entailment": 0.740234375
+      }
+    },
+    {
+      "sentence": "In 1961, Maryland-National Capital Park and Planning Commission acquired the cross and the land, as well as the responsibility to maintain, repair, and otherwise care for the cross.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.57177734375,
+        "neutral": 0.40625,
+        "entailment": 0.0217742919921875
+      }
+    },
+    {
+      "sentence": "The Commission has spent approximately $117,000 to maintain and repair the cross, and in 2008, it set aside an additional $100,000 for renovations.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.01885986328125,
+        "neutral": 0.974609375,
+        "entailment": 0.006687164306640625
+      }
+    },
+    {
+      "sentence": "Several non-Christian residents of Prince George's County, Maryland, expressed offense at the cross, which allegedly amounts to governmental affiliation with Christianity.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.75390625,
+        "neutral": 0.23828125,
+        "entailment": 0.00803375244140625
+      }
+    },
+    {
+      "sentence": "American Humanist Association is a nonprofit organization advocating for separation of church and state.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.038909912109375,
+        "neutral": 0.9580078125,
+        "entailment": 0.0032329559326171875
+      }
+    },
+    {
+      "sentence": "Together, AHA and the individual residents sued the Commission under 42 U.S.C.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.7587890625,
+        "neutral": 0.07659912109375,
+        "entailment": 0.1644287109375
+      }
+    },
+    {
+      "sentence": "\u00a7 1983, alleging that the Commission's display and maintenance of the cross violates the Establishment Clause.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.19921875,
+        "neutral": 0.71435546875,
+        "entailment": 0.08660888671875
+      }
+    },
+    {
+      "sentence": "Applying the test established in Lemon v. Kurtzman, 403 U.S. 602 (1971), the district court found that the Commission did not violate the Establishment Clause because (1) the cross has a secular purpose, (2) it neither advances nor inhibits religion, and (3) it does not have a primary effect of endorsing religion.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.87451171875,
+        "neutral": 0.1221923828125,
+        "entailment": 0.00351715087890625
+      }
+    },
+    {
+      "sentence": "The Fourth Circuit reversed and remanded.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.04498291015625,
+        "neutral": 0.9423828125,
+        "entailment": 0.01256561279296875
+      }
+    },
+    {
+      "sentence": "Question\n1.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.07965087890625,
+        "neutral": 0.8955078125,
+        "entailment": 0.02471923828125
+      }
+    },
+    {
+      "sentence": "Is the display and maintenance of the cross unconstitutional?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.95068359375,
+        "neutral": 0.0289154052734375,
+        "entailment": 0.0205078125
+      }
+    },
+    {
+      "sentence": "Under what test should the constitutionality of a passive display incorporating religious symbolism be assessed?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1446533203125,
+        "neutral": 0.84521484375,
+        "entailment": 0.00988006591796875
+      }
+    },
+    {
+      "sentence": "Does the expenditure of funds to maintain the cross amount to the government's excessive entanglement with religion?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1309814453125,
+        "neutral": 0.8583984375,
+        "entailment": 0.01071929931640625
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe Bladensburg Cross does not violate the Establishment Clause.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9013671875,
+        "neutral": 0.09185791015625,
+        "entailment": 0.007030487060546875
+      }
+    },
+    {
+      "sentence": "Justice Samuel Alito authored the opinion of the Court, joined by Chief Justice John Roberts and Justices Stephen Breyer and Brett Kavanaugh.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0164337158203125,
+        "neutral": 0.97509765625,
+        "entailment": 0.00833892822265625
+      }
+    },
+    {
+      "sentence": "Justice Elena Kagan joined the majority opinion in part.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0017137527465820312,
+        "neutral": 0.9970703125,
+        "entailment": 0.0012350082397460938
+      }
+    },
+    {
+      "sentence": "The Court explained that although the cross originated as a Christian symbol, it has also taken on a secular meaning.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.09185791015625,
+        "neutral": 0.89990234375,
+        "entailment": 0.0084686279296875
+      }
+    },
+    {
+      "sentence": "In particular, the cross became a symbol of World War I as evidenced by its use in the present controversy.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0645751953125,
+        "neutral": 0.92626953125,
+        "entailment": 0.00902557373046875
+      }
+    },
+    {
+      "sentence": "The Lemon test, which the Court first articulated in 1971 as a way to discern Establishment Clause violations, does not serve its intended purpose, particularly as applied to religious symbols or monuments.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.020233154296875,
+        "neutral": 0.92578125,
+        "entailment": 0.05389404296875
+      }
+    },
+    {
+      "sentence": "Thus, when the question arises whether to keep a religious monument in place (as opposed to a question whether to put up a new one), there should be a presumption that the monument is constitutional.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.10198974609375,
+        "neutral": 0.88720703125,
+        "entailment": 0.01055908203125
+      }
+    },
+    {
+      "sentence": "Applying this presumption rather than the Lemon test, the Court found the Bladensburg Cross does not violate the Establishment Clause because it has historical importance beyond its admittedly Christian symbolism.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.033172607421875,
+        "neutral": 0.9619140625,
+        "entailment": 0.00502777099609375
+      }
+    },
+    {
+      "sentence": "Justice Breyer joined Justice Alito's opinion in full but wrote a separate concurrence joined by Justice Kagan to highlight his belief that there is no single test for Establishment Clause violations.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0175323486328125,
+        "neutral": 0.9765625,
+        "entailment": 0.00612640380859375
+      }
+    },
+    {
+      "sentence": "Rather, a court asked to resolve such questions must consider \"the basic purposes that the Religion Clauses were meant to serve: assuring religious liberty and tolerance for all, avoiding religiously based social conflict, and maintaining that separation of church and state that allows each to flourish in its separate sphere.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1114501953125,
+        "neutral": 0.875,
+        "entailment": 0.01338958740234375
+      }
+    },
+    {
+      "sentence": "Justice Kavanaugh also joined Justice Alito's opinion in full and also wrote his own concurring opinion.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.006725311279296875,
+        "neutral": 0.9892578125,
+        "entailment": 0.00403594970703125
+      }
+    },
+    {
+      "sentence": "He even more harshly criticized the Lemon test, arguing that \"the Court's decisions over the span of several decades demonstrate that the Lemon test is not good law and does not apply to Establishment Clause cases in any of\" five categories, which he enumerated.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.01116943359375,
+        "neutral": 0.9755859375,
+        "entailment": 0.01342010498046875
+      }
+    },
+    {
+      "sentence": "Justice Kagan joined most of Justice Alito's opinion but wrote a separate concurrence to note that, although \"rigid application of the Lemon test does not solve every Establishment Clause problem,\" courts should still focus on the purpose and effect of government action in deciding whether it violates the Constitution.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.033233642578125,
+        "neutral": 0.95751953125,
+        "entailment": 0.00911712646484375
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas wrote a separate opinion concurring in the judgment, but based on entirely different reasoning.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0088043212890625,
+        "neutral": 0.98779296875,
+        "entailment": 0.0036182403564453125
+      }
+    },
+    {
+      "sentence": "Justice Thomas does not believe the Establishment Clause applies to state and local governments, and even if it did, it applies only to prevent coercive action by the government.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.002292633056640625,
+        "neutral": 0.99072265625,
+        "entailment": 0.00720977783203125
+      }
+    },
+    {
+      "sentence": "Justice Thomas would overrule the Lemon test in all contexts.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00034427642822265625,
+        "neutral": 0.998046875,
+        "entailment": 0.0014095306396484375
+      }
+    },
+    {
+      "sentence": "Justice Neil Gorsuch wrote a separate opinion concurring in the judgment, in which Justice Thomas joined.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.021453857421875,
+        "neutral": 0.97265625,
+        "entailment": 0.005840301513671875
+      }
+    },
+    {
+      "sentence": "Justice Gorsuch would dismiss the lawsuit for lack of standing, arguing that simply being offended by the cross's presence is insufficient to meet the injury requirement of Article III standing.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00545501708984375,
+        "neutral": 0.986328125,
+        "entailment": 0.0084381103515625
+      }
+    },
+    {
+      "sentence": "Justice Ruth Bader Ginsburg wrote a dissenting opinion, in which Justice Sonia Sotomayor joined.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0173797607421875,
+        "neutral": 0.97705078125,
+        "entailment": 0.005741119384765625
+      }
+    },
+    {
+      "sentence": "Justice Ginsburg argued that the cross \"is the foremost symbol of the Christian faith,\" and using it as a war memorial doesn't change that.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0028285980224609375,
+        "neutral": 0.9931640625,
+        "entailment": 0.004131317138671875
+      }
+    },
+    {
+      "sentence": "Maryland's decision to maintain that Christian symbol on public land \"elevates Christianity over other faiths, and religion over nonreligion.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.053314208984375,
+        "neutral": 0.9326171875,
+        "entailment": 0.01406097412109375
+      }
+    },
+    {
+      "sentence": "Justice Ginsburg additionally pointed out that an appropriate remedy for an Establishment Clause violation is not necessarily to destroy the memorial, as the majority suggests, but to transfer title to the land on which it sits to a private entity\u2014in fact, a private entity owned the land when the cross was first erected.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.006809234619140625,
+        "neutral": 0.9892578125,
+        "entailment": 0.0038356781005859375
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 6,
+    "neutral": 29,
+    "entailment": 1
+  },
+  "total_sentences": 36,
+  "contradiction_rate": 0.16666666666666666,
+  "entailment_rate": 0.027777777777777776,
+  "neutral_rate": 0.8055555555555556,
+  "nli_score": 0.8333333333333334
+}

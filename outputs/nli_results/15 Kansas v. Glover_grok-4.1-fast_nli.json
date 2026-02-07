@@ -1,0 +1,212 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nWhile on patrol, a Kansas police officer ran a registration check on a pickup truck with a Kansas license plate.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.72119140625,
+        "neutral": 0.01050567626953125,
+        "entailment": 0.268310546875
+      }
+    },
+    {
+      "sentence": "Upon running the check, the officer learned that the truck was registered to Charles Glover, Jr., and that his license had been revoked.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.349365234375,
+        "neutral": 0.01605224609375,
+        "entailment": 0.634765625
+      }
+    },
+    {
+      "sentence": "Acting on suspicion that the owner was unlawfully operating the vehicle (based on the assumption that the registered owner of the truck was also the driver), the officer stopped the truck.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.177001953125,
+        "neutral": 0.0283355712890625,
+        "entailment": 0.79443359375
+      }
+    },
+    {
+      "sentence": "The officer confirmed that Glover was the driver and issued him a citation for being a habitual violator of Kansas traffic laws.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.031890869140625,
+        "neutral": 0.0472412109375,
+        "entailment": 0.9208984375
+      }
+    },
+    {
+      "sentence": "Glover moved to suppress all evidence from the stop, arguing that the stop violated his Fourth Amendment right against unreasonable searches and seizures.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.09405517578125,
+        "neutral": 0.0255126953125,
+        "entailment": 0.88037109375
+      }
+    },
+    {
+      "sentence": "According to Glover, the police officer lacked reasonable suspicion to pull him over.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.66845703125,
+        "neutral": 0.0216064453125,
+        "entailment": 0.31005859375
+      }
+    },
+    {
+      "sentence": "The state argued that a law enforcement officer may infer that the owner of a vehicle is the one driving the vehicle, absent information to the contrary, and the knowledge that the owner has a revoked license combined with that inference gives rise to reasonable suspicion to conduct an investigative stop.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.92578125,
+        "neutral": 0.03057861328125,
+        "entailment": 0.043731689453125
+      }
+    },
+    {
+      "sentence": "The state trial court concluded that it is not reasonable for an officer to infer that the registered owner of a vehicle is also its driver and granted Glover's motion to suppress.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0307464599609375,
+        "neutral": 0.0037937164306640625,
+        "entailment": 0.96533203125
+      }
+    },
+    {
+      "sentence": "The appellate court reversed, and the Kansas Supreme Court granted review.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.630859375,
+        "neutral": 0.0284576416015625,
+        "entailment": 0.340576171875
+      }
+    },
+    {
+      "sentence": "The supreme court reversed the lower court, holding that the inference impermissibly \"stacked\" assumptions and would relieve the state of its burden of showing reasonable suspicion for a stop.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.6669921875,
+        "neutral": 0.0625,
+        "entailment": 0.270263671875
+      }
+    },
+    {
+      "sentence": "Question\nFor purposes of an investigative stop under the Fourth Amendment, is it reasonable for an officer to suspect that the registered owner of a vehicle is the one driving the vehicle absent any information to the contrary?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.7607421875,
+        "neutral": 0.017333984375,
+        "entailment": 0.2218017578125
+      }
+    },
+    {
+      "sentence": "Conclusion\nWhen a police officer lacks information to the contrary, it is reasonable under the Fourth Amendment for the officer to assume that the driver of a vehicle is its owner, and if the owner's license is revoked, to conduct an investigative stop of the vehicle.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.67822265625,
+        "neutral": 0.07379150390625,
+        "entailment": 0.2481689453125
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas wrote the opinion for the 8-1 majority.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.059906005859375,
+        "neutral": 0.07855224609375,
+        "entailment": 0.861328125
+      }
+    },
+    {
+      "sentence": "Under the Fourth Amendment, a police officer may make a \"brief investigative traffic stop\" when he has \"a particularized and objective basis\" to suspect legal wrongdoing.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.8662109375,
+        "neutral": 0.0174407958984375,
+        "entailment": 0.11627197265625
+      }
+    },
+    {
+      "sentence": "Courts must permit officers to use common sense to make judgments and inferences about human behavior.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.8740234375,
+        "neutral": 0.09356689453125,
+        "entailment": 0.032470703125
+      }
+    },
+    {
+      "sentence": "In this case, the police officer's common-sense inference was that the vehicle's owner was most likely the driver, which provided sufficient suspicion to stop the vehicle.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.427001953125,
+        "neutral": 0.07049560546875,
+        "entailment": 0.50244140625
+      }
+    },
+    {
+      "sentence": "It does not matter that a vehicle's driver is not always its registered owner; the officer's judgment was based on common-sense judgment and experience.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0777587890625,
+        "neutral": 0.05474853515625,
+        "entailment": 0.86767578125
+      }
+    },
+    {
+      "sentence": "Thus he had reasonable suspicion, and the traffic stop did not violate the Fourth Amendment.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0015058517456054688,
+        "neutral": 0.01033782958984375,
+        "entailment": 0.98828125
+      }
+    },
+    {
+      "sentence": "Justice Elena Kagan authored a concurring opinion, in which Justice Ruth Bader Ginsburg joined, to point out that the license-revocation alert does not end the inquiry because, in a similar setting with slightly different facts, there might not be reasonable suspicion.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.1951904296875,
+        "neutral": 0.258056640625,
+        "entailment": 0.546875
+      }
+    },
+    {
+      "sentence": "Justice Kagan specifically described that most license suspensions (as opposed to revocations) do not relate to driving at all but are highly correlated with poverty.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.00556182861328125,
+        "neutral": 0.40087890625,
+        "entailment": 0.59375
+      }
+    },
+    {
+      "sentence": "Justice Sonia Sotomayor authored a dissenting opinion, arguing that the Court's decision ignores \"key foundations of our reasonable-suspicion jurisprudence and impermissibly and unnecessarily reduces the State's burden of proof.\"",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.1484375,
+        "neutral": 0.1597900390625,
+        "entailment": 0.69189453125
+      }
+    },
+    {
+      "sentence": "Justice Sotomayor disagreed with the majority's conclusion that seizing the vehicle was constitutional because drivers with revoked licenses in Kansas have demonstrated a disregard for the law, arguing that that conclusion \"flips the burden of proof.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.02667236328125,
+        "neutral": 0.8798828125,
+        "entailment": 0.0933837890625
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 9,
+    "neutral": 1,
+    "entailment": 12
+  },
+  "total_sentences": 22,
+  "contradiction_rate": 0.4090909090909091,
+  "entailment_rate": 0.5454545454545454,
+  "neutral_rate": 0.045454545454545456,
+  "nli_score": 0.5909090909090908
+}

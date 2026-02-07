@@ -1,0 +1,185 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nEncino Motorcars, LLC, which sells and services Mercedes-Benz cars, employed Hector Navarro and others as \"service advisors.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.251708984375,
+        "neutral": 0.728515625,
+        "entailment": 0.0196075439453125
+      }
+    },
+    {
+      "sentence": "Their role was to greet car owners upon arrival in the service area of the dealership, listen to customers' concerns about their cars, evaluate the repair and maintenance needs of the cars, suggest services, write up estimates, and follow up with the customer while repair work was being done.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2451171875,
+        "neutral": 0.69140625,
+        "entailment": 0.06341552734375
+      }
+    },
+    {
+      "sentence": "Navarro and the other plaintiffs alleged in federal district court that Encino Motorcars violated the Fair Labor Standards Act (FLSA) by failing to pay them overtime wages.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.91357421875,
+        "neutral": 0.0694580078125,
+        "entailment": 0.0167694091796875
+      }
+    },
+    {
+      "sentence": "The district court dismissed the claim, finding that the FLSA exempts service advisors from its overtime compensation provisions.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9326171875,
+        "neutral": 0.0367431640625,
+        "entailment": 0.030517578125
+      }
+    },
+    {
+      "sentence": "A panel of the Ninth Circuit reversed, using the principle of Chevron deference to rely on a regulation promulgated by the Department of Labor in 2011 interpreting the statutory exemption as not encompassing service providers.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.84130859375,
+        "neutral": 0.056243896484375,
+        "entailment": 0.10260009765625
+      }
+    },
+    {
+      "sentence": "The US Supreme Court vacated the panel's decision, holding that the regulation lacked sufficient explanation and thus was not entitled to deference.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.63525390625,
+        "neutral": 0.3388671875,
+        "entailment": 0.0258636474609375
+      }
+    },
+    {
+      "sentence": "On remand, the Ninth Circuit formulated its own interpretation of the applicable FLSA provision and concluded that the exemption does not encompass service advisors.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.72607421875,
+        "neutral": 0.2083740234375,
+        "entailment": 0.06573486328125
+      }
+    },
+    {
+      "sentence": "Question\nAre service advisors at car dealerships exempt under 29 U.S.C.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.96630859375,
+        "neutral": 0.01861572265625,
+        "entailment": 0.01505279541015625
+      }
+    },
+    {
+      "sentence": "\u00a7 213(b)(10)(A) from the Fair Labor Standards Act's overtime-pay requirements?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.80712890625,
+        "neutral": 0.15283203125,
+        "entailment": 0.040008544921875
+      }
+    },
+    {
+      "sentence": "Conclusion\nIn a 5-4 decision, the Court reversed and remanded the case back to the Ninth Circuit, holding that because service advisors at car dealerships are \"salesm[e]n .",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.30029296875,
+        "neutral": 0.60009765625,
+        "entailment": 0.099853515625
+      }
+    },
+    {
+      "sentence": "primarily engaged in .",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.6357421875,
+        "neutral": 0.343994140625,
+        "entailment": 0.0199737548828125
+      }
+    },
+    {
+      "sentence": "servicing automobiles,\" 29 U.S.C.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.67578125,
+        "neutral": 0.306396484375,
+        "entailment": 0.017852783203125
+      }
+    },
+    {
+      "sentence": "\u00a7 213(b)(10)(A), they are exempt from the FLSA's overtime-pay requirements.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.943359375,
+        "neutral": 0.037139892578125,
+        "entailment": 0.0193023681640625
+      }
+    },
+    {
+      "sentence": "Construing the relevant portions of the statute, the Court explained that a service advisor is clearly a \"salesman\" who sells services to customers for their vehicles.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.98876953125,
+        "neutral": 0.003932952880859375,
+        "entailment": 0.007266998291015625
+      }
+    },
+    {
+      "sentence": "The Court also concluded that service advisors are \"primarily engaged in .",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.469970703125,
+        "neutral": 0.489013671875,
+        "entailment": 0.0411376953125
+      }
+    },
+    {
+      "sentence": "servicing automobiles\" since they are integral in the process of providing maintenance and repair services to customers, even if they do not spend most of their time physically repairing vehicles.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.94482421875,
+        "neutral": 0.044036865234375,
+        "entailment": 0.0111846923828125
+      }
+    },
+    {
+      "sentence": "The Court rejected the Ninth Circuit's use of the distributive canon, as well as its conclusion that FLSA exemptions should be construed narrowly in holding that service advisors were not exempt.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.86669921875,
+        "neutral": 0.114990234375,
+        "entailment": 0.0185546875
+      }
+    },
+    {
+      "sentence": "It also rejected the appellate court's reliance on a 1966-67 DOL Occupational Outlook Handbook and the FLSA legislative history, both of which the Court found unpersuasive.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1407470703125,
+        "neutral": 0.83837890625,
+        "entailment": 0.0208587646484375
+      }
+    },
+    {
+      "sentence": "Justice Ginsburg filed a dissenting opinion, in which Justices Breyer, Sotomayor, and Kagan joined.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.12469482421875,
+        "neutral": 0.85791015625,
+        "entailment": 0.017181396484375
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 13,
+    "neutral": 6,
+    "entailment": 0
+  },
+  "total_sentences": 19,
+  "contradiction_rate": 0.6842105263157895,
+  "entailment_rate": 0.0,
+  "neutral_rate": 0.3157894736842105,
+  "nli_score": 0.3157894736842105
+}

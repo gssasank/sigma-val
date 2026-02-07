@@ -1,0 +1,187 @@
+{
+  "sentence_results": [
+    {
+      "ground_truth_sentence": "Facts of the case\n\nWhen Google implemented its Android Operating System (Android OS), it wrote its own programming language based on Java, which is owned by Oracle.",
+      "best_match": "Facts of the Case\n\nOracle America, Inc. (Oracle) owned the copyright to Java SE, a computer platform utilizing the Java programming language.",
+      "similarity": 0.7005224227905273,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "To facilitate developers writing their own programs for Android OS, Google's version used the same names, organization, and functionality as Java's Application Programming Interfaces (APIs).",
+      "best_match": "Google copied only what was necessary to allow programmers familiar with Java to work in the new Android smartphone environment without having to learn an entirely new system.",
+      "similarity": 0.6924079060554504,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Oracle sued Google for copyright infringement, but the federal district judge held that APIs are not subject to copyright because permitting a private entity to own the copyright to a programming language would stifle innovation and collaboration, contrary to the goals of copyright.",
+      "best_match": "Conclusion/Holding\n\nThe Supreme Court held that Google's copying of the Java SE API, specifically the declaring code, was a fair use as a matter of law.",
+      "similarity": 0.6446709036827087,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "The U.S. Court of Appeals for the Federal Circuit reversed the lower court, finding that the Java APIs are copyrightable but leaving open the possibility of a fair use defense.",
+      "best_match": "Conclusion/Holding\n\nThe Supreme Court held that Google's copying of the Java SE API, specifically the declaring code, was a fair use as a matter of law.",
+      "similarity": 0.6856558322906494,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "The U.S. Supreme Court denied Google's petition for certiorari.",
+      "best_match": "However, the Federal Circuit reversed this finding, ruling as a matter of law that Google's copying was not fair use.",
+      "similarity": 0.5647299289703369,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Upon remand to the district court, a jury found that Google's use of the Java API was fair use.",
+      "best_match": "Conclusion/Holding\n\nThe Supreme Court held that Google's copying of the Java SE API, specifically the declaring code, was a fair use as a matter of law.",
+      "similarity": 0.7958567142486572,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Oracle appealed, and the Federal Circuit again reversed the lower court.",
+      "best_match": "The Court reversed the judgment of the Federal Circuit.",
+      "similarity": 0.7251167893409729,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "The Federal Circuit held that Google's use was not fair as a matter of law.",
+      "best_match": "However, the Federal Circuit reversed this finding, ruling as a matter of law that Google's copying was not fair use.",
+      "similarity": 0.832646369934082,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Question\n1.",
+      "best_match": "Legal Question(s)\n\nThe Supreme Court addressed two primary legal questions:\n1.",
+      "similarity": 0.47608157992362976,
+      "is_covered": false
+    },
+    {
+      "ground_truth_sentence": "Does copyright protection extend to a software interface?",
+      "best_match": "The Court also expressed concern that enforcing copyright on such interfaces could harm public creativity by creating a \"lock\" on future innovation.",
+      "similarity": 0.48563820123672485,
+      "is_covered": false
+    },
+    {
+      "ground_truth_sentence": "If so, does the petitioner's use of a software interface in the context of creating a new computer program constitute fair use?",
+      "best_match": "The Court concluded that, when applied to the functional nature of computer programs and the specific context of reimplementing a user interface to enable programmers to use their existing skills in a new and transformative program, Google's copying constituted fair use.",
+      "similarity": 0.5731258392333984,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Conclusion\nAssuming a software interface may be subject to copyright protection, Google's limited copying of the Java SE Application Programming Interface constituted a fair use of that material under copyright law.",
+      "best_match": "The Court concluded that, when applied to the functional nature of computer programs and the specific context of reimplementing a user interface to enable programmers to use their existing skills in a new and transformative program, Google's copying constituted fair use.",
+      "similarity": 0.758429765701294,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Justice Stephen Breyer authored the 6-2 majority opinion.",
+      "best_match": "Here is a summary of the Supreme Court's opinion in *Google LLC v. Oracle America, Inc.*:\n\n### 1.",
+      "similarity": 0.3554932177066803,
+      "is_covered": false
+    },
+    {
+      "ground_truth_sentence": "Copyright law aims to promote the progress of science and useful arts, by simultaneously granting creators exclusive copyrights and limiting the scope of such rights through the fair use doctrine.",
+      "best_match": "The Court also expressed concern that enforcing copyright on such interfaces could harm public creativity by creating a \"lock\" on future innovation.",
+      "similarity": 0.614423394203186,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "To decide no more than necessary to resolve the case, the Court assumed that software code is subject to copyright protection.",
+      "best_match": "This nature, the Court reasoned, places it further from the \"core of copyright\" than many other computer programs.",
+      "similarity": 0.6851415634155273,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Courts consider four statutory factors in evaluating whether a secondary use is fair.",
+      "best_match": "The Court's reasoning centered on an analysis of the four statutory fair use factors:\n\n*   **Nature of the Copyrighted Work:** The Court found this factor weighed in favor of fair use.",
+      "similarity": 0.7331246733665466,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "First, Google's use of the Java APIs is transformative.",
+      "best_match": "To facilitate adoption by the millions of programmers familiar with Java, Google copied approximately 11,500 lines of code from Java SE's Application Programming Interface (API).",
+      "similarity": 0.6260175704956055,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Google copied only what was necessary to allow programmers to work in a different computing environment but with a familiar programming language.",
+      "best_match": "Google copied only what was necessary to allow programmers familiar with Java to work in the new Android smartphone environment without having to learn an entirely new system.",
+      "similarity": 0.7579044103622437,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Second, the copied lines are \"inherently bound together with uncopyrightable ideas,\" suggesting that the application of fair use to this context is unlikely to undermine the general copyright protection that Congress provided for computer programs.",
+      "best_match": "The Court explicitly stated that to resolve the case, it would *assume* for argument's sake that the copied lines were copyrightable and focus its analysis on the fair use question.",
+      "similarity": 0.735579788684845,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Third, Google copied only .4% of the entire API, weighing in favor of fair use.",
+      "best_match": "*   **Amount and Substantiality of the Portion Used:** While Google copied a significant amount of declaring code (11,500 lines), the Court considered this in relation to the entire API (2.86 million lines), finding the copied portion to be a small percentage.",
+      "similarity": 0.6908119916915894,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Finally, the record shows that Google's new smartphone platform is not a market substitute for Java SE.",
+      "best_match": "The evidence suggested that Google's Android platform was not a market substitute for Java SE.",
+      "similarity": 0.8898763060569763,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Because all four factors support a finding of fair use, Google's limited copying constituted fair use.",
+      "best_match": "Initially, the courts considered whether the copied lines were copyrightable and, if so, whether Google's use constituted \"fair use.\"",
+      "similarity": 0.7129236459732056,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Justice Clarence Thomas authored a dissenting opinion, in which Justice Samuel Alito joined, arguing that the Court should have addressed the question whether Oracle's code is copyrightable.",
+      "best_match": "Here is a summary of the Supreme Court's opinion in *Google LLC v. Oracle America, Inc.*:\n\n### 1.",
+      "similarity": 0.5380775332450867,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Justice Thomas would have concluded that it is, and then he would have found that Google's use of that copyrighted code was not fair.",
+      "best_match": "If the declaring code is copyrightable, did Google's copying of this code constitute a \"fair use\" under the Copyright Act, thereby excusing it from liability for copyright infringement?",
+      "similarity": 0.747603178024292,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "By copying Oracle's code, Google \"erased 97.5% of the value of Oracle's partnership with Amazon, made tens of billions of dollars, and established its position as the owner of the largest mobile operating system in the world.\"",
+      "best_match": "Facts of the Case\n\nOracle America, Inc. (Oracle) owned the copyright to Java SE, a computer platform utilizing the Java programming language.",
+      "similarity": 0.56845623254776,
+      "is_covered": true
+    },
+    {
+      "ground_truth_sentence": "Justice Amy Coney Barrett took no part in the consideration or decision of the case.",
+      "best_match": "The Court reversed the judgment of the Federal Circuit.",
+      "similarity": 0.419232040643692,
+      "is_covered": false
+    }
+  ],
+  "omissions": [
+    {
+      "sentence": "Question\n1.",
+      "best_similarity": 0.47608157992362976,
+      "best_match": "Legal Question(s)\n\nThe Supreme Court addressed two primary legal questions:\n1."
+    },
+    {
+      "sentence": "Does copyright protection extend to a software interface?",
+      "best_similarity": 0.48563820123672485,
+      "best_match": "The Court also expressed concern that enforcing copyright on such interfaces could harm public creativity by creating a \"lock\" on future innovation."
+    },
+    {
+      "sentence": "Justice Stephen Breyer authored the 6-2 majority opinion.",
+      "best_similarity": 0.3554932177066803,
+      "best_match": "Here is a summary of the Supreme Court's opinion in *Google LLC v. Oracle America, Inc.*:\n\n### 1."
+    },
+    {
+      "sentence": "Justice Amy Coney Barrett took no part in the consideration or decision of the case.",
+      "best_similarity": 0.419232040643692,
+      "best_match": "The Court reversed the judgment of the Federal Circuit."
+    }
+  ],
+  "total_gt_sentences": 26,
+  "covered_sentences": 22,
+  "coverage_percentage": 84.61538461538461,
+  "coverage_score": 0.8461538461538461,
+  "threshold": 0.5
+}

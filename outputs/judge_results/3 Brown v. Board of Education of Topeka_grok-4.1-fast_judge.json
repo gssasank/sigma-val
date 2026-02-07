@@ -1,20 +1,12 @@
 {
-  "factual_accuracy": 4,
-  "completeness": 4,
-  "factual_errors": [
-    {
-      "error_quote": "The consolidated cases\u2014Brown et al. v. Board of Education of Topeka et al. (No. 1, appeal from the United States District Court for the District of Kansas), Briggs et al. v. Elliott et al. (No. 2, appeal from the United States District Court for the Eastern District of South Carolina), Davis et al. v. County School Board of Prince Edward County, Virginia, et al. (No. 4, appeal from the United States District Court for the Eastern District of Virginia), and Gebhart et al. v. Belton et al. (No. 10, certiorari to the Supreme Court of Delaware)",
-      "issue": "The generated summary omits Washington D.C. from the consolidated cases, listing only four cases from Kansas, South Carolina, Virginia, and Delaware, while the reference summary explicitly states the cases arose in Kansas, South Carolina, Virginia, Delaware, and Washington D.C.",
-      "correct_info": "The reference summary states: 'This case was the consolidation of cases arising in Kansas, South Carolina, Virginia, Delaware, and Washington D.C.'"
-    }
-  ],
+  "factual_accuracy": 3,
+  "completeness": 3,
+  "factual_errors": [],
   "hedging_detected": false,
   "hedging_examples": [],
-  "key_omissions": [
-    "Washington D.C. as one of the jurisdictions in the consolidated cases",
-    "Explicit mention that Warren relied on social science studies rather than court precedent",
-    "That Warren used accessible language because he felt it was necessary for all Americans to understand its logic"
-  ],
-  "overall_assessment": "The generated summary is highly detailed and factually accurate regarding the legal proceedings, case citations, and holding, but it omits Washington D.C. from the consolidated cases and lacks some contextual details from the reference such as Warren's reliance on social science studies and his intentional use of accessible language. The summary is comprehensive in its coverage of the legal issues and reasoning but misses minor but notable elements from the reference.",
-  "judge_score": 0.8
+  "key_omissions": [],
+  "overall_assessment": "Parse error - could not extract structured evaluation",
+  "parse_error": true,
+  "raw_response": "",
+  "judge_score": 0.6
 }

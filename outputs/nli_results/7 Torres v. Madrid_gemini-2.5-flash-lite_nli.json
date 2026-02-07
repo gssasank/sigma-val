@@ -1,0 +1,176 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nIn 2014, Roxanne Torres was involved in an incident with police officers in which she was operating a vehicle under the influence of methamphetamine and in the process of trying to get away, endangered the two officers pursuing her.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.701171875,
+        "neutral": 0.27880859375,
+        "entailment": 0.0203399658203125
+      }
+    },
+    {
+      "sentence": "In the process, one of the officers shot and injured her.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.83251953125,
+        "neutral": 0.1417236328125,
+        "entailment": 0.02593994140625
+      }
+    },
+    {
+      "sentence": "Torres pleaded no contest to three crimes: (1) aggravated fleeing from a law enforcement officer, (2) assault on a police officer, and (3) unlawfully taking a motor vehicle.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.75146484375,
+        "neutral": 0.225830078125,
+        "entailment": 0.0227203369140625
+      }
+    },
+    {
+      "sentence": "In October 2016, she filed a civil-rights complaint in federal court against the two officers, alleging claims including excessive force and conspiracy to engage in excessive force.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.63623046875,
+        "neutral": 0.343994140625,
+        "entailment": 0.019805908203125
+      }
+    },
+    {
+      "sentence": "Construing Torres's complaint as asserting the excessive-force claims under the Fourth Amendment, the court concluded that the officers were entitled to qualified immunity.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.433349609375,
+        "neutral": 0.517578125,
+        "entailment": 0.049224853515625
+      }
+    },
+    {
+      "sentence": "In the court's view, the officers had not seized Torres at the time of the shooting, and without a seizure, there could be no Fourth Amendment violation.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9111328125,
+        "neutral": 0.07073974609375,
+        "entailment": 0.018341064453125
+      }
+    },
+    {
+      "sentence": "The U.S. Court of Appeals for the Tenth Circuit affirmed.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.556640625,
+        "neutral": 0.42431640625,
+        "entailment": 0.0189056396484375
+      }
+    },
+    {
+      "sentence": "Question\nMust physical force used to detain a suspect be successful to constitute a \"seizure\" under the Fourth Amendment?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.90234375,
+        "neutral": 0.07781982421875,
+        "entailment": 0.0200347900390625
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe application of physical force to the body of a person with intent to restrain is a seizure, even if the force does not succeed in subduing the person.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9140625,
+        "neutral": 0.0753173828125,
+        "entailment": 0.0108489990234375
+      }
+    },
+    {
+      "sentence": "Chief Justice John Roberts authored the majority opinion.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.305419921875,
+        "neutral": 0.6806640625,
+        "entailment": 0.0140380859375
+      }
+    },
+    {
+      "sentence": "Under the Court's precedents, common law arrests are considered seizures under the Fourth Amendment, and the application of force to the body of a person with intent to restrain constitutes an arrest even if the arrestee escapes.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.984375,
+        "neutral": 0.01068115234375,
+        "entailment": 0.004749298095703125
+      }
+    },
+    {
+      "sentence": "The use of a device, here, a gun, to effect the arrest, makes no difference in the outcome; it is still a seizure.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.95751953125,
+        "neutral": 0.035919189453125,
+        "entailment": 0.006580352783203125
+      }
+    },
+    {
+      "sentence": "There is no reason to draw an \"artificial line\" between grasping an arrestee with a hand and using some other means of applying physical force to effect an arrest.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.99267578125,
+        "neutral": 0.006519317626953125,
+        "entailment": 0.0007119178771972656
+      }
+    },
+    {
+      "sentence": "The key consideration is whether the conduct objectively manifests the intent to restrain; subjective perceptions are irrelevant.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.76123046875,
+        "neutral": 0.1378173828125,
+        "entailment": 0.10076904296875
+      }
+    },
+    {
+      "sentence": "Additionally, the requirement of intent to restrain lasts only as long as the application of force.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.470703125,
+        "neutral": 0.4951171875,
+        "entailment": 0.03411865234375
+      }
+    },
+    {
+      "sentence": "In this case, the officers' conduct clearly manifested intent to restrain Torres and was thus a seizure under the Fourth Amendment.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.86181640625,
+        "neutral": 0.083984375,
+        "entailment": 0.054229736328125
+      }
+    },
+    {
+      "sentence": "Justice Amy Coney Barrett took no part in the consideration or decision of the case.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.086181640625,
+        "neutral": 0.90087890625,
+        "entailment": 0.0130615234375
+      }
+    },
+    {
+      "sentence": "Justice Neil Gorsuch authored a dissenting opinion, in which Justices Clarence Thomas and Samuel Alito joined, arguing that \"neither the Constitution nor common sense\" support the majority's definition of a seizure.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.3955078125,
+        "neutral": 0.58251953125,
+        "entailment": 0.02197265625
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 13,
+    "neutral": 5,
+    "entailment": 0
+  },
+  "total_sentences": 18,
+  "contradiction_rate": 0.7222222222222222,
+  "entailment_rate": 0.0,
+  "neutral_rate": 0.2777777777777778,
+  "nli_score": 0.2777777777777778
+}

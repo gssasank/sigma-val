@@ -5,6 +5,6 @@
   "hedging_detected": false,
   "hedging_examples": [],
   "key_omissions": [],
-  "overall_assessment": "The generated summary is highly accurate and comprehensive, providing extensive detail about the facts, procedural history, legal questions, and judicial reasoning that exceeds the reference summary while maintaining complete faithfulness to the ground truth. It correctly represents the Supreme Court's holding, the rejection of the 'least intrusive means' test, and the various concurring opinions without any factual errors, hedging, or significant omissions.",
+  "overall_assessment": "The generated summary is highly accurate and comprehensive, correctly representing the facts, legal issues, and holding. It accurately captures the Supreme Court's rejection of the Ninth Circuit's 'least intrusive means' test and the conclusion that the search was reasonable. The summary provides excellent detail on the multiple justices' opinions while maintaining faithfulness to the reference summary's core findings.",
   "judge_score": 1.0
 }

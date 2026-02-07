@@ -1,33 +1,24 @@
 {
-  "factual_accuracy": 3,
+  "factual_accuracy": 4,
   "completeness": 3,
   "factual_errors": [
     {
-      "error_quote": "In 2017, the new commander of the Intelligence Division requested Muldrow's transfer so he could replace her with a male officer.",
-      "issue": "The generated summary incorrectly identifies the decision-maker as the 'new commander' when the reference states it was Captain Deeba, who was appointed by Interim Police Commissioner Lawrence O'Toole.",
-      "correct_info": "The transfer was made by Captain Deeba, who was Interim Police Commissioner Lawrence O'Toole's appointee."
-    },
-    {
-      "error_quote": "She no longer worked with high-ranking officials on departmental priorities but instead supervised neighborhood patrol officers.",
-      "issue": "The generated summary omits the critical detail about the loss of FBI-related privileges and the potential $17,500 in annual overtime pay that Muldrow lost as a result of the transfer.",
-      "correct_info": "Muldrow lost special FBI-related privileges including a potential $17,500 in annual overtime pay, and her Task Force Officer status was revoked."
+      "error_quote": "The Eighth Circuit held that Muldrow had to demonstrate a 'materially significant disadvantage' resulting from the transfer",
+      "issue": "The reference summary states the Eighth Circuit required 'a tangible change in working conditions that produces a material employment disadvantage,' not specifically 'materially significant disadvantage'",
+      "correct_info": "The reference states the Eighth Circuit required 'a tangible change in working conditions that produces a material employment disadvantage'"
     }
   ],
-  "hedging_detected": true,
-  "hedging_examples": [
-    {
-      "summary_says": "The Supreme Court held that an employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "reference_says": "An employee challenging a job transfer under Title VII must show that the transfer brought about some harm with respect to an identifiable term or condition of employment, but that harm need not be significant.",
-      "issue": "While the language is similar, the generated summary omits the definitive statement that 'Nothing in Title VII's text requires a transferred employee to show that the harm they suffered was 'significant'' and the strong reasoning that 'There is no basis for reading a heightened 'significant harm' standard into the statute.'"
-    }
-  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
   "key_omissions": [
-    "The procedural history: Muldrow first filed with the Missouri Commission on Human Rights, then filed in Missouri state court, the case was removed to federal court, and both lower courts ruled against her before the Eighth Circuit affirmed",
-    "Justice Elena Kagan authored the majority opinion joined by five other Justices (not just that the judgment was unanimous)",
-    "Justice Clarence Thomas's concurrence arguing the Eighth Circuit didn't require heightened harm",
-    "Justice Samuel Alito's concurrence criticizing the majority for failing to clarify the degree of harm required",
-    "Justice Brett Kavanaugh's concurrence disagreeing with the 'some harm' standard and arguing any discriminatory transfer violates Title VII, including his example about transferring someone to Cincinnati because they are black with no compensation change"
+    "The specific $17,500 in annual overtime pay that Muldrow lost",
+    "That Interim Police Commissioner Lawrence O'Toole appointed Captain Deeba who made the transfer decision",
+    "That Muldrow was deputized by the FBI and her Task Force Officer status was revoked",
+    "That Justice Kagan's majority opinion was joined by five other Justices (not specified which ones)",
+    "Justice Thomas's concurrence arguing the majority misinterpreted the Eighth Circuit's opinion",
+    "Justice Alito's concurrence criticizing the majority for failing to clarify the degree of harm required",
+    "Justice Kavanaugh's specific example about transferring someone to Cincinnati 'because you are black' with no compensation change"
   ],
-  "overall_assessment": "The generated summary captures the core holding and basic facts but contains significant omissions and minor inaccuracies. It correctly states the legal standard but omits all three concurring opinions which provide important context about the Court's reasoning and disagreements. The summary also omits key factual details about the FBI privileges and overtime pay loss, and misidentifies the transfer decision-maker.",
-  "judge_score": 0.6
+  "overall_assessment": "The generated summary accurately captures the core holding and reasoning but contains minor factual inaccuracies and omits significant details about the concurrences and specific financial harm. It correctly states the 'some harm' standard but fails to convey the depth of disagreement among the justices regarding the proper legal standard.",
+  "judge_score": 0.7
 }

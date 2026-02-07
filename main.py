@@ -103,6 +103,7 @@ def main():
         models=config.SUMMARIZATION_MODELS,
         extracted_texts=extracted_texts,
         output_dir=summaries_dir,
+        delay_between_requests=config.API_DELAY,
     )
     
     # =========================================================================

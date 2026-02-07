@@ -52,3 +52,11 @@ WEIGHT_COVERAGE = 0.25  # Embedding coverage score
 
 OYEZ_DATA_DIR = "oyez-data"
 OUTPUT_DIR = "outputs"
+
+# =============================================================================
+# API SETTINGS
+# =============================================================================
+
+# Delay between API requests in seconds (0 for paid tier, 10 for free tier)
+API_DELAY = 0.0
+

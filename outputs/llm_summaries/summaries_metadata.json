@@ -23,5 +23,75 @@
     "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_gemini-2.5-flash-lite.txt",
     "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_grok-4.1-fast.txt",
     "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_llama-4-maverick.txt"
+  },
+  "10 California v. Texas": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\10 California v. Texas_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\10 California v. Texas_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\10 California v. Texas_llama-4-maverick.txt"
+  },
+  "11 NCAA v. Alston": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\11 NCAA v. Alston_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\11 NCAA v. Alston_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\11 NCAA v. Alston_llama-4-maverick.txt"
+  },
+  "12 Financial Oversight Board v. Aurelius": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\12 Financial Oversight Board v. Aurelius_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\12 Financial Oversight Board v. Aurelius_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\12 Financial Oversight Board v. Aurelius_llama-4-maverick.txt"
+  },
+  "13 Espinoza v. Montana Dept of Revenue": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\13 Espinoza v. Montana Dept of Revenue_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\13 Espinoza v. Montana Dept of Revenue_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\13 Espinoza v. Montana Dept of Revenue_llama-4-maverick.txt"
+  },
+  "14 American Legion v. American Humanist Assn": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\14 American Legion v. American Humanist Assn_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\14 American Legion v. American Humanist Assn_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\14 American Legion v. American Humanist Assn_llama-4-maverick.txt"
+  },
+  "15 Kansas v. Glover": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\15 Kansas v. Glover_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\15 Kansas v. Glover_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\15 Kansas v. Glover_llama-4-maverick.txt"
+  },
+  "16 Knick v. Township of Scott": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\16 Knick v. Township of Scott_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\16 Knick v. Township of Scott_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\16 Knick v. Township of Scott_llama-4-maverick.txt"
+  },
+  "17 Gill v. Whitford": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\17 Gill v. Whitford_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\17 Gill v. Whitford_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\17 Gill v. Whitford_llama-4-maverick.txt"
+  },
+  "19 Encino Motorcars v. Navarro": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\19 Encino Motorcars v. Navarro_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\19 Encino Motorcars v. Navarro_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\19 Encino Motorcars v. Navarro_llama-4-maverick.txt"
+  },
+  "20 Epic Systems v. Lewis": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\20 Epic Systems v. Lewis_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\20 Epic Systems v. Lewis_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\20 Epic Systems v. Lewis_llama-4-maverick.txt"
+  },
+  "6 Google LLC v. Oracle America Inc": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\6 Google LLC v. Oracle America Inc_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\6 Google LLC v. Oracle America Inc_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\6 Google LLC v. Oracle America Inc_llama-4-maverick.txt"
+  },
+  "7 Torres v. Madrid": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\7 Torres v. Madrid_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\7 Torres v. Madrid_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\7 Torres v. Madrid_llama-4-maverick.txt"
+  },
+  "8 Fulton v. City of Philadelphia": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\8 Fulton v. City of Philadelphia_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\8 Fulton v. City of Philadelphia_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\8 Fulton v. City of Philadelphia_llama-4-maverick.txt"
+  },
+  "9 Van Buren v. United States": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\9 Van Buren v. United States_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\9 Van Buren v. United States_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\9 Van Buren v. United States_llama-4-maverick.txt"
   }
 }

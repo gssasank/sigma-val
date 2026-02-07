@@ -3,37 +3,37 @@
     {
       "ground_truth_sentence": "Facts of the case\n\nEmployees of the City of Ontario, California police department filed a 42 U.S.C.",
       "best_match": "Facts of the Case\n\nThe City of Ontario, California, issued alphanumeric pagers to its police officers, including Sergeant Jeff Quon, as part of their job.",
-      "similarity": 0.6369286179542542,
+      "similarity": 0.6369283199310303,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "\u00a7 1983 claim in a California federal district court against the police department, city, chief of police, and an internal affairs officer.",
       "best_match": "Facts of the Case\n\nThe City of Ontario, California, issued alphanumeric pagers to its police officers, including Sergeant Jeff Quon, as part of their job.",
-      "similarity": 0.4905112087726593,
+      "similarity": 0.49051111936569214,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "They alleged Fourth Amendment violations in relation to the police department's review of text messages made by an employee on a city issued text-message pager.",
       "best_match": "- Whether the City's search of Quon's text messages was reasonable under the Fourth Amendment.",
-      "similarity": 0.6397992968559265,
+      "similarity": 0.6397993564605713,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "While the city did not have an official text-messaging privacy policy, it did have a general \"Computer Usage, Internet and E-mail Policy.\"",
       "best_match": "The pagers were subject to a monthly character limit, and the City had a policy stating that employees should have no expectation of privacy when using City computers and other resources.",
-      "similarity": 0.5625011324882507,
+      "similarity": 0.5625010132789612,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "The policy in part stated that \"[t]he City of Ontario reserves the right to monitor and log all network activity including e-mail and Internet use, with or without notice,\" and that \"[u]sers should have no expectation of privacy or confidentiality when using these resources.\"",
       "best_match": "The pagers were subject to a monthly character limit, and the City had a policy stating that employees should have no expectation of privacy when using City computers and other resources.",
-      "similarity": 0.46716365218162537,
+      "similarity": 0.4671635627746582,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "Employees were told verbally that the text-messaging pagers were considered e-mail and subject to the general policy.",
       "best_match": "The pagers were subject to a monthly character limit, and the City had a policy stating that employees should have no expectation of privacy when using City computers and other resources.",
-      "similarity": 0.5790071487426758,
+      "similarity": 0.579007089138031,
       "is_covered": true
     },
     {
@@ -69,19 +69,19 @@
     {
       "ground_truth_sentence": "2) Did the Ninth Circuit contravene Supreme Court precedent by analyzing whether the police department could have used \"less intrusive methods\" of reviewing text messages?",
       "best_match": "Legal Question(s)\n\nThe case centered on whether the City's audit of Quon's text messages constituted an unreasonable search under the Fourth Amendment.",
-      "similarity": 0.5764766931533813,
+      "similarity": 0.5764765739440918,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Conclusion\nNot answered.",
       "best_match": "The Court's decision was based on the assumption that Quon had a reasonable expectation of privacy, but it did not definitively resolve the issue.",
-      "similarity": 0.20060083270072937,
+      "similarity": 0.20060095191001892,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "The Supreme Court held that the City of Ontario did not violate its employees' Fourth Amendment rights because the city's search of Mr. Quon's text messages was reasonable.",
       "best_match": "- Whether the City's search of Quon's text messages was reasonable under the Fourth Amendment.",
-      "similarity": 0.7803427577018738,
+      "similarity": 0.7803426384925842,
       "is_covered": true
     },
     {
@@ -93,59 +93,59 @@
     {
       "ground_truth_sentence": "In reaching its conclusion, the Court rejected the Ninth Circuit's \"least intrusive\" means approach to the issue.",
       "best_match": "The judgment of the Court of Appeals for the Ninth Circuit was reversed, and the case was remanded for further proceedings.",
-      "similarity": 0.5943987369537354,
+      "similarity": 0.5943987965583801,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Justice John Paul Stevens concurred.",
       "best_match": "The judgment of the Court of Appeals for the Ninth Circuit was reversed, and the case was remanded for further proceedings.",
-      "similarity": 0.3821506202220917,
+      "similarity": 0.382150799036026,
       "is_covered": false
     },
     {
       "ground_truth_sentence": "He observed that the majority had not settled on one of the three approaches enunciated in O'Connor v. Ortega for determining the parameters of a \"reasonable expectation of privacy.\"",
       "best_match": "The Court applied the framework from O'Connor v. Ortega (1987), which provides that a government employer's search of an employee's property is reasonable if it is justified at its inception and reasonably related in scope to the circumstances that justified the search.",
-      "similarity": 0.5533939599990845,
+      "similarity": 0.5533936619758606,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "He reasoned that under any of the three approaches, Mr. Quon's expectations were not violated.",
       "best_match": "The Court's decision was based on the assumption that Quon had a reasonable expectation of privacy, but it did not definitively resolve the issue.",
-      "similarity": 0.5553184151649475,
+      "similarity": 0.5553186535835266,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "Justice Antonin Scalia concurred in part and concurred in the judgment.",
       "best_match": "The judgment of the Court of Appeals for the Ninth Circuit was reversed, and the case was remanded for further proceedings.",
-      "similarity": 0.5436699390411377,
+      "similarity": 0.5436700582504272,
       "is_covered": true
     },
     {
       "ground_truth_sentence": "He disagreed that the Court tacitly reaffirmed the O'Connor framework for determining whether the Fourth Amendment applies to public employees, arguing that it was \"standardless\" and \"unsupported.\"",
       "best_match": "Conclusion/Holding\n\nThe Supreme Court held that, even assuming Quon had a reasonable expectation of privacy in his text messages, the City's search was reasonable under the Fourth Amendment.",
-      "similarity": 0.5022726058959961,
+      "similarity": 0.5022727847099304,
       "is_covered": true
     }
   ],
   "omissions": [
     {
       "sentence": "\u00a7 1983 claim in a California federal district court against the police department, city, chief of police, and an internal affairs officer.",
-      "best_similarity": 0.4905112087726593,
+      "best_similarity": 0.49051111936569214,
       "best_match": "Facts of the Case\n\nThe City of Ontario, California, issued alphanumeric pagers to its police officers, including Sergeant Jeff Quon, as part of their job."
     },
     {
       "sentence": "The policy in part stated that \"[t]he City of Ontario reserves the right to monitor and log all network activity including e-mail and Internet use, with or without notice,\" and that \"[u]sers should have no expectation of privacy or confidentiality when using these resources.\"",
-      "best_similarity": 0.46716365218162537,
+      "best_similarity": 0.4671635627746582,
       "best_match": "The pagers were subject to a monthly character limit, and the City had a policy stating that employees should have no expectation of privacy when using City computers and other resources."
     },
     {
       "sentence": "Conclusion\nNot answered.",
-      "best_similarity": 0.20060083270072937,
+      "best_similarity": 0.20060095191001892,
       "best_match": "The Court's decision was based on the assumption that Quon had a reasonable expectation of privacy, but it did not definitively resolve the issue."
     },
     {
       "sentence": "Justice John Paul Stevens concurred.",
-      "best_similarity": 0.3821506202220917,
+      "best_similarity": 0.382150799036026,
       "best_match": "The judgment of the Court of Appeals for the Ninth Circuit was reversed, and the case was remanded for further proceedings."
     }
   ],

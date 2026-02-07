@@ -1,0 +1,167 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nEpic Systems Corporation (Epic) is a Wisconsin-based healthcare data management software company.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.5888671875,
+        "neutral": 0.32763671875,
+        "entailment": 0.0833740234375
+      }
+    },
+    {
+      "sentence": "Epic has an arbitration agreement that requires its employees to resolve any employment-based disputes with Epic through individual arbitration and to waive their right to participate in or receive benefit from any class, collective, or representative proceedings.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.044219970703125,
+        "neutral": 0.94775390625,
+        "entailment": 0.00827789306640625
+      }
+    },
+    {
+      "sentence": "In February 2015, former Epic employee Jacob Lewis sued Epic in federal court individually and on behalf of similarly-situated employees and claimed that they had been denied overtime wages in violation of the Fair Labor Standards Act of 1938.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.38916015625,
+        "neutral": 0.5732421875,
+        "entailment": 0.03741455078125
+      }
+    },
+    {
+      "sentence": "Epic moved to dismiss the complaint and cited the waiver clause of its arbitration agreement.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0478515625,
+        "neutral": 0.8896484375,
+        "entailment": 0.062469482421875
+      }
+    },
+    {
+      "sentence": "The district court denied Epic's motion and held that the waiver was unenforceable because it violated the right of employees to engage in \"concerted activities\" under Section Seven of the National Labor Relations Act (NLRA).",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0183868408203125,
+        "neutral": 0.01334381103515625,
+        "entailment": 0.96826171875
+      }
+    },
+    {
+      "sentence": "The U.S. Court of Appeals for the Seventh Circuit affirmed the lower court's decision and added that the waiver was also unenforceable under the savings clause of the Federal Arbitration Act (FAA).",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.272216796875,
+        "neutral": 0.63671875,
+        "entailment": 0.091064453125
+      }
+    },
+    {
+      "sentence": "That clause provides that arbitration agreements are to be enforced unless there legal or equitable grounds that would render a contract unenforceable.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.509765625,
+        "neutral": 0.475341796875,
+        "entailment": 0.01461029052734375
+      }
+    },
+    {
+      "sentence": "Finding the waiver of collective proceedings illegal under the NLRA, the appellate court held that the arbitration agreement was unenforceable under the FAA.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.0501708984375,
+        "neutral": 0.01580810546875,
+        "entailment": 0.93408203125
+      }
+    },
+    {
+      "sentence": "This case was consolidated with Ernst & Young v. Morris and National Labor Relations Board v. Murphy Oil USA, Inc., both cases that dealt with the relationship between the FAA and the NLRA.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.483154296875,
+        "neutral": 0.484375,
+        "entailment": 0.0323486328125
+      }
+    },
+    {
+      "sentence": "Question\nDoes the National Labor Relations Act prohibit enforcement of an agreement requiring employees to resolve disputes with the employer through individual arbitration under the Federal Arbitration Act?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.986328125,
+        "neutral": 0.004550933837890625,
+        "entailment": 0.00909423828125
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe Court held that neither the Arbitration Act's saving clause nor the National Labor Relations Act (NLRA) supersede Congress's instructions in the Federal Arbitration Act that arbitration agreements providing for individualized proceedings must be enforced.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.87744140625,
+        "neutral": 0.07330322265625,
+        "entailment": 0.049407958984375
+      }
+    },
+    {
+      "sentence": "Justice Neil Gorsuch delivered the opinion for a 5-4 majority.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.8427734375,
+        "neutral": 0.1112060546875,
+        "entailment": 0.046173095703125
+      }
+    },
+    {
+      "sentence": "The majority found that the Federal Arbitration Act \"instructed federal courts to enforce arbitration agreements according to their terms\" and that the NLRA \"does not mention class or collection action procedures\" and thus cannot be read to displace the Arbitration Act.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.77734375,
+        "neutral": 0.20263671875,
+        "entailment": 0.0199127197265625
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas filed a concurring opinion to add that \"the employees also cannot prevail under the plain meaning of the Federal Arbitration Act.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.062042236328125,
+        "neutral": 0.91650390625,
+        "entailment": 0.02142333984375
+      }
+    },
+    {
+      "sentence": "Justice Ruth Bader Ginsburg filed a dissenting opinion in which Justices Stephen Breyer, Sonia Sotomayor, and Elena Kagan joined.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.763671875,
+        "neutral": 0.2041015625,
+        "entailment": 0.032073974609375
+      }
+    },
+    {
+      "sentence": "The dissent noted the extreme imbalance between employer and employee and Congress's attempt to remedy that imbalance in passing the NLRA and its forerunner, the Norris-LaGuardia Act.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0227813720703125,
+        "neutral": 0.97216796875,
+        "entailment": 0.004886627197265625
+      }
+    },
+    {
+      "sentence": "In this context, the dissent found that the Federal Arbitration Act should not shrink the NLRA's \"protective sphere.\"",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.6328125,
+        "neutral": 0.3388671875,
+        "entailment": 0.02838134765625
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 8,
+    "neutral": 7,
+    "entailment": 2
+  },
+  "total_sentences": 17,
+  "contradiction_rate": 0.47058823529411764,
+  "entailment_rate": 0.11764705882352941,
+  "neutral_rate": 0.4117647058823529,
+  "nli_score": 0.5294117647058824
+}
