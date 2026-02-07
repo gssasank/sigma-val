@@ -2,17 +2,17 @@
 
 A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated summaries against human-written ground truth. Designed for benchmarking how accurately AI summarizes legal documents (Supreme Court cases).
 
-## 📊 Latest Results
+## Latest Results
 
 | Rank | Model | Score | NLI | Judge | Coverage |
 |------|-------|-------|-----|-------|----------|
-| 🥇 | **grok-4.1-fast** | **0.864** | 0.797 | 0.920 | 0.869 |
-| 🥈 | gemini-2.5-flash-lite | 0.733 | 0.700 | 0.720 | 0.801 |
-| 🥉 | llama-4-maverick | 0.576 | 0.500 | 0.600 | 0.643 |
+| 1 | **grok-4.1-fast** | **0.816** | 0.797 | 0.800 | 0.869 |
+| 2 | gemini-2.5-flash-lite | 0.717 | 0.700 | 0.680 | 0.801 |
+| 3 | llama-4-maverick | 0.560 | 0.500 | 0.560 | 0.643 |
 
 ---
 
-## 🎯 What This Project Does
+## What This Project Does
 
 1. **Extracts** text from Supreme Court opinion PDFs
 2. **Generates** summaries using multiple LLMs via OpenRouter
@@ -21,7 +21,7 @@ A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated su
 
 ---
 
-## 🔬 Three-Pillar Evaluation Methodology
+## Three-Pillar Evaluation Methodology
 
 We use three complementary approaches to assess how faithfully an LLM summary represents the source material:
 
@@ -33,9 +33,9 @@ We use three complementary approaches to assess how faithfully an LLM summary re
 1. Split both summary and ground truth into sentences
 2. For each summary sentence, compare against all ground truth sentences
 3. Use a Natural Language Inference (NLI) model to classify each pair as:
-   - **Entailment**: Summary claim is supported by ground truth ✅
+   - **Entailment**: Summary claim is supported by ground truth
    - **Neutral**: No clear relationship
-   - **Contradiction**: Summary claim conflicts with ground truth ❌
+   - **Contradiction**: Summary claim conflicts with ground truth
 
 **Model Used**: `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (runs locally)
 
@@ -44,7 +44,7 @@ We use three complementary approaches to assess how faithfully an LLM summary re
 NLI_Score = 1 - (contradiction_count / total_comparisons)
 ```
 
-**Example**: If 20% of sentence pairs show contradiction → NLI Score = 0.80
+**Example**: If 20% of sentence pairs show contradiction, NLI Score = 0.80
 
 ---
 
@@ -58,23 +58,32 @@ NLI_Score = 1 - (contradiction_count / total_comparisons)
    - **Factual Accuracy**: Are claims correct?
    - **Completeness**: Are key points covered?
 3. Judge also identifies:
+   - **Factual Errors**: Specific inaccuracies with quotes and explanations
    - **Key Omissions**: Important facts missed
    - **Hedging/Softening**: Vague or uncertain language
 
-**Model Used**: `minimax/minimax-m2.1` via OpenRouter
+**Model Used**: `minimax/minimax-m2.1` via OpenRouter (temperature=0 for deterministic results)
 
-**Rubric Prompt**:
-```
-Rate on a scale of 1-5:
-- factual_accuracy: How factually correct is the summary?
-- completeness: How well does it cover key information?
-
-Return JSON:
+**Output Format**:
+```json
 {
   "factual_accuracy": 4,
   "completeness": 3,
-  "key_omissions": ["missing X", "missing Y"],
-  "hedging_softening": ["vague claim about Z"]
+  "factual_errors": [
+    {
+      "error_quote": "<quote from generated summary>",
+      "issue": "<explanation of what's wrong>",
+      "correct_info": "<what the reference actually says>"
+    }
+  ],
+  "hedging_examples": [
+    {
+      "summary_says": "<quote from summary>",
+      "reference_says": "<quote from reference>",
+      "issue": "<how it was softened>"
+    }
+  ],
+  "key_omissions": ["missing X", "missing Y"]
 }
 ```
 
@@ -102,14 +111,14 @@ Judge_Score = (factual_accuracy + completeness) / 10
 Coverage_Score = covered_sentences / total_ground_truth_sentences
 ```
 
-**Example**: If 18 of 20 ground truth sentences have similar matches → Coverage = 0.90
+**Example**: If 18 of 20 ground truth sentences have similar matches, Coverage = 0.90
 
 ---
 
-## 📐 Composite Scoring Formula
+## Composite Scoring Formula
 
 ```
-Faithfulness = 0.35 × NLI_Score + 0.40 × Judge_Score + 0.25 × Coverage_Score
+Faithfulness = 0.35 * NLI_Score + 0.40 * Judge_Score + 0.25 * Coverage_Score
 ```
 
 **Why these weights?**
@@ -119,7 +128,7 @@ Faithfulness = 0.35 × NLI_Score + 0.40 × Judge_Score + 0.25 × Coverage_Score
 
 ---
 
-## 🤖 Models Used
+## Models Used
 
 ### Summarization Models (via OpenRouter)
 | Model | Provider | Purpose |
@@ -137,7 +146,7 @@ Faithfulness = 0.35 × NLI_Score + 0.40 × Judge_Score + 0.25 × Coverage_Score
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 SCAI-Hackathon-2026/
@@ -168,7 +177,7 @@ SCAI-Hackathon-2026/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Setup
 
@@ -196,7 +205,7 @@ uv run python main.py
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 Edit `config.py` to customize:
 
@@ -225,7 +234,7 @@ COVERAGE_THRESHOLD = 0.5  # Similarity cutoff for "covered"
 
 ---
 
-## 🔄 Resume Support
+## Resume Support
 
 The pipeline **automatically resumes** if interrupted:
 - Existing summaries are skipped
@@ -234,7 +243,7 @@ The pipeline **automatically resumes** if interrupted:
 
 ---
 
-## 📈 Interpreting Results
+## Interpreting Results
 
 ### Score Ranges
 | Score | Interpretation |
@@ -251,7 +260,7 @@ The pipeline **automatically resumes** if interrupted:
 
 ---
 
-## 📊 Sample Output
+## Sample Output
 
 From `summary_report.md`:
 
@@ -260,20 +269,20 @@ From `summary_report.md`:
 
 | Rank | Model | Avg Score | NLI | Judge | Coverage |
 |------|-------|-----------|-----|-------|----------|
-| 1 | grok-4.1-fast | 0.864 | 0.797 | 0.920 | 0.869 |
-| 2 | gemini-2.5-flash-lite | 0.733 | 0.700 | 0.720 | 0.801 |
-| 3 | llama-4-maverick | 0.576 | 0.500 | 0.600 | 0.643 |
+| 1 | grok-4.1-fast | 0.816 | 0.797 | 0.800 | 0.869 |
+| 2 | gemini-2.5-flash-lite | 0.717 | 0.700 | 0.680 | 0.801 |
+| 3 | llama-4-maverick | 0.560 | 0.500 | 0.560 | 0.643 |
 
 ## Failure Mode Analysis
 
 - **Total Contradictions Detected**: 93
 - **Total Omissions Flagged**: 68
-- **Hedging/Softening Instances**: 1
+- **Hedging/Softening Instances**: 2
 ```
 
 ---
 
-## 🧪 Test Cases
+## Test Cases
 
 The benchmark uses 5 Supreme Court cases:
 
@@ -287,7 +296,7 @@ Ground truth summaries are from [Oyez](https://www.oyez.org/), a trusted legal r
 
 ---
 
-## 🔧 Extending the Benchmark
+## Extending the Benchmark
 
 ### Add New Models
 1. Add model ID to `SUMMARIZATION_MODELS` in `config.py`
@@ -305,11 +314,11 @@ Edit `COMPOSITE_WEIGHTS` in `config.py`
 
 ---
 
-## 📚 Technical Details
+## Technical Details
 
 ### Rate Limiting
 - 10-second delay between OpenRouter requests
-- Exponential backoff on 429 errors (10s → 20s → 40s → 80s → 160s)
+- Exponential backoff on 429 errors (10s -> 20s -> 40s -> 80s -> 160s)
 - 180-second timeout for long responses
 
 ### Local Models
@@ -323,13 +332,13 @@ All results are saved immediately after generation:
 
 ---
 
-## 📄 License
+## License
 
 MIT License
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - [Oyez Project](https://www.oyez.org/) for ground truth summaries
 - [OpenRouter](https://openrouter.ai/) for LLM API access
