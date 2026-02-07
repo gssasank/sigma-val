@@ -2,14 +2,18 @@
 
 A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated summaries against human-written ground truth. Designed for benchmarking how accurately AI summarizes legal documents (Supreme Court cases).
 
-## Latest Results
-
+## Latest Results (Live Benchmark)
+ 
+*(Results updated automatically in `outputs/evaluation_log.csv`)*
+ 
 | Rank | Model | Score | NLI | Judge | Coverage |
 |------|-------|-------|-----|-------|----------|
-| 1 | **grok-4.1-fast** | **0.816** | 0.797 | 0.800 | 0.869 |
-| 2 | gemini-2.5-flash-lite | 0.717 | 0.700 | 0.680 | 0.801 |
-| 3 | llama-4-maverick | 0.560 | 0.500 | 0.560 | 0.643 |
-
+| 1 | **grok-4.1-fast** | **0.843** | 0.683 | 0.953 | 0.892 |
+| 2 | gemini-2.5-flash-lite | 0.733 | 0.637 | 0.758 | 0.828 |
+| 3 | llama-4-maverick | 0.658 | 0.562 | 0.711 | 0.706 |
+ 
+> **Note**: Judge scores reflect the **1-5 Bucket Scoring** system (normalized).
+ 
 ---
 
 ## What This Project Does
@@ -17,101 +21,54 @@ A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated su
 1. **Extracts** text from Supreme Court opinion PDFs
 2. **Generates** summaries using multiple LLMs via OpenRouter
 3. **Evaluates** faithfulness using a 3-pillar methodology
-4. **Scores** and ranks models based on composite faithfulness
+4. **Scores** and ranks models utilizing a "Bucket Scoring" severity rubric
+5. **Logs** deeper insights into a persistent `evaluation_log.csv` with prompts and timestamps
+
 
 ---
 
 ## Three-Pillar Evaluation Methodology
-
-We use three complementary approaches to assess how faithfully an LLM summary represents the source material:
-
+ 
+We use three complementary approaches to assess how faithfully an LLM summary represents the source material.
+ 
 ### Pillar 1: NLI Contradiction Detection (35% weight)
-
-**Goal**: Detect factual contradictions between summary and ground truth
-
-**How it works**:
-1. Split both summary and ground truth into sentences
-2. For each summary sentence, compare against all ground truth sentences
-3. Use a Natural Language Inference (NLI) model to classify each pair as:
-   - **Entailment**: Summary claim is supported by ground truth
-   - **Neutral**: No clear relationship
-   - **Contradiction**: Summary claim conflicts with ground truth
-
-**Model Used**: `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (runs locally)
-
-**Score Calculation**:
-```
-NLI_Score = 1 - (contradiction_count / total_comparisons)
-```
-
-**Example**: If 20% of sentence pairs show contradiction, NLI Score = 0.80
-
+ 
+> **Summary**: Detects factual contradictions between the generated summary and the ground truth using a specialized cross-encoder model.
+ 
+**Technical Implementation**:
+- **Model**: `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (runs locally via HuggingFace).
+- **Process**: The system splits both texts into sentences and performs an $N \times M$ comparison. Each sentence pair is classified as *Entailment*, *Neutral*, or *Contradiction*.
+- **Scoring**: `Score = 1.0 - (Contradiction Count / Total Sentences)`.
+- **Why**: This purely checks for *truthfulness*—does the summary say something actively false?
+ 
 ---
-
-### Pillar 2: LLM-as-a-Judge (40% weight)
-
-**Goal**: Use a powerful LLM to evaluate summary quality holistically
-
-**How it works**:
-1. Send the summary, ground truth, and a structured rubric to a judge LLM
-2. Judge evaluates on a 1-5 scale for:
-   - **Factual Accuracy**: Are claims correct?
-   - **Completeness**: Are key points covered?
-3. Judge also identifies:
-   - **Factual Errors**: Specific inaccuracies with quotes and explanations
-   - **Key Omissions**: Important facts missed
-   - **Hedging/Softening**: Vague or uncertain language
-
-**Model Used**: `minimax/minimax-m2.1` via OpenRouter (temperature=0 for deterministic results)
-
-**Output Format**:
-```json
-{
-  "factual_accuracy": 4,
-  "completeness": 3,
-  "factual_errors": [
-    {
-      "error_quote": "<quote from generated summary>",
-      "issue": "<explanation of what's wrong>",
-      "correct_info": "<what the reference actually says>"
-    }
-  ],
-  "hedging_examples": [
-    {
-      "summary_says": "<quote from summary>",
-      "reference_says": "<quote from reference>",
-      "issue": "<how it was softened>"
-    }
-  ],
-  "key_omissions": ["missing X", "missing Y"]
-}
-```
-
-**Score Calculation**:
-```
-Judge_Score = (factual_accuracy + completeness) / 10
-```
-
+ 
+### Pillar 2: LLM-as-a-Judge (Bucket Scoring) (40% weight)
+ 
+> **Summary**: Uses a high-intelligence LLM to audit summaries for legal accuracy, enforcing a strict 1-5 integer scale based on error severity.
+ 
+**Technical Implementation**:
+- **Model**: `google/gemini-3-flash-preview` (via OpenRouter).
+- **Prompt Strategy**: "Pedantic Legal Scholar" persona with a **Severity Bucket** rubric.
+  - **5 (Perfect)**: Flawless coverage.
+  - **4 (Minor)**: Missed concurrence or trivial date error.
+  - **3 (Major)**: Missed *Dissent* or substantial hallucination.
+  - **2 (Critical)**: Missed *Holding* or reversed legal outcome.
+  - **1 (Fail)**: Incoherent.
+- **Scoring**: Integer scores are normalized (e.g., 3/5 → 0.6).
+- **Why**: Captures nuance that embeddings miss (e.g., difference between "holding" and "dissent").
+ 
 ---
-
+ 
 ### Pillar 3: Embedding-Based Coverage (25% weight)
-
-**Goal**: Measure what percentage of ground truth information is captured
-
-**How it works**:
-1. Embed all sentences from ground truth and summary using sentence embeddings
-2. For each ground truth sentence, find the most similar summary sentence
-3. If similarity < 0.5 threshold, mark as **omission**
-4. Calculate coverage as % of ground truth sentences covered
-
-**Model Used**: `sentence-transformers/all-MiniLM-L6-v2` (runs locally)
-
-**Score Calculation**:
-```
-Coverage_Score = covered_sentences / total_ground_truth_sentences
-```
-
-**Example**: If 18 of 20 ground truth sentences have similar matches, Coverage = 0.90
+ 
+> **Summary**: Measures the semantic recall of the summary to ensure it covers all key information present in the ground truth.
+ 
+**Technical Implementation**:
+- **Model**: `sentence-transformers/all-MiniLM-L6-v2` (Local).
+- **Process**: Embeds all sentences into vector space. For each ground truth sentence, we search for a corresponding summary sentence with Cosine Similarity > 0.5.
+- **Scoring**: `Score = Matches / Total Ground Truth Sentences`.
+- **Why**: Ensures *completeness*—the summary can be true (NLI pass) but useless if it skips 90% of the case.
 
 ---
 

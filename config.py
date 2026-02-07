@@ -16,7 +16,13 @@ SUMMARIZATION_MODELS = [
 ]
 
 # Judge model for LLM-as-Judge evaluation (via OpenRouter)
-JUDGE_MODEL = "minimax/minimax-m2.1"
+# Primary judge model to use
+JUDGE_MODEL = "google/gemini-3-flash-preview"
+JUDGE_MODELS = [
+    "anthropic/claude-opus-4.5",
+    "google/gemini-3-flash-preview",
+    "minimax/minimax-m2.1",
+]
 
 # =============================================================================
 # LOCAL MODEL CONFIGURATION

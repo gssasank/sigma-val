@@ -15,12 +15,12 @@ import config
 # Import pipeline components
 from src.pdf_extractor import extract_all_pdfs
 from src.openrouter_client import OpenRouterClient
-from src.summarizer import summarize_all_cases
+from src.summarizer import summarize_all_cases, SUMMARIZATION_PROMPT
 from src.evaluators.nli_evaluator import NLIEvaluator, evaluate_all_nli
-from src.evaluators.judge_evaluator import JudgeEvaluator, evaluate_all_judge
+from src.evaluators.judge_evaluator import JudgeEvaluator, evaluate_all_judge, get_judge_prompt
 from src.evaluators.coverage_evaluator import CoverageEvaluator, evaluate_all_coverage
 from src.composite_scorer import compute_all_composite_scores
-from src.reporter import generate_results_json, generate_summary_report
+from src.reporter import generate_results_json, generate_summary_report, update_evaluation_log_csv
 
 # Configure logging
 logging.basicConfig(
@@ -174,6 +174,17 @@ def main():
         judge_results=judge_results,
         coverage_results=coverage_results,
         output_path=output_dir / "summary_report.md",
+    )
+    
+    # Generate CSV Log (Persistent)
+    csv_path = update_evaluation_log_csv(
+        composite_scores=composite_scores,
+        nli_results=nli_results,
+        judge_results=judge_results,
+        coverage_results=coverage_results,
+        output_path=output_dir / "evaluation_log.csv",
+        summarization_prompt=SUMMARIZATION_PROMPT,
+        judge_prompt=get_judge_prompt(),
     )
     
     # =========================================================================

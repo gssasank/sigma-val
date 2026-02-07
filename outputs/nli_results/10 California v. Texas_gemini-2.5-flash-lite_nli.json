@@ -13,9 +13,9 @@
       "sentence": "In 2017, the Republican-controlled Congress enacted an amendment to the ACA that set the penalty for not buying health insurance to zero, but it left the rest of the ACA in place.",
       "label": "neutral",
       "probabilities": {
-        "contradiction": 0.1197509765625,
-        "neutral": 0.8095703125,
-        "entailment": 0.07086181640625
+        "contradiction": 0.119873046875,
+        "neutral": 0.80908203125,
+        "entailment": 0.0709228515625
       }
     },
     {

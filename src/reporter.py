@@ -318,3 +318,112 @@ def generate_summary_report(
     output_path.write_text(report_text, encoding="utf-8")
     logger.info(f"Saved summary report to: {output_path}")
     return output_path
+
+
+def update_evaluation_log_csv(
+    composite_scores: dict,
+    nli_results: dict,
+    judge_results: dict,
+    coverage_results: dict,
+    output_path: Path,
+    summarization_prompt: str,
+    judge_prompt: str,
+) -> Path:
+    """
+    Append run results to a persistent CSV log.
+    
+    Args:
+        composite_scores: Composite score results
+        nli_results: Full NLI results
+        judge_results: Full judge results
+        coverage_results: Full coverage results
+        output_path: Path to CSV log file
+        summarization_prompt: The prompt used for summarization
+        judge_prompt: The prompt used for judging
+        
+    Returns:
+        Path to the updated CSV file
+    """
+    import csv
+    import os
+    
+    # Define CSV headers
+    fieldnames = [
+        "Timestamp",
+        "Run_ID",
+        "Case",
+        "Summarizer_Model",
+        "Judge_Model",
+        "Composite_Score",
+        "NLI_Score",
+        "Judge_Score",
+        "Coverage_Score",
+        "Factual_Accuracy",
+        "Completeness",
+        "Summarizer_Prompt",
+        "Judge_Prompt",
+    ]
+    
+    file_exists = output_path.exists()
+    
+    # Use 'a' for append mode, 'w' for write/create mode if not exists (handled by open)
+    # newline="" is recommended for csv module
+    try:
+        with open(output_path, mode="a", newline="", encoding="utf-8") as csvfile:
+            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+            
+            if not file_exists:
+                writer.writeheader()
+            
+            timestamp = datetime.now().isoformat()
+            run_id = f"{timestamp}_{id(composite_scores)}"  # specific run identifier
+            
+            # Determine judge model name (assuming usually one per run, picking from first result)
+            # If mixed judge models, we'd need more complex logic, but usually it's one.
+            # We can try to extract from metadata if available, or just infer.
+            # Ideally passed in, but let's try to find it.
+            judge_model_set = set()
+            
+            # Iterate through per-case results to build rows
+            for case_name, model_scores in composite_scores.get("per_case", {}).items():
+                for model, scores in model_scores.items():
+                    # Extract individual metrics
+                    nli_score = scores.get("nli_score", 0)
+                    judge_score = scores.get("judge_score", 0)
+                    coverage_score = scores.get("coverage_score", 0)
+                    composite = scores.get("composite_score", 0)
+                    
+                    # Detailed judge stats
+                    # judge_results[case][model] might contain more details
+                    judge_detail = judge_results.get(case_name, {}).get(model, {})
+                    factual_acc = judge_detail.get("factual_accuracy", "")
+                    completeness = judge_detail.get("completeness", "")
+                    
+                    # Try to get metadata from judge result for model name
+                    current_judge_model = judge_detail.get("_metadata", {}).get("judge_model", 
+                                                                                judge_detail.get("judge_model", "unknown"))
+                    if current_judge_model != "unknown":
+                        judge_model_set.add(current_judge_model)
+                    
+                    writer.writerow({
+                        "Timestamp": timestamp,
+                        "Run_ID": run_id,
+                        "Case": case_name,
+                        "Summarizer_Model": model,
+                        "Judge_Model": current_judge_model,
+                        "Composite_Score": f"{composite:.4f}",
+                        "NLI_Score": f"{nli_score:.4f}",
+                        "Judge_Score": f"{judge_score:.4f}",
+                        "Coverage_Score": f"{coverage_score:.4f}",
+                        "Factual_Accuracy": factual_acc,
+                        "Completeness": completeness,
+                        "Summarizer_Prompt": summarization_prompt,
+                        "Judge_Prompt": judge_prompt,
+                    })
+                    
+        logger.info(f"Updated evaluation log CSV at: {output_path}")
+        return output_path
+        
+    except Exception as e:
+        logger.error(f"Failed to update CSV log: {e}")
+        return output_path
