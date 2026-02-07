@@ -1,48 +1,9 @@
-# AI Summarization Faithfulness Benchmark
+# ∑val: AI Summarization Faithfulness Benchmark
 
 A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated summaries against human-written ground truth. Designed for benchmarking how accurately AI summarizes legal documents (Supreme Court cases).
 
-## Latest Results (Live Benchmark)
- 
-*(Results updated automatically in `outputs/evaluation_log.csv`)*
- 
-| Rank | Model | Score | NLI (Strict) | Judge (Quality) | Coverage (Completeness) |
-|------|-------|-------|-----|-------|----------|
-| 1 | **grok-4.1-fast** | **0.836** | 0.664 | **0.953** | **0.892** |
-| 2 | gemini-2.5-flash-lite | 0.773 | 0.752 | 0.758 | 0.828 |
-| 3 | llama-4-maverick | 0.740 | **0.796** | 0.711 | 0.706 |
- 
-> **Note**: Judge scores reflect the **1-5 Bucket Scoring** system (normalized).
-> **Insight**: Grok leads on Judge/Coverage but has lower NLI scores (more hallucinations?). Llama-4 has the best NLI (fewest contradictions) but scores lower overall.
+> **🎯 Why This Matters**: As LLMs become ubiquitous for summarizing legal documents, medical records, and research papers, **faithfulness** (factual accuracy) becomes paramount. This benchmark provides a rigorous, multi-faceted evaluation framework to measure whether AI summaries are trustworthy, not just fluent.
 
-### Benchmark Visualizations
-
-#### Overall Model Performance
-![Overall Comparison](outputs/visualizations/benchmark_comparison_overall.png)
-*Composite and Judge scores across summarization models, compared by judge (Opus vs Gemini)*
-
-#### Per-Case Performance Heatmaps
-![Opus Heatmap](outputs/visualizations/heatmap_claude-opus-4.5.png)
-*Claude Opus 4.5 judge scores across all 19 cases*
-
-![Gemini Heatmap](outputs/visualizations/heatmap_gemini-3-flash-preview.png)
-*Gemini 3 Flash Preview judge scores across all 19 cases*
-
-#### Per-Case Comparisons
-![Composite Comparison](outputs/visualizations/per_case_composite_comparison.png)
-*Side-by-side composite scores for each case, showing where judges agree/disagree*
-
-![Judge Comparison](outputs/visualizations/per_case_judge_comparison.png)
-*Side-by-side judge scores for each case, highlighting evaluation differences*
-
-#### Pillar Breakdown
-![Pillar Breakdown](outputs/visualizations/pillar_breakdown.png)
-*NLI, Judge, and Coverage score breakdown by judge model*
-
-#### Model Rankings
-![Rankings](outputs/visualizations/ranking_comparison.png)
-*Final model rankings by composite score*
- 
 ---
 
 ## What This Project Does
@@ -51,8 +12,8 @@ A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated su
 2. **Generates** summaries using multiple LLMs via OpenRouter
 3. **Evaluates** faithfulness using a 3-pillar methodology
 4. **Scores** and ranks models utilizing a "Bucket Scoring" severity rubric
-5. **Logs** deeper insights into a persistent `evaluation_log.csv` with prompts and timestamps
-
+5. **Logs** all results with full prompts for reproducibility
+6. **Visualizes** performance across cases and judges
 
 ---
 
@@ -94,7 +55,9 @@ The new approach correctly penalizes factual errors regardless of verbosity.
 > **Summary**: Uses a high-intelligence LLM to audit summaries for legal accuracy, enforcing a strict 1-5 integer scale based on error severity.
  
 **Technical Implementation**:
-- **Model**: `google/gemini-3-flash-preview` (via OpenRouter).
+- **Models**: We evaluate with **two judge models** for robustness:
+  - `anthropic/claude-opus-4.5` (Primary)
+  - `google/gemini-3-flash-preview` (Secondary)
 - **Prompt Strategy**: "Pedantic Legal Scholar" persona with a **Severity Bucket** rubric.
   - **5 (Perfect)**: Flawless coverage.
   - **4 (Minor)**: Missed concurrence or trivial date error.
@@ -131,6 +94,80 @@ Faithfulness = 0.35 * NLI_Score + 0.40 * Judge_Score + 0.25 * Coverage_Score
 
 ---
 
+## Benchmark Results
+
+*(Results updated automatically in `outputs/evaluation_log.csv` | Evaluated on **19 Supreme Court cases**)*
+
+### Overall Rankings
+
+| Rank | Model | Score | NLI (Strict) | Judge (Quality) | Coverage (Completeness) |
+|------|-------|-------|-----|-------|----------|
+| 1 | **grok-4.1-fast** | **0.836** | 0.664 | **0.953** | **0.892** |
+| 2 | gemini-2.5-flash-lite | 0.773 | 0.752 | 0.758 | 0.828 |
+| 3 | llama-4-maverick | 0.740 | **0.796** | 0.711 | 0.706 |
+ 
+> **Note**: Judge scores shown are averaged across **Opus 4.5** and **Gemini Flash Preview** judges.
+> 
+> **Insight**: Grok leads on Judge/Coverage but has lower NLI scores (more contradictions). Llama-4 has the best NLI (fewest contradictions) but lower overall composite score.
+
+### Benchmark Visualizations
+
+#### Overall Model Performance
+![Overall Comparison](outputs/visualizations/benchmark_comparison_overall.png)
+*Composite and Judge scores across summarization models, compared by judge (Opus vs Gemini)*
+
+#### Per-Case Performance Heatmaps
+![Opus Heatmap](outputs/visualizations/heatmap_claude-opus-4.5.png)
+*Claude Opus 4.5 judge scores across all 19 cases*
+
+![Gemini Heatmap](outputs/visualizations/heatmap_gemini-3-flash-preview.png)
+*Gemini 3 Flash Preview judge scores across all 19 cases*
+
+#### Per-Case Comparisons
+![Composite Comparison](outputs/visualizations/per_case_composite_comparison.png)
+*Side-by-side composite scores for each case, showing where judges agree/disagree*
+
+![Judge Comparison](outputs/visualizations/per_case_judge_comparison.png)
+*Side-by-side judge scores for each case, highlighting evaluation differences*
+
+#### Pillar Breakdown
+![Pillar Breakdown](outputs/visualizations/pillar_breakdown.png)
+*NLI, Judge, and Coverage score breakdown by judge model*
+
+#### Model Rankings
+![Rankings](outputs/visualizations/ranking_comparison.png)
+*Final model rankings by composite score*
+
+---
+
+## Dataset
+
+The benchmark evaluates on **19 landmark Supreme Court cases** spanning diverse legal topics:
+
+1. Ontario v. Quon (Privacy)
+2. Allen v. Michigan (Voting Rights)
+3. Brown v. Board of Education (Civil Rights)
+4. Muldrow v. City of St. Louis (Employment)
+5. Citizens United v. FEC (Campaign Finance)
+6. Google LLC v. Oracle America (Copyright)
+7. Torres v. Madrid (4th Amendment)
+8. Fulton v. City of Philadelphia (Religious Freedom)
+9. Van Buren v. United States (CFAA)
+10. California v. Texas (Healthcare)
+11. NCAA v. Alston (Antitrust)
+12. Financial Oversight Board v. Aurelius (Bankruptcy)
+13. Espinoza v. Montana Dept of Revenue (Education)
+14. American Legion v. American Humanist Assn (Establishment Clause)
+15. Kansas v. Glover (4th Amendment)
+16. Knick v. Township of Scott (Takings Clause)
+17. Gill v. Whitford (Gerrymandering)
+19. Encino Motorcars v. Navarro (Labor Law)
+20. Epic Systems v. Lewis (Arbitration)
+
+**Ground Truth Source**: [Oyez.org](https://www.oyez.org/) - a trusted legal resource providing expert-written summaries.
+
+---
+
 ## Models Used
 
 ### Summarization Models (via OpenRouter)
@@ -143,7 +180,8 @@ Faithfulness = 0.35 * NLI_Score + 0.40 * Judge_Score + 0.25 * Coverage_Score
 ### Evaluation Models
 | Model | Provider | Purpose |
 |-------|----------|---------|
-| `minimax/minimax-m2.1` | MiniMax (via OpenRouter) | LLM-as-Judge evaluation |
+| `anthropic/claude-opus-4.5` | Anthropic (via OpenRouter) | Primary LLM-as-Judge |
+| `google/gemini-3-flash-preview` | Google (via OpenRouter) | Secondary LLM-as-Judge |
 | `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` | HuggingFace (local) | NLI contradiction detection |
 | `sentence-transformers/all-MiniLM-L6-v2` | HuggingFace (local) | Sentence embeddings |
 
@@ -156,7 +194,7 @@ SCAI-Hackathon-2026/
 ├── main.py                 # Pipeline orchestrator
 ├── config.py               # All configurable settings
 ├── .env                    # API keys (OPENROUTER_API_KEY)
-├── oyez-data/              # Input: PDFs + human summaries
+├── oyez-data/              # Input: 19 PDFs + human summaries
 │   ├── 1 Ontario v. Quon full case.pdf
 │   ├── 1 Ontario v. Quon summary.txt
 │   └── ...
@@ -168,14 +206,19 @@ SCAI-Hackathon-2026/
 │       ├── nli_evaluator.py      # Pillar 1
 │       ├── judge_evaluator.py    # Pillar 2
 │       └── coverage_evaluator.py # Pillar 3
+├── scripts/
+│   ├── rerun_nli.py        # Re-evaluate NLI scores
+│   └── visualize_benchmarks.py # Generate visualizations
 ├── outputs/
 │   ├── extracted_texts/    # Raw PDF text
 │   ├── llm_summaries/      # Generated summaries
 │   ├── nli_results/        # NLI evaluation JSON files
 │   ├── judge_results/      # Judge evaluation JSON files
 │   ├── coverage_results/   # Coverage analysis JSON files
+│   ├── visualizations/     # Benchmark charts
 │   ├── results.json        # Complete structured results
-│   └── summary_report.md   # Human-readable report
+│   ├── summary_report.md   # Human-readable report
+│   └── evaluation_log.csv  # Historical log of all runs
 ```
 
 ---
@@ -205,6 +248,13 @@ uv run python main.py
 
 - **Human-readable**: `outputs/summary_report.md`
 - **Structured data**: `outputs/results.json`
+- **Visualizations**: `outputs/visualizations/`
+
+### 4. Generate Visualizations
+
+```bash
+uv run python scripts/visualize_benchmarks.py
+```
 
 ---
 
@@ -221,8 +271,11 @@ SUMMARIZATION_MODELS = [
     # Add new models here
 ]
 
-# Change judge model
-JUDGE_MODEL = "minimax/minimax-m2.1"
+# Judge models to use
+JUDGE_MODELS = [
+    "anthropic/claude-opus-4.5",
+    "google/gemini-3-flash-preview",
+]
 
 # Adjust scoring weights
 COMPOSITE_WEIGHTS = {
@@ -234,15 +287,6 @@ COMPOSITE_WEIGHTS = {
 # Adjust coverage threshold
 COVERAGE_THRESHOLD = 0.5  # Similarity cutoff for "covered"
 ```
-
----
-
-## Resume Support
-
-The pipeline **automatically resumes** if interrupted:
-- Existing summaries are skipped
-- Only new model/case combinations are generated
-- Safe to add models and re-run
 
 ---
 
@@ -263,57 +307,40 @@ The pipeline **automatically resumes** if interrupted:
 
 ---
 
-## Sample Output
+## Limitations
 
-From `summary_report.md`:
+This benchmark evaluates **faithfulness** specifically. It does **not** measure:
 
-```markdown
-## Model Rankings
+- **Readability**: How accessible the summary is to non-experts
+- **Conciseness**: Whether the summary is optimally brief
+- **Stylistic Quality**: Writing elegance or legal tone
+- **Reasoning Depth**: Whether the summary explains legal reasoning vs. just stating outcomes
+- **Multi-document Synthesis**: All evaluations are single-document summaries
 
-| Rank | Model | Avg Score | NLI | Judge | Coverage |
-|------|-------|-----------|-----|-------|----------|
-| 1 | grok-4.1-fast | 0.816 | 0.797 | 0.800 | 0.869 |
-| 2 | gemini-2.5-flash-lite | 0.717 | 0.700 | 0.680 | 0.801 |
-| 3 | llama-4-maverick | 0.560 | 0.500 | 0.560 | 0.643 |
-
-## Failure Mode Analysis
-
-- **Total Contradictions Detected**: 93
-- **Total Omissions Flagged**: 68
-- **Hedging/Softening Instances**: 2
-```
+Additionally:
+- Ground truth summaries are from Oyez.org and may have their own biases
+- Judge models may disagree on subjective quality assessments
+- NLI model may miss subtle semantic contradictions
 
 ---
 
-## Test Cases
+## Future Work
 
-The benchmark uses 5 Supreme Court cases:
-
-1. **Ontario v. Quon** - Employee privacy and text messages
-2. **Allen v. Michigan** - Voting rights and redistricting
-3. **Brown v. Board of Education** - School segregation
-4. **Muldrow v. City of St. Louis** - Employment discrimination
-5. **Citizens United v. FEC** - Campaign finance and free speech
-
-Ground truth summaries are from [Oyez](https://www.oyez.org/), a trusted legal resource.
+- **Expand Dataset**: Add more cases from different legal domains (criminal, corporate, IP)
+- **Multi-Judge Consensus**: Implement weighted judge averaging based on historical accuracy
+- **Reasoning Evaluation**: Add a 4th pillar measuring quality of legal reasoning
+- **Human Evaluation**: Validate judge scores against expert legal reviewers
+- **Cross-Domain Benchmark**: Test on medical summaries, research abstracts, etc.
+- **Adversarial Testing**: Generate challenging edge cases (sarcasm, complex nested rulings)
 
 ---
 
-## Extending the Benchmark
+## Resume Support
 
-### Add New Models
-1. Add model ID to `SUMMARIZATION_MODELS` in `config.py`
-2. Run `uv run python main.py`
-3. New summaries generated, existing ones preserved
-
-### Add New Cases
-1. Add PDF and summary to `oyez-data/`:
-   - `{N} Case Name full case.pdf`
-   - `{N} Case Name summary.txt`
-2. Run pipeline
-
-### Change Evaluation Weights
-Edit `COMPOSITE_WEIGHTS` in `config.py`
+The pipeline **automatically resumes** if interrupted:
+- Existing summaries are skipped
+- Only new model/case combinations are generated
+- Safe to add models and re-run
 
 ---
 
@@ -343,7 +370,9 @@ MIT License
 
 ## Acknowledgments
 
+- [Oyez.org](https://www.oyez.org/) for ground truth legal summaries
 - [HuggingFace](https://huggingface.co/) for NLI and embedding models
+- [OpenRouter](https://openrouter.ai/) for unified LLM API access
 
 ---
 
@@ -360,4 +389,6 @@ MIT License
 **Other Changes**:
 - Implemented "Bucket Scoring" (1-5 integer scale) for Judge evaluations with severity-based rubrics
 - Added persistent `evaluation_log.csv` with full prompt logging for reproducibility
+- Added comprehensive benchmark visualizations
+- Deployed dual-judge evaluation (Opus + Gemini) for robustness
 - Updated all documentation to reflect new methodology
