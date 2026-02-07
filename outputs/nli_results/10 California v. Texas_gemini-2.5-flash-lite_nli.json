@@ -2,211 +2,143 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nIn 2012, the U.S. Supreme Court upheld the individual mandate of the Affordable Care Act (ACA) against a constitutional challenge by characterizing the penalty for not buying health insurance as a tax, which Congress has the power to impose.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.07342529296875,
-        "neutral": 0.8330078125,
-        "entailment": 0.09344482421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In 2017, the Republican-controlled Congress enacted an amendment to the ACA that set the penalty for not buying health insurance to zero, but it left the rest of the ACA in place.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.119873046875,
-        "neutral": 0.80908203125,
-        "entailment": 0.0709228515625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Texas and several other states and individuals filed a lawsuit in federal court challenging the individual mandate again, arguing that because the penalty was zero, it can no longer be characterized as a tax and is therefore unconstitutional.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.219970703125,
-        "neutral": 0.74365234375,
-        "entailment": 0.036468505859375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "California and several other states joined the lawsuit to defend the individual mandate.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.8330078125,
-        "neutral": 0.11016845703125,
-        "entailment": 0.056854248046875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The federal district court held that the individual mandate is now unconstitutional and that as a result, the entire ACA is invalidated because the individual mandate cannot be \"severed\" from the rest of the Act.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.228515625,
-        "neutral": 0.1759033203125,
-        "entailment": 0.595703125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The U.S. Court of Appeals for the Fifth Circuit upheld the district court's conclusion but remanded the case for reconsideration of whether any part of the ACA survives in the absence of the individual mandate.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.51123046875,
-        "neutral": 0.36328125,
-        "entailment": 0.12548828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Supreme Court granted California's petition for review, as well as Texas's cross-petition for review.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0345458984375,
-        "neutral": 0.87109375,
-        "entailment": 0.09417724609375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\nDo the plaintiffs in this case have standing to challenge the individual mandate of the Affordable Care Act (ACA), which now has a penalty of zero for not buying health insurance?",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.90087890625,
-        "neutral": 0.06329345703125,
-        "entailment": 0.0357666015625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "If the plaintiffs have standing, is the individual mandate unconstitutional?",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.136474609375,
-        "neutral": 0.80029296875,
-        "entailment": 0.06329345703125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "If the individual mandate is unconstitutional, is it severable from the remainder of the ACA?",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.50830078125,
-        "neutral": 0.469482421875,
-        "entailment": 0.0220794677734375
+        "contradiction": 0.59521484375,
+        "neutral": 0.400390625,
+        "entailment": 0.0042572021484375
       }
     },
     {
       "sentence": "Conclusion\nThe plaintiffs lack standing to challenge the Affordable Care Act's minimum essential coverage provision.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.98828125,
-        "neutral": 0.00982666015625,
-        "entailment": 0.0017442703247070312
+        "contradiction": 0.98974609375,
+        "neutral": 0.00957489013671875,
+        "entailment": 0.0006251335144042969
       }
     },
     {
       "sentence": "Justice Stephen Breyer authored the 7-2 majority opinion of the Court.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.5546875,
-        "neutral": 0.411865234375,
-        "entailment": 0.033447265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "To have standing to bring a claim in federal court, a plaintiff must \"allege personal injury fairly traceable to the defendant's allegedly unlawful conduct and likely to be redressed by the requested relief.\"",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.76220703125,
-        "neutral": 0.215087890625,
-        "entailment": 0.022796630859375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "No plaintiff in this case has shown such an injury.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.82958984375,
-        "neutral": 0.1605224609375,
-        "entailment": 0.0099029541015625
+        "contradiction": 0.90087890625,
+        "neutral": 0.0977783203125,
+        "entailment": 0.0015106201171875
       }
     },
     {
       "sentence": "With respect to the individual plaintiffs, the Court found the injuries they alleged\u2014past and future payments necessary to carry the minimum essential coverage that \u00a75000A(a) requires\u2014not \"fairly traceable\" to the allegedly unlawful conduct.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.74267578125,
-        "neutral": 0.231201171875,
-        "entailment": 0.0263671875
+        "contradiction": 0.765625,
+        "neutral": 0.2169189453125,
+        "entailment": 0.017578125
       }
     },
     {
       "sentence": "There is no penalty for noncompliance, only the statute's unenforceable language, which alone is insufficient to establish standing.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.47509765625,
-        "neutral": 0.4306640625,
-        "entailment": 0.0941162109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "With respect to the state plaintiffs, the Court found the injuries they alleged not traceable to the government's allegedly unlawful conduct.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.89599609375,
-        "neutral": 0.067626953125,
-        "entailment": 0.03656005859375
+        "contradiction": 0.96875,
+        "neutral": 0.029571533203125,
+        "entailment": 0.0016994476318359375
       }
     },
     {
       "sentence": "The state plaintiffs alleged direct and indirect injuries.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.2705078125,
-        "neutral": 0.1143798828125,
-        "entailment": 0.615234375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The states alleged indirect injuries in the form of increased costs to run state-operated medical insurance programs, but they failed to show how an unenforceable mandate would cause state residents to enroll in valuable benefits programs that they would otherwise forgo.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.042236328125,
-        "neutral": 0.8984375,
-        "entailment": 0.05938720703125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The states alleged direct injuries in the form of increased administrative and related expenses, but those expenses are the result of other provisions of the Act, not \u00a75000A(a) and are thus not fairly traceable to the conduct alleged.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.039581298828125,
-        "neutral": 0.93994140625,
-        "entailment": 0.02032470703125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Clarence Thomas authored a concurring opinion, praising Justice Samuel Alito's dissent in this case (describing the \"epic Affordable Care Act trilogy\") but stopping short of agreeing with his opinion in its entirety because Justice Thomas agreed with the majority that the plaintiffs lack standing in this case.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.658203125,
-        "neutral": 0.30126953125,
-        "entailment": 0.04052734375
+        "contradiction": 0.79541015625,
+        "neutral": 0.1517333984375,
+        "entailment": 0.053131103515625
       }
     },
     {
       "sentence": "Justice Samuel Alito authored a dissenting opinion, which Justice Neil Gorsuch joined, arguing that Texas and the other state plaintiffs have standing and that because the \"tax\" imposed by the individual mandate is now $0, the mandate cannot be sustained under the taxing power.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.086181640625,
-        "neutral": 0.59375,
-        "entailment": 0.3203125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 12,
-    "neutral": 8,
-    "entailment": 2
+    "contradiction": 6
   },
   "total_sentences": 22,
-  "contradiction_rate": 0.5454545454545454,
-  "entailment_rate": 0.09090909090909091,
-  "neutral_rate": 0.36363636363636365,
-  "nli_score": 0.4545454545454546
+  "contradiction_rate": 0.2727272727272727,
+  "nli_score": 0.7272727272727273
 }

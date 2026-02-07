@@ -2,121 +2,89 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\nThis case was the consolidation of cases arising in Kansas, South Carolina, Virginia, Delaware, and Washington D.C. relating to the segregation of public schools on the basis of race.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.84375,
-        "neutral": 0.11749267578125,
-        "entailment": 0.038909912109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In each of the cases, African American students had been denied admittance to certain public schools based on laws allowing public education to be segregated by race.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.98974609375,
-        "neutral": 0.001979827880859375,
-        "entailment": 0.0082855224609375
+        "contradiction": 0.76416015625,
+        "neutral": 0.1932373046875,
+        "entailment": 0.0428466796875
       }
     },
     {
       "sentence": "They argued that such segregation violated the Equal Protection Clause of the Fourteenth Amendment.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.0268402099609375,
-        "neutral": 0.54736328125,
-        "entailment": 0.42578125
+        "contradiction": 0.9462890625,
+        "neutral": 0.046630859375,
+        "entailment": 0.007030487060546875
       }
     },
     {
       "sentence": "The plaintiffs were denied relief in the lower courts based on Plessy v. Ferguson, which held that racially segregated public facilities were legal so long as the facilities for blacks and whites were equal.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.006626129150390625,
-        "neutral": 0.056915283203125,
-        "entailment": 0.9365234375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "(This was known as the \u201cseparate but equal\u201d doctrine.)",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.039794921875,
-        "neutral": 0.275634765625,
-        "entailment": 0.6845703125
+        "contradiction": 0.9375,
+        "neutral": 0.05377197265625,
+        "entailment": 0.0088348388671875
       }
     },
     {
       "sentence": "Question\nDoes the segregation of public education based solely on race violate the Equal Protection Clause of the Fourteenth Amendment?",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.08514404296875,
-        "neutral": 0.7646484375,
-        "entailment": 0.150146484375
+        "contradiction": 0.990234375,
+        "neutral": 0.007801055908203125,
+        "entailment": 0.001953125
       }
     },
     {
       "sentence": "Conclusion\nSeparate but equal educational facilities for racial minorities is inherently unequal, violating the Equal Protection Clause of the Fourteenth Amendment.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.03253173828125,
-        "neutral": 0.308837890625,
-        "entailment": 0.65869140625
+        "contradiction": 0.94775390625,
+        "neutral": 0.04986572265625,
+        "entailment": 0.00249481201171875
       }
     },
     {
       "sentence": "Chief Justice Earl Warren delivered the opinion of the unanimous Court.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.033599853515625,
-        "neutral": 0.323974609375,
-        "entailment": 0.64208984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Supreme Court held that \u201cseparate but equal\u201d facilities are inherently unequal and violate the protections of the Equal Protection Clause of the Fourteenth Amendment.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.006748199462890625,
-        "neutral": 0.07415771484375,
-        "entailment": 0.9189453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Court reasoned that the segregation of public education based on race instilled a sense of inferiority that had a hugely detrimental effect on the education and personal growth of African American children.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.013580322265625,
-        "neutral": 0.9501953125,
-        "entailment": 0.035980224609375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Warren based much of his opinion on information from social science studies rather than court precedent.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.01468658447265625,
-        "neutral": 0.7734375,
-        "entailment": 0.212158203125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The decision also used language that was relatively accessible to non-lawyers because Warren felt it was necessary for all Americans to understand its logic.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0015869140625,
-        "neutral": 0.98974609375,
-        "entailment": 0.0086822509765625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 2,
-    "neutral": 5,
-    "entailment": 5
+    "contradiction": 5
   },
   "total_sentences": 12,
-  "contradiction_rate": 0.16666666666666666,
-  "entailment_rate": 0.4166666666666667,
-  "neutral_rate": 0.4166666666666667,
-  "nli_score": 0.8333333333333334
+  "contradiction_rate": 0.4166666666666667,
+  "nli_score": 0.5833333333333333
 }

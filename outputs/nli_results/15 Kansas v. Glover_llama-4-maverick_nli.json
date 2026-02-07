@@ -2,211 +2,143 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nWhile on patrol, a Kansas police officer ran a registration check on a pickup truck with a Kansas license plate.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.97998046875,
-        "neutral": 0.0171051025390625,
-        "entailment": 0.0029125213623046875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Upon running the check, the officer learned that the truck was registered to Charles Glover, Jr., and that his license had been revoked.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9873046875,
-        "neutral": 0.0083160400390625,
-        "entailment": 0.004596710205078125
+        "contradiction": 0.99365234375,
+        "neutral": 0.005825042724609375,
+        "entailment": 0.000583648681640625
       }
     },
     {
       "sentence": "Acting on suspicion that the owner was unlawfully operating the vehicle (based on the assumption that the registered owner of the truck was also the driver), the officer stopped the truck.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.95947265625,
-        "neutral": 0.032958984375,
-        "entailment": 0.0077362060546875
+        "contradiction": 0.93701171875,
+        "neutral": 0.050079345703125,
+        "entailment": 0.01267242431640625
       }
     },
     {
       "sentence": "The officer confirmed that Glover was the driver and issued him a citation for being a habitual violator of Kansas traffic laws.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.4599609375,
-        "neutral": 0.51806640625,
-        "entailment": 0.022003173828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Glover moved to suppress all evidence from the stop, arguing that the stop violated his Fourth Amendment right against unreasonable searches and seizures.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.2325439453125,
-        "neutral": 0.74609375,
-        "entailment": 0.0211944580078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "According to Glover, the police officer lacked reasonable suspicion to pull him over.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.10101318359375,
-        "neutral": 0.027923583984375,
-        "entailment": 0.87109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The state argued that a law enforcement officer may infer that the owner of a vehicle is the one driving the vehicle, absent information to the contrary, and the knowledge that the owner has a revoked license combined with that inference gives rise to reasonable suspicion to conduct an investigative stop.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.9345703125,
-        "neutral": 0.0589599609375,
-        "entailment": 0.00638580322265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The state trial court concluded that it is not reasonable for an officer to infer that the registered owner of a vehicle is also its driver and granted Glover's motion to suppress.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.0008974075317382812,
-        "neutral": 0.0013904571533203125,
-        "entailment": 0.99755859375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The appellate court reversed, and the Kansas Supreme Court granted review.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.12890625,
-        "neutral": 0.8515625,
-        "entailment": 0.01953125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The supreme court reversed the lower court, holding that the inference impermissibly \"stacked\" assumptions and would relieve the state of its burden of showing reasonable suspicion for a stop.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.109130859375,
-        "neutral": 0.6884765625,
-        "entailment": 0.2022705078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\nFor purposes of an investigative stop under the Fourth Amendment, is it reasonable for an officer to suspect that the registered owner of a vehicle is the one driving the vehicle absent any information to the contrary?",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.99267578125,
-        "neutral": 0.0049896240234375,
-        "entailment": 0.0024261474609375
+        "contradiction": 0.9736328125,
+        "neutral": 0.0185089111328125,
+        "entailment": 0.00800323486328125
       }
     },
     {
       "sentence": "Conclusion\nWhen a police officer lacks information to the contrary, it is reasonable under the Fourth Amendment for the officer to assume that the driver of a vehicle is its owner, and if the owner's license is revoked, to conduct an investigative stop of the vehicle.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9873046875,
-        "neutral": 0.005889892578125,
-        "entailment": 0.00656890869140625
+        "contradiction": 0.98876953125,
+        "neutral": 0.009185791015625,
+        "entailment": 0.0022754669189453125
       }
     },
     {
       "sentence": "Justice Clarence Thomas wrote the opinion for the 8-1 majority.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.68603515625,
-        "neutral": 0.27880859375,
-        "entailment": 0.0350341796875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Under the Fourth Amendment, a police officer may make a \"brief investigative traffic stop\" when he has \"a particularized and objective basis\" to suspect legal wrongdoing.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.8798828125,
-        "neutral": 0.113525390625,
-        "entailment": 0.00669097900390625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Courts must permit officers to use common sense to make judgments and inferences about human behavior.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.89697265625,
-        "neutral": 0.09674072265625,
-        "entailment": 0.00637054443359375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In this case, the police officer's common-sense inference was that the vehicle's owner was most likely the driver, which provided sufficient suspicion to stop the vehicle.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.99169921875,
-        "neutral": 0.005016326904296875,
-        "entailment": 0.00351715087890625
+        "contradiction": 0.7890625,
+        "neutral": 0.18212890625,
+        "entailment": 0.0285491943359375
       }
     },
     {
       "sentence": "It does not matter that a vehicle's driver is not always its registered owner; the officer's judgment was based on common-sense judgment and experience.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.90478515625,
-        "neutral": 0.061798095703125,
-        "entailment": 0.033355712890625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Thus he had reasonable suspicion, and the traffic stop did not violate the Fourth Amendment.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.89599609375,
-        "neutral": 0.095703125,
-        "entailment": 0.00812530517578125
+        "contradiction": 0.97216796875,
+        "neutral": 0.026611328125,
+        "entailment": 0.0014133453369140625
       }
     },
     {
       "sentence": "Justice Elena Kagan authored a concurring opinion, in which Justice Ruth Bader Ginsburg joined, to point out that the license-revocation alert does not end the inquiry because, in a similar setting with slightly different facts, there might not be reasonable suspicion.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.26220703125,
-        "neutral": 0.72607421875,
-        "entailment": 0.01190185546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Kagan specifically described that most license suspensions (as opposed to revocations) do not relate to driving at all but are highly correlated with poverty.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.03076171875,
-        "neutral": 0.82568359375,
-        "entailment": 0.1435546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Sonia Sotomayor authored a dissenting opinion, arguing that the Court's decision ignores \"key foundations of our reasonable-suspicion jurisprudence and impermissibly and unnecessarily reduces the State's burden of proof.\"",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.65673828125,
-        "neutral": 0.326904296875,
-        "entailment": 0.01611328125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Sotomayor disagreed with the majority's conclusion that seizing the vehicle was constitutional because drivers with revoked licenses in Kansas have demonstrated a disregard for the law, arguing that that conclusion \"flips the burden of proof.\"",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.5986328125,
-        "neutral": 0.380859375,
-        "entailment": 0.020782470703125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 14,
-    "neutral": 6,
-    "entailment": 2
+    "contradiction": 6
   },
   "total_sentences": 22,
-  "contradiction_rate": 0.6363636363636364,
-  "entailment_rate": 0.09090909090909091,
-  "neutral_rate": 0.2727272727272727,
-  "nli_score": 0.36363636363636365
+  "contradiction_rate": 0.2727272727272727,
+  "nli_score": 0.7272727272727273
 }

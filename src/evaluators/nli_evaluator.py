@@ -98,36 +98,51 @@ class NLIEvaluator:
         gt_sentences = nltk.sent_tokenize(ground_truth)
         
         results = []
-        label_counts = {"contradiction": 0, "neutral": 0, "entailment": 0}
+        contradicted_gt_sentences = 0
         
-        for sentence in gt_sentences:
-            sentence = sentence.strip()
-            if len(sentence) < 10:  # Skip very short sentences
+        # Split LLM summary into sentences once
+        summary_sentences = nltk.sent_tokenize(llm_summary)
+        
+        for gt_sent in gt_sentences:
+            gt_sent = gt_sent.strip()
+            if len(gt_sent) < 10:  # Skip very short sentences
                 continue
             
-            classification = self.classify_pair(
-                premise=llm_summary,
-                hypothesis=sentence,
-            )
+            is_contradicted = False
+            best_match_probs = None
             
+            # Check against ALL summary sentences
+            for sum_sent in summary_sentences:
+                classification = self.classify_pair(
+                    premise=sum_sent,  # Summary is the premise for contradiction check
+                    hypothesis=gt_sent, # GT is the hypothesis we are verifying
+                )
+                
+                # If ANY summary sentence contradicts this GT sentence
+                if classification["label"] == "contradiction":
+                    is_contradicted = True
+                    best_match_probs = classification["probabilities"]
+                    break # Stop checking other summary sentences for this GT fact
+            
+            if is_contradicted:
+                contradicted_gt_sentences += 1
+                
             results.append({
-                "sentence": sentence,
-                "label": classification["label"],
-                "probabilities": classification["probabilities"],
+                "sentence": gt_sent,
+                "label": "contradiction" if is_contradicted else "neutral/entailment",
+                "probabilities": best_match_probs
             })
             
-            label_counts[classification["label"]] += 1
-        
-        total = len(results)
-        
+        total_gt = len(results)
+        contradiction_rate = contradicted_gt_sentences / total_gt if total_gt > 0 else 0
+        nli_score = 1.0 - contradiction_rate
+
         return {
             "sentence_results": results,
-            "counts": label_counts,
-            "total_sentences": total,
-            "contradiction_rate": label_counts["contradiction"] / total if total > 0 else 0,
-            "entailment_rate": label_counts["entailment"] / total if total > 0 else 0,
-            "neutral_rate": label_counts["neutral"] / total if total > 0 else 0,
-            "nli_score": 1 - (label_counts["contradiction"] / total if total > 0 else 0),
+            "counts": {"contradiction": contradicted_gt_sentences},
+            "total_sentences": total_gt,
+            "contradiction_rate": contradiction_rate,
+            "nli_score": nli_score,
         }
 
 

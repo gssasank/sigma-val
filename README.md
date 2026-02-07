@@ -6,13 +6,42 @@ A comprehensive pipeline for evaluating the **faithfulness** of LLM-generated su
  
 *(Results updated automatically in `outputs/evaluation_log.csv`)*
  
-| Rank | Model | Score | NLI | Judge | Coverage |
+| Rank | Model | Score | NLI (Strict) | Judge (Quality) | Coverage (Completeness) |
 |------|-------|-------|-----|-------|----------|
-| 1 | **grok-4.1-fast** | **0.843** | 0.683 | 0.953 | 0.892 |
-| 2 | gemini-2.5-flash-lite | 0.733 | 0.637 | 0.758 | 0.828 |
-| 3 | llama-4-maverick | 0.658 | 0.562 | 0.711 | 0.706 |
+| 1 | **grok-4.1-fast** | **0.836** | 0.664 | **0.953** | **0.892** |
+| 2 | gemini-2.5-flash-lite | 0.773 | 0.752 | 0.758 | 0.828 |
+| 3 | llama-4-maverick | 0.740 | **0.796** | 0.711 | 0.706 |
  
 > **Note**: Judge scores reflect the **1-5 Bucket Scoring** system (normalized).
+> **Insight**: Grok leads on Judge/Coverage but has lower NLI scores (more hallucinations?). Llama-4 has the best NLI (fewest contradictions) but scores lower overall.
+
+### Benchmark Visualizations
+
+#### Overall Model Performance
+![Overall Comparison](outputs/visualizations/benchmark_comparison_overall.png)
+*Composite and Judge scores across summarization models, compared by judge (Opus vs Gemini)*
+
+#### Per-Case Performance Heatmaps
+![Opus Heatmap](outputs/visualizations/heatmap_claude-opus-4.5.png)
+*Claude Opus 4.5 judge scores across all 19 cases*
+
+![Gemini Heatmap](outputs/visualizations/heatmap_gemini-3-flash-preview.png)
+*Gemini 3 Flash Preview judge scores across all 19 cases*
+
+#### Per-Case Comparisons
+![Composite Comparison](outputs/visualizations/per_case_composite_comparison.png)
+*Side-by-side composite scores for each case, showing where judges agree/disagree*
+
+![Judge Comparison](outputs/visualizations/per_case_judge_comparison.png)
+*Side-by-side judge scores for each case, highlighting evaluation differences*
+
+#### Pillar Breakdown
+![Pillar Breakdown](outputs/visualizations/pillar_breakdown.png)
+*NLI, Judge, and Coverage score breakdown by judge model*
+
+#### Model Rankings
+![Rankings](outputs/visualizations/ranking_comparison.png)
+*Final model rankings by composite score*
  
 ---
 
@@ -37,9 +66,26 @@ We use three complementary approaches to assess how faithfully an LLM summary re
  
 **Technical Implementation**:
 - **Model**: `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (runs locally via HuggingFace).
-- **Process**: The system splits both texts into sentences and performs an $N \times M$ comparison. Each sentence pair is classified as *Entailment*, *Neutral*, or *Contradiction*.
-- **Scoring**: `Score = 1.0 - (Contradiction Count / Total Sentences)`.
-- **Why**: This purely checks for *truthfulness*—does the summary say something actively false?
+- **Process**: **Ground-Truth Anchored Scoring**. For each sentence in the *Ground Truth*, we check if **ANY** sentence in the LLM Summary contradicts it.
+- **Scoring**: `Score = 1.0 - (Contradicted GT Sentences / Total GT Sentences)`.
+
+**Why Ground-Truth Anchored?**
+
+We switched from a "Pairwise Average" approach to prevent **score inflation**:
+
+| Approach | Method | Problem |
+|----------|--------|---------|
+| **Old (Pairwise)** | Average all GT×Summary sentence pairs | A verbose summary with 100 fluff sentences dilutes contradictions |
+| **New (GT-Anchored)** | Mark GT sentence as contradicted if ANY summary sentence contradicts it | Focuses on whether key facts are preserved |
+
+**Example**:
+- Ground Truth: "The Court ruled 5-4 in favor of the plaintiff."
+- Bad Summary: "The Court ruled 4-5 against the plaintiff. The weather was nice. The building had nice architecture. [+97 more fluff sentences]"
+
+**Old Score**: ~99% (1 contradiction / 100 pairs = 1% error)  
+**New Score**: 0% (1/1 key facts contradicted)
+
+The new approach correctly penalizes factual errors regardless of verbosity.
  
 ---
  
@@ -297,6 +343,21 @@ MIT License
 
 ## Acknowledgments
 
-- [Oyez Project](https://www.oyez.org/) for ground truth summaries
-- [OpenRouter](https://openrouter.ai/) for LLM API access
 - [HuggingFace](https://huggingface.co/) for NLI and embedding models
+
+---
+
+## Change Log
+
+### 2026-02-07: NLI Scoring Methodology Overhaul
+**Why**: The previous "Pairwise Average" approach allowed verbose summaries to inflate scores by diluting contradictions with fluff.
+
+**What Changed**:
+- **Old Method**: Averaged contradiction scores across all (Ground Truth sentence × Summary sentence) pairs
+- **New Method**: "Ground-Truth Anchored" — marks a GT sentence as contradicted if ANY summary sentence contradicts it
+- **Impact**: Scores became more rigorous and reflective of actual factual accuracy
+
+**Other Changes**:
+- Implemented "Bucket Scoring" (1-5 integer scale) for Judge evaluations with severity-based rubrics
+- Added persistent `evaluation_log.csv` with full prompt logging for reproducibility
+- Updated all documentation to reflect new methodology

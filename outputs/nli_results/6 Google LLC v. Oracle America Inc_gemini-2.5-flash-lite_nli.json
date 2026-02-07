@@ -2,247 +2,163 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nWhen Google implemented its Android Operating System (Android OS), it wrote its own programming language based on Java, which is owned by Oracle.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1517333984375,
-        "neutral": 0.740234375,
-        "entailment": 0.10791015625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "To facilitate developers writing their own programs for Android OS, Google's version used the same names, organization, and functionality as Java's Application Programming Interfaces (APIs).",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1702880859375,
-        "neutral": 0.7685546875,
-        "entailment": 0.0611572265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Oracle sued Google for copyright infringement, but the federal district judge held that APIs are not subject to copyright because permitting a private entity to own the copyright to a programming language would stifle innovation and collaboration, contrary to the goals of copyright.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1484375,
-        "neutral": 0.697265625,
-        "entailment": 0.1544189453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The U.S. Court of Appeals for the Federal Circuit reversed the lower court, finding that the Java APIs are copyrightable but leaving open the possibility of a fair use defense.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1300048828125,
-        "neutral": 0.06304931640625,
-        "entailment": 0.80712890625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The U.S. Supreme Court denied Google's petition for certiorari.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.0015993118286132812,
-        "neutral": 0.006649017333984375,
-        "entailment": 0.99169921875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Upon remand to the district court, a jury found that Google's use of the Java API was fair use.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.2176513671875,
-        "neutral": 0.62939453125,
-        "entailment": 0.153076171875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Oracle appealed, and the Federal Circuit again reversed the lower court.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.060150146484375,
-        "neutral": 0.9228515625,
-        "entailment": 0.016998291015625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Federal Circuit held that Google's use was not fair as a matter of law.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.83642578125,
-        "neutral": 0.0836181640625,
-        "entailment": 0.07989501953125
+        "contradiction": 0.9951171875,
+        "neutral": 0.0038852691650390625,
+        "entailment": 0.0008864402770996094
       }
     },
     {
       "sentence": "Question\n1.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.22412109375,
-        "neutral": 0.69921875,
-        "entailment": 0.0765380859375
+        "contradiction": 0.53759765625,
+        "neutral": 0.4541015625,
+        "entailment": 0.008056640625
       }
     },
     {
       "sentence": "Does copyright protection extend to a software interface?",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.60205078125,
-        "neutral": 0.352294921875,
-        "entailment": 0.0457763671875
+        "contradiction": 0.60107421875,
+        "neutral": 0.390380859375,
+        "entailment": 0.00862884521484375
       }
     },
     {
       "sentence": "If so, does the petitioner's use of a software interface in the context of creating a new computer program constitute fair use?",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.4912109375,
-        "neutral": 0.427978515625,
-        "entailment": 0.0809326171875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Conclusion\nAssuming a software interface may be subject to copyright protection, Google's limited copying of the Java SE Application Programming Interface constituted a fair use of that material under copyright law.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9404296875,
-        "neutral": 0.049591064453125,
-        "entailment": 0.0097808837890625
+        "contradiction": 0.6064453125,
+        "neutral": 0.392333984375,
+        "entailment": 0.0014734268188476562
       }
     },
     {
       "sentence": "Justice Stephen Breyer authored the 6-2 majority opinion.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.07464599609375,
-        "neutral": 0.89453125,
-        "entailment": 0.0310516357421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Copyright law aims to promote the progress of science and useful arts, by simultaneously granting creators exclusive copyrights and limiting the scope of such rights through the fair use doctrine.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.2073974609375,
-        "neutral": 0.708984375,
-        "entailment": 0.08343505859375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "To decide no more than necessary to resolve the case, the Court assumed that software code is subject to copyright protection.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.75439453125,
-        "neutral": 0.1968994140625,
-        "entailment": 0.048828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Courts consider four statutory factors in evaluating whether a secondary use is fair.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.88037109375,
-        "neutral": 0.10589599609375,
-        "entailment": 0.01384735107421875
+        "contradiction": 0.52099609375,
+        "neutral": 0.469482421875,
+        "entailment": 0.00949859619140625
       }
     },
     {
       "sentence": "First, Google's use of the Java APIs is transformative.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.324951171875,
-        "neutral": 0.6357421875,
-        "entailment": 0.0394287109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Google copied only what was necessary to allow programmers to work in a different computing environment but with a familiar programming language.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1480712890625,
-        "neutral": 0.80224609375,
-        "entailment": 0.0498046875
+        "contradiction": 0.806640625,
+        "neutral": 0.1903076171875,
+        "entailment": 0.0031337738037109375
       }
     },
     {
       "sentence": "Second, the copied lines are \"inherently bound together with uncopyrightable ideas,\" suggesting that the application of fair use to this context is unlikely to undermine the general copyright protection that Congress provided for computer programs.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.276123046875,
-        "neutral": 0.60400390625,
-        "entailment": 0.1197509765625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Third, Google copied only .4% of the entire API, weighing in favor of fair use.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.065673828125,
-        "neutral": 0.81689453125,
-        "entailment": 0.11737060546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Finally, the record shows that Google's new smartphone platform is not a market substitute for Java SE.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0251922607421875,
-        "neutral": 0.96484375,
-        "entailment": 0.00986480712890625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Because all four factors support a finding of fair use, Google's limited copying constituted fair use.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.53125,
-        "neutral": 0.416748046875,
-        "entailment": 0.052001953125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Clarence Thomas authored a dissenting opinion, in which Justice Samuel Alito joined, arguing that the Court should have addressed the question whether Oracle's code is copyrightable.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1834716796875,
-        "neutral": 0.7412109375,
-        "entailment": 0.075439453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Thomas would have concluded that it is, and then he would have found that Google's use of that copyrighted code was not fair.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0154876708984375,
-        "neutral": 0.97900390625,
-        "entailment": 0.005321502685546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "By copying Oracle's code, Google \"erased 97.5% of the value of Oracle's partnership with Amazon, made tens of billions of dollars, and established its position as the owner of the largest mobile operating system in the world.\"",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.19140625,
-        "neutral": 0.72802734375,
-        "entailment": 0.08062744140625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Amy Coney Barrett took no part in the consideration or decision of the case.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0670166015625,
-        "neutral": 0.88720703125,
-        "entailment": 0.045867919921875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 7,
-    "neutral": 17,
-    "entailment": 2
+    "contradiction": 6
   },
   "total_sentences": 26,
-  "contradiction_rate": 0.2692307692307692,
-  "entailment_rate": 0.07692307692307693,
-  "neutral_rate": 0.6538461538461539,
-  "nli_score": 0.7307692307692308
+  "contradiction_rate": 0.23076923076923078,
+  "nli_score": 0.7692307692307692
 }

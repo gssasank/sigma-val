@@ -2,283 +2,179 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nIn 2012, the Township of Scott, Pennsylvania, passed an ordinance affecting private properties determined to be or contain cemeteries.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.188232421875,
-        "neutral": 0.1446533203125,
-        "entailment": 0.6669921875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In relevant part, the ordinance required that \"all cemeteries within the Township \u2026 be kept open and accessible to the general public during daylight hours\" and that no owner could unreasonably restrict nor charge any fee to access the cemetery (the \"public-access provision\").",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.2763671875,
-        "neutral": 0.308349609375,
-        "entailment": 0.415283203125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Additionally, the ordinance permitted a Township officer to enter any property within the Township to determine whether there is a cemetery on the property, in order to enforce the public-access provision.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.11944580078125,
-        "neutral": 0.13916015625,
-        "entailment": 0.7412109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Rose Mary Knick owns property in the Township of Scott, and in April 2013, a Township officer entered her property without an administrative warrant and identified certain stones as grave markers.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.2061767578125,
-        "neutral": 0.1011962890625,
-        "entailment": 0.69287109375
+        "contradiction": 0.51171875,
+        "neutral": 0.31298828125,
+        "entailment": 0.17529296875
       }
     },
     {
       "sentence": "The officer cited Knick as violating the ordinance.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.06640625,
-        "neutral": 0.325927734375,
-        "entailment": 0.607421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Knick disputes that a cemetery exists on her property and filed a lawsuit to challenge.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.2105712890625,
-        "neutral": 0.1944580078125,
-        "entailment": 0.5947265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Knick challenged the ordinance on several grounds, two of which are most salient.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.165283203125,
-        "neutral": 0.68115234375,
-        "entailment": 0.1534423828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "First, she alleges that the ordinance authorizes unrestrained searches of private property in violation of the Fourth Amendment of the US Constitution.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.09906005859375,
-        "neutral": 0.251220703125,
-        "entailment": 0.6494140625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Second, she argues that the ordinance takes private property without just compensation, in violation of the Fifth Amendment.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1409912109375,
-        "neutral": 0.35107421875,
-        "entailment": 0.5078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Notably, Knick did not initiate an \"inverse-condemnation proceeding\" against the Township, which is the local administrative process for challenging a taking by the government.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.2252197265625,
-        "neutral": 0.501953125,
-        "entailment": 0.272705078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The district court dismissed all but two of Knick's claims with prejudice, and dismissed two of them (described above) without prejudice pending exhaustion of state-law remedies.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.156982421875,
-        "neutral": 0.1806640625,
-        "entailment": 0.66259765625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Knick appealed the dismissal of her claims to the Third Circuit.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.259521484375,
-        "neutral": 0.15869140625,
-        "entailment": 0.58154296875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Third Circuit affirmed the dismissal, finding that although the ordinance was constitutionally suspect, she lacks Article III standing because she failed to demonstrate an injury-in-fact and redressability as to her Fourth Amendment claim, and that her Fifth Amendment claims are not ripe until she has sought and been denied just compensation using state inverse-condemnation procedures as required in the US Supreme Court's 1985 decision in Williamson County Regional Planning Commission v. Hamilton Bank of Johnson City.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.357177734375,
-        "neutral": 0.296142578125,
-        "entailment": 0.346435546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\n1.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.2266845703125,
-        "neutral": 0.17822265625,
-        "entailment": 0.59521484375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Should the Court affirm or abrogate its holding in Williamson County Regional Planning Commission v. Hamilton Bank, which requires property owners to exhaust state court remedies before bringing federal Takings Clause claims?",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1846923828125,
-        "neutral": 0.107421875,
-        "entailment": 0.7080078125
+        "contradiction": 0.509765625,
+        "neutral": 0.328125,
+        "entailment": 0.1619873046875
       }
     },
     {
       "sentence": "Does the ripeness doctrine established in Williamson County apply to takings claims that assert that a law is unconstitutional on its face?",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1641845703125,
-        "neutral": 0.1568603515625,
-        "entailment": 0.6787109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Conclusion\nA government violates the Takings Clause when it takes property without compensation, and a property owner may bring a Fifth Amendment claim under 42 U.S.C.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1544189453125,
-        "neutral": 0.1365966796875,
-        "entailment": 0.708984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "\u00a7 1983 at that time; the state-litigation requirement set forth in Williamson County Regional Planning Comm'n v. Hamilton Bank of Johnson City, 473 U.S. 172 (1985), is overruled.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.131591796875,
-        "neutral": 0.06884765625,
-        "entailment": 0.79931640625
+        "contradiction": 0.35693359375,
+        "neutral": 0.311279296875,
+        "entailment": 0.331787109375
       }
     },
     {
       "sentence": "Chief Justice John Roberts delivered the 5-4 majority opinion for the Court.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.263916015625,
-        "neutral": 0.1651611328125,
-        "entailment": 0.57080078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Court found that the state-litigation requirement in Williamson County \"imposes an unjustifiable burden on takings plaintiffs\" and \"conflicts with the rest of our takings jurisprudence.\"",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.0673828125,
-        "neutral": 0.0784912109375,
-        "entailment": 0.85400390625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Looking to the text of the Takings Clause, the Court found that the most natural reading of that provision is that the right of compensation arises at the time of the taking.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1861572265625,
-        "neutral": 0.2293701171875,
-        "entailment": 0.58447265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Under Williamson County, the government did not need to compensate in advance or simultaneously with the taking, but only provide a \"reasonable, certain, and adequate\" mechanism for recovering such compensation after the fact.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.050567626953125,
-        "neutral": 0.06195068359375,
-        "entailment": 0.8876953125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "By forcing plaintiffs to seek compensation after the taking in state court before allowing them to proceed in federal court, Williamson County imposes an \"unjustifiable burden\" on these plaintiffs.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.166748046875,
-        "neutral": 0.1871337890625,
-        "entailment": 0.64599609375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Additionally, the Court expressed concern over the likelihood that a plaintiff would bring a state-court claim, lose, and therefore be precluded from bringing a claim in federal court at all.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.148681640625,
-        "neutral": 0.2783203125,
-        "entailment": 0.5732421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Clarence Thomas wrote a separate concurrence underscoring his opposition to the position advocated by the township, the United States (as amicus curiae), and the dissent, that there is no constitutional violation as long as there is a mechanism for receiving compensation later.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1160888671875,
-        "neutral": 0.092041015625,
-        "entailment": 0.7919921875
+        "contradiction": 0.380859375,
+        "neutral": 0.353759765625,
+        "entailment": 0.265380859375
       }
     },
     {
       "sentence": "Justice Elena Kagan dissented, joined by Justices Ruth Bader Ginsburg, Stephen Breyer, and Sonia Sotomayor.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.2218017578125,
-        "neutral": 0.0948486328125,
-        "entailment": 0.68310546875
+        "contradiction": 0.44970703125,
+        "neutral": 0.426513671875,
+        "entailment": 0.12396240234375
       }
     },
     {
       "sentence": "Justice Kagan argued that the Takings Clause is at its core (and in its text) different from other constitutional provisions in its qualifying phrase \"without just compensation.\"",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1292724609375,
-        "neutral": 0.1346435546875,
-        "entailment": 0.73583984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Kagan argued that the Clause does not forbid all takings, only those without just compensation, and the majority disregards the text of the Clause in its interpretation requiring compensation at the time of taking.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.11907958984375,
-        "neutral": 0.14013671875,
-        "entailment": 0.74072265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Kagan also dismissed the majority's concern over the preclusive effect of state-court litigation, arguing that Congress bears the burden of correcting errors that become evident from application of laws.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.09637451171875,
-        "neutral": 0.1016845703125,
-        "entailment": 0.8017578125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Most importantly, the dissent noted, the majority departs from lost-established precedent and disregards the doctrine of stare decisis.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.1319580078125,
-        "neutral": 0.4130859375,
-        "entailment": 0.454833984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 1,
-    "neutral": 2,
-    "entailment": 27
+    "contradiction": 5
   },
   "total_sentences": 30,
-  "contradiction_rate": 0.03333333333333333,
-  "entailment_rate": 0.9,
-  "neutral_rate": 0.06666666666666667,
-  "nli_score": 0.9666666666666667
+  "contradiction_rate": 0.16666666666666666,
+  "nli_score": 0.8333333333333334
 }

@@ -2,265 +2,177 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\nCitizens United sought an injunction against the Federal Election Commission in the United States District Court for the District of Columbia to prevent the application of the Bipartisan Campaign Reform Act (BCRA) to its film Hillary: The Movie.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.7158203125,
-        "neutral": 0.2144775390625,
-        "entailment": 0.06964111328125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Movie expressed opinions about whether Senator Hillary Rodham Clinton would make a good president.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.56689453125,
-        "neutral": 0.425048828125,
-        "entailment": 0.00804901123046875
+        "contradiction": 0.77734375,
+        "neutral": 0.2196044921875,
+        "entailment": 0.0031585693359375
       }
     },
     {
       "sentence": "In an attempt to regulate \"big money\" campaign contributions, the BCRA applies a variety of restrictions to \"electioneering communications.\"",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1048583984375,
-        "neutral": 0.884765625,
-        "entailment": 0.01026153564453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Section 203 of the BCRA prevents corporations or labor unions from funding such communication from their general treasuries.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.7099609375,
-        "neutral": 0.253662109375,
-        "entailment": 0.036285400390625
+        "contradiction": 0.9970703125,
+        "neutral": 0.0023040771484375,
+        "entailment": 0.000667572021484375
       }
     },
     {
       "sentence": "Sections 201 and 311 require the disclosure of donors to such communication and a disclaimer when the communication is not authorized by the candidate it intends to support.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.046539306640625,
-        "neutral": 0.94287109375,
-        "entailment": 0.0104522705078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Citizens United argued that: 1) Section 203 violates the First Amendment on its face and when applied to The Movie and its related advertisements, and that 2) Sections 201 and 203 are also unconstitutional as applied to the circumstances.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.68994140625,
-        "neutral": 0.2998046875,
-        "entailment": 0.01032257080078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The United States District Court denied the injunction.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.87939453125,
-        "neutral": 0.053497314453125,
-        "entailment": 0.06732177734375
+        "contradiction": 0.5537109375,
+        "neutral": 0.444091796875,
+        "entailment": 0.002349853515625
       }
     },
     {
       "sentence": "Section 203 on its face was not unconstitutional because the Supreme Court in McConnell v. FEC had already reached that determination.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.12310791015625,
-        "neutral": 0.8505859375,
-        "entailment": 0.0260772705078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The District Court also held that The Movie was the functional equivalent of express advocacy, as it attempted to inform voters that Senator Clinton was unfit for office, and thus Section 203 was not unconstitutionally applied.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.02215576171875,
-        "neutral": 0.947265625,
-        "entailment": 0.0305328369140625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Lastly, it held that Sections 201 and 203 were not unconstitutional as applied to the The Movie or its advertisements.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.138671875,
-        "neutral": 0.80908203125,
-        "entailment": 0.052093505859375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The court reasoned that the McConnell decision recognized that disclosure of donors \"might be unconstitutional if it imposed an unconstitutional burden on the freedom to associate in support of a particular cause,\" but those circumstances did not exist in Citizen United's claim.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.03265380859375,
-        "neutral": 0.95947265625,
-        "entailment": 0.0079498291015625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\n1) Did the Supreme Court's decision in McConnell resolve all constitutional as-applied challenges to the BCRA when it upheld the disclosure requirements of the statute as constitutional?",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1719970703125,
-        "neutral": 0.80126953125,
-        "entailment": 0.0268096923828125
+        "contradiction": 0.47998046875,
+        "neutral": 0.332275390625,
+        "entailment": 0.187744140625
       }
     },
     {
       "sentence": "2) Do the BCRA's disclosure requirements impose an unconstitutional burden when applied to electioneering requirements because they are protected \"political speech\" and not subject to regulation as \"campaign speech\"?",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.118408203125,
-        "neutral": 0.83056640625,
-        "entailment": 0.0511474609375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "3) If a communication lacks a clear plea to vote for or against a particular candidate, is it subject to regulation under the BCRA?",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.134033203125,
-        "neutral": 0.8388671875,
-        "entailment": 0.02728271484375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "4) Should a feature length documentary about a candidate for political office be treated like the advertisements at issue in McConnell and therefore be subject to regulation under the BCRA?",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.175537109375,
-        "neutral": 0.80126953125,
-        "entailment": 0.022918701171875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Conclusion\nNo.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.10003662109375,
-        "neutral": 0.88037109375,
-        "entailment": 0.0197906494140625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Supreme Court overruled Austin v. Michigan Chamber of Commerce and portions of McConnell v. FEC.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.01470184326171875,
-        "neutral": 0.98046875,
-        "entailment": 0.004917144775390625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "(In the prior cases, the Court had held that political speech may be banned based on the speaker's corporate identity.)",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.3408203125,
-        "neutral": 0.6318359375,
-        "entailment": 0.02740478515625
+        "contradiction": 0.70068359375,
+        "neutral": 0.2880859375,
+        "entailment": 0.0110015869140625
       }
     },
     {
       "sentence": "By a 5-to-4 vote along ideological lines, the majority held that under the First Amendment corporate funding of independent political broadcasts in candidate elections cannot be limited.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1571044921875,
-        "neutral": 0.640625,
-        "entailment": 0.2020263671875
+        "contradiction": 0.8310546875,
+        "neutral": 0.1671142578125,
+        "entailment": 0.0016078948974609375
       }
     },
     {
       "sentence": "Justice Anthony M. Kennedy wrote for the majority joined by Chief Justice John G. Roberts and Justices Antonin G. Scalia, Samuel A. Alito, and Clarence Thomas.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.051055908203125,
-        "neutral": 0.93408203125,
-        "entailment": 0.01506805419921875
+        "contradiction": 0.96630859375,
+        "neutral": 0.026611328125,
+        "entailment": 0.007053375244140625
       }
     },
     {
       "sentence": "Justice John Paul Stevens dissented, joined by Justices Ruth Bader Ginsburg, Stephen G. Breyer, and Sonia Sotomayor.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0667724609375,
-        "neutral": 0.919921875,
-        "entailment": 0.01348114013671875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The majority maintained that political speech is indispensable to a democracy, which is no less true because the speech comes from a corporation.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.00873565673828125,
-        "neutral": 0.98046875,
-        "entailment": 0.01073455810546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The majority also held that the BCRA's disclosure requirements as applied to The Movie were constitutional, reasoning that disclosure is justified by a \"governmental interest\" in providing the \"electorate with information\" about election-related spending resources.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.00658416748046875,
-        "neutral": 0.98681640625,
-        "entailment": 0.00643157958984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Court also upheld the disclosure requirements for political advertising sponsors and it upheld the ban on direct contributions to candidates from corporations and unions.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0643310546875,
-        "neutral": 0.923828125,
-        "entailment": 0.0120697021484375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In a separate concurring opinion, Chief Justice Roberts, joined by Justice Alito, emphasized the care with which the Court handles constitutional issues and its attempts to avoid constitutional issues when at all possible.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.01416015625,
-        "neutral": 0.9794921875,
-        "entailment": 0.00655364990234375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Here, the Court had no narrower grounds upon which to rule, except to handle the First Amendment issues embodied within the case.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.08990478515625,
-        "neutral": 0.8916015625,
-        "entailment": 0.01861572265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Scalia also wrote a separate concurring opinion, joined by Justices Alito and Thomas in part, criticizing Justice Stevens' understanding of the Framer's view towards corporations.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0245513916015625,
-        "neutral": 0.96630859375,
-        "entailment": 0.0091705322265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Stevens argued that corporations are not members of society and that there are compelling governmental interests to curb corporations' ability to spend money during local and national elections.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0038852691650390625,
-        "neutral": 0.99072265625,
-        "entailment": 0.00555419921875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 5,
-    "neutral": 23,
-    "entailment": 0
+    "contradiction": 7
   },
   "total_sentences": 28,
-  "contradiction_rate": 0.17857142857142858,
-  "entailment_rate": 0.0,
-  "neutral_rate": 0.8214285714285714,
-  "nli_score": 0.8214285714285714
+  "contradiction_rate": 0.25,
+  "nli_score": 0.75
 }

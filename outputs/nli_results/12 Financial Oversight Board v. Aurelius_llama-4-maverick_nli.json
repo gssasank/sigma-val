@@ -2,229 +2,145 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nSince it was ceded to the United States in 1898, Puerto Rico has accumulated substantial debt, in large part due to its ambiguous legal status as a protectorate of the United States and the economically detrimental policies the United States has enacted over the decades.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1575927734375,
-        "neutral": 0.79541015625,
-        "entailment": 0.047149658203125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Exacerbated by a series of governmental financial deficits and a recession, Puerto Rico's debt crisis came to a head in 2015, when its governor announced that the Commonwealth was in a \"death spiral\" and was unable to pay its debt.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.15966796875,
-        "neutral": 0.79150390625,
-        "entailment": 0.0489501953125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In June 2016, President Barack Obama signed into law the Puerto Rico Oversight, Management and Economic Stability Act of 2016 (PROMESA), which gave him authority to appoint a seven-member Financial Oversight and Management Board that would have control over Puerto Rico's budget and would negotiate the restructuring of its $125 billion indebtedness.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.51953125,
-        "neutral": 0.45361328125,
-        "entailment": 0.02703857421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "President Obama appointed the seven-member board in August 2016 based on lists supplied by Republic and Democratic lawmakers.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0098419189453125,
-        "neutral": 0.98486328125,
-        "entailment": 0.005290985107421875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "A number of creditors and elected officials of Puerto Rico have been dissatisfied with the board and its decisions and brought a lawsuit challenging President Obama's authority to appoint the board members.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.58154296875,
-        "neutral": 0.385986328125,
-        "entailment": 0.0325927734375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The challengers alleged that the Appointments Clause of the U.S. Constitution requires that the Senate confirm high-level federal officers and that the board members were within the scope of this Clause.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.294189453125,
-        "neutral": 0.09136962890625,
-        "entailment": 0.6142578125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The federal district court in Puerto Rico ruled against the creditors, finding the board is an instrumentality of the Commonwealth government established pursuant to Congress's plenary powers under the Territorial Clause and that the board members are not \"Officers of the United States.\"",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.18896484375,
-        "neutral": 0.69482421875,
-        "entailment": 0.1160888671875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The U.S. Court of Appeals for the First Circuit reversed, concluding that the Territorial Clause does not supersede the application of the Appointments Clause in an unincorporated territory and that the board members are \"Officers of the United States\" because: (1) they occupy \"continuing positions,\" (2) exercise \"significant authority\" that is the same or more than that exercised by other officers the U.S. Supreme Court has found to be \"Officers of the United States,\" and (3) exercise their authority \"pursuant to the laws of the United States.\"",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.0089111328125,
-        "neutral": 0.045013427734375,
-        "entailment": 0.9462890625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Moreover, these officers are \"principal\" officers subject to the Appointments Clause because they are answerable to and removable only by the President and are not directed or supervised by others who were appointed by the President with Senate confirmation.",
-      "label": "entailment",
-      "probabilities": {
-        "contradiction": 0.2071533203125,
-        "neutral": 0.3349609375,
-        "entailment": 0.457763671875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\n1.",
-      "label": "entailment",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.34423828125,
-        "neutral": 0.0897216796875,
-        "entailment": 0.56591796875
+        "contradiction": 0.428955078125,
+        "neutral": 0.42333984375,
+        "entailment": 0.147705078125
       }
     },
     {
       "sentence": "Does the Appointments Clause govern the appointment of members of the Financial Oversight and Management Board for Puerto Rico?",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.9892578125,
-        "neutral": 0.004398345947265625,
-        "entailment": 0.006244659423828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Does the de facto officer doctrine allow courts to deny meaningful relief to successful separation-of-powers challengers who are suffering ongoing injury at the hands of unconstitutionally appointed principal officers?",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.02801513671875,
-        "neutral": 0.9580078125,
-        "entailment": 0.01413726806640625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Conclusion\nThe Appointments Clause constrains the appointments power as to all officers of the United States, including those who exercise power in or in relation to Puerto Rico, but the Clause does not restrict the appointment or selection of the members of the Financial Oversight and Management Board.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.91650390625,
-        "neutral": 0.035797119140625,
-        "entailment": 0.04779052734375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Based on this conclusion, the Court had no reason to address the second question presented.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.056427001953125,
-        "neutral": 0.875,
-        "entailment": 0.0684814453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Stephen Breyer authored the opinion of the Court that was unanimous in the judgment.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.042816162109375,
-        "neutral": 0.9423828125,
-        "entailment": 0.014678955078125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The Appointments Clause of the federal Constitution is intended to allocate between the President and the Senate responsibility for selecting officers to hold high federal positions.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1766357421875,
-        "neutral": 0.73095703125,
-        "entailment": 0.09222412109375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Because of this purpose, the Appointments Clause should apply to all officers of the United States, even those with powers and duties related to Puerto Rico.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.170166015625,
-        "neutral": 0.7529296875,
-        "entailment": 0.0767822265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "However, the Appointments Clause does not restrict the appointment of local officers that Congress vests with primarily local duties.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.98046875,
-        "neutral": 0.00934600830078125,
-        "entailment": 0.01020050048828125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "When an officer has primarily local duties, he is not an officer of the United States within the meaning of the Appointments Clause.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9833984375,
-        "neutral": 0.00792694091796875,
-        "entailment": 0.00873565673828125
+        "contradiction": 0.99365234375,
+        "neutral": 0.004299163818359375,
+        "entailment": 0.0019445419311523438
       }
     },
     {
       "sentence": "The Board members have primarily local powers and duties, exemplified by the fact that the power of the Board is backed by Puerto Rico law rather than federal law.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.051727294921875,
-        "neutral": 0.93115234375,
-        "entailment": 0.0172576904296875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Indeed, the Board's duty is to oversee the fiscal and budgetary development of Puerto Rico and to initiate bankruptcy proceedings in the interests of Puerto Rico.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.69873046875,
-        "neutral": 0.25537109375,
-        "entailment": 0.045806884765625
+        "contradiction": 0.841796875,
+        "neutral": 0.1475830078125,
+        "entailment": 0.01080322265625
       }
     },
     {
       "sentence": "Consequently, the Appointments Clause does not constrain the appointments power as to the Board members.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9892578125,
-        "neutral": 0.00506591796875,
-        "entailment": 0.0057525634765625
+        "contradiction": 0.9921875,
+        "neutral": 0.007289886474609375,
+        "entailment": 0.0006313323974609375
       }
     },
     {
       "sentence": "Justice Clarence Thomas filed an opinion concurring in the judgment but based on interpretation of the \"original public meaning\" of the phrase \"Officers of the United States\" within the Appointments Clause.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0300445556640625,
-        "neutral": 0.95654296875,
-        "entailment": 0.01360321044921875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Sonia Sotomayor filed an opinion concurring in the judgment to explore issues the Court did not (and did not need) to address regarding the relationship between Puerto Rico and the United States.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0208892822265625,
-        "neutral": 0.96533203125,
-        "entailment": 0.01375579833984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 8,
-    "neutral": 12,
-    "entailment": 4
+    "contradiction": 4
   },
   "total_sentences": 24,
-  "contradiction_rate": 0.3333333333333333,
-  "entailment_rate": 0.16666666666666666,
-  "neutral_rate": 0.5,
-  "nli_score": 0.6666666666666667
+  "contradiction_rate": 0.16666666666666666,
+  "nli_score": 0.8333333333333334
 }

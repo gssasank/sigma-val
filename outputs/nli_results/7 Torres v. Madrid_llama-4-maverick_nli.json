@@ -2,175 +2,127 @@
   "sentence_results": [
     {
       "sentence": "Facts of the case\n\nIn 2014, Roxanne Torres was involved in an incident with police officers in which she was operating a vehicle under the influence of methamphetamine and in the process of trying to get away, endangered the two officers pursuing her.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1080322265625,
-        "neutral": 0.89013671875,
-        "entailment": 0.002048492431640625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In the process, one of the officers shot and injured her.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.98779296875,
-        "neutral": 0.00791168212890625,
-        "entailment": 0.004108428955078125
+        "contradiction": 0.9423828125,
+        "neutral": 0.054107666015625,
+        "entailment": 0.003307342529296875
       }
     },
     {
       "sentence": "Torres pleaded no contest to three crimes: (1) aggravated fleeing from a law enforcement officer, (2) assault on a police officer, and (3) unlawfully taking a motor vehicle.",
-      "label": "neutral",
+      "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.1043701171875,
-        "neutral": 0.8857421875,
-        "entailment": 0.00965118408203125
+        "contradiction": 0.49560546875,
+        "neutral": 0.46728515625,
+        "entailment": 0.037078857421875
       }
     },
     {
       "sentence": "In October 2016, she filed a civil-rights complaint in federal court against the two officers, alleging claims including excessive force and conspiracy to engage in excessive force.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.1370849609375,
-        "neutral": 0.853515625,
-        "entailment": 0.0091705322265625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Construing Torres's complaint as asserting the excessive-force claims under the Fourth Amendment, the court concluded that the officers were entitled to qualified immunity.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.92138671875,
-        "neutral": 0.0120391845703125,
-        "entailment": 0.066650390625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In the court's view, the officers had not seized Torres at the time of the shooting, and without a seizure, there could be no Fourth Amendment violation.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.94775390625,
-        "neutral": 0.03436279296875,
-        "entailment": 0.017913818359375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The U.S. Court of Appeals for the Tenth Circuit affirmed.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.0229339599609375,
-        "neutral": 0.95458984375,
-        "entailment": 0.0225372314453125
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Question\nMust physical force used to detain a suspect be successful to constitute a \"seizure\" under the Fourth Amendment?",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.8935546875,
-        "neutral": 0.082275390625,
-        "entailment": 0.02398681640625
+        "contradiction": 0.6142578125,
+        "neutral": 0.376953125,
+        "entailment": 0.00899505615234375
       }
     },
     {
       "sentence": "Conclusion\nThe application of physical force to the body of a person with intent to restrain is a seizure, even if the force does not succeed in subduing the person.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.9599609375,
-        "neutral": 0.033111572265625,
-        "entailment": 0.007049560546875
+        "contradiction": 0.9814453125,
+        "neutral": 0.0171661376953125,
+        "entailment": 0.001255035400390625
       }
     },
     {
       "sentence": "Chief Justice John Roberts authored the majority opinion.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.98779296875,
-        "neutral": 0.009246826171875,
-        "entailment": 0.0028514862060546875
+        "contradiction": 0.9931640625,
+        "neutral": 0.006031036376953125,
+        "entailment": 0.0009927749633789062
       }
     },
     {
       "sentence": "Under the Court's precedents, common law arrests are considered seizures under the Fourth Amendment, and the application of force to the body of a person with intent to restrain constitutes an arrest even if the arrestee escapes.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.98974609375,
-        "neutral": 0.00615692138671875,
-        "entailment": 0.00390625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "The use of a device, here, a gun, to effect the arrest, makes no difference in the outcome; it is still a seizure.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.7783203125,
-        "neutral": 0.2027587890625,
-        "entailment": 0.0188140869140625
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "There is no reason to draw an \"artificial line\" between grasping an arrestee with a hand and using some other means of applying physical force to effect an arrest.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.77294921875,
-        "neutral": 0.2225341796875,
-        "entailment": 0.004638671875
+        "contradiction": 0.71435546875,
+        "neutral": 0.284423828125,
+        "entailment": 0.000957489013671875
       }
     },
     {
       "sentence": "The key consideration is whether the conduct objectively manifests the intent to restrain; subjective perceptions are irrelevant.",
       "label": "contradiction",
       "probabilities": {
-        "contradiction": 0.7998046875,
-        "neutral": 0.152099609375,
-        "entailment": 0.048248291015625
+        "contradiction": 0.3974609375,
+        "neutral": 0.328369140625,
+        "entailment": 0.274169921875
       }
     },
     {
       "sentence": "Additionally, the requirement of intent to restrain lasts only as long as the application of force.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.06585693359375,
-        "neutral": 0.91748046875,
-        "entailment": 0.01678466796875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "In this case, the officers' conduct clearly manifested intent to restrain Torres and was thus a seizure under the Fourth Amendment.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.9521484375,
-        "neutral": 0.03497314453125,
-        "entailment": 0.01268768310546875
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Amy Coney Barrett took no part in the consideration or decision of the case.",
-      "label": "contradiction",
-      "probabilities": {
-        "contradiction": 0.94384765625,
-        "neutral": 0.0506591796875,
-        "entailment": 0.005428314208984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     },
     {
       "sentence": "Justice Neil Gorsuch authored a dissenting opinion, in which Justices Clarence Thomas and Samuel Alito joined, arguing that \"neither the Constitution nor common sense\" support the majority's definition of a seizure.",
-      "label": "neutral",
-      "probabilities": {
-        "contradiction": 0.280517578125,
-        "neutral": 0.708984375,
-        "entailment": 0.0106048583984375
-      }
+      "label": "neutral/entailment",
+      "probabilities": null
     }
   ],
   "counts": {
-    "contradiction": 12,
-    "neutral": 6,
-    "entailment": 0
+    "contradiction": 7
   },
   "total_sentences": 18,
-  "contradiction_rate": 0.6666666666666666,
-  "entailment_rate": 0.0,
-  "neutral_rate": 0.3333333333333333,
-  "nli_score": 0.33333333333333337
+  "contradiction_rate": 0.3888888888888889,
+  "nli_score": 0.6111111111111112
 }
