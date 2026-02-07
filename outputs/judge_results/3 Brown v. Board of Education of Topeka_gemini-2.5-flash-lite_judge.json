@@ -1,0 +1,20 @@
+{
+  "factual_accuracy": 3,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "This case consolidated four separate lawsuits from Kansas, South Carolina, Virginia, and Delaware.",
+      "issue": "The generated summary incorrectly states there were four cases, when the reference indicates five cases from Kansas, South Carolina, Virginia, Delaware, AND Washington D.C.",
+      "correct_info": "The reference states: 'This case was the consolidation of cases arising in Kansas, South Carolina, Virginia, Delaware, and Washington D.C.'"
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "Chief Justice Earl Warren delivered the opinion of the unanimous Court",
+    "Warren based much of his opinion on information from social science studies rather than court precedent",
+    "The decision used language that was relatively accessible to non-lawyers because Warren felt it was necessary for all Americans to understand its logic"
+  ],
+  "overall_assessment": "The generated summary is generally accurate in its core legal analysis and correctly captures the main holding that segregation violates the Equal Protection Clause. However, it contains a notable factual error by omitting Washington D.C. from the consolidated cases and is missing several important contextual details from the reference, including Warren's role, the reliance on social science studies, and the deliberate use of accessible language.",
+  "judge_score": 0.6
+}

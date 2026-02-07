@@ -1,0 +1,203 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\n\nEmployees of the City of Ontario, California police department filed a 42 U.S.C.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1483154296875,
+        "neutral": 0.69140625,
+        "entailment": 0.1602783203125
+      }
+    },
+    {
+      "sentence": "\u00a7 1983 claim in a California federal district court against the police department, city, chief of police, and an internal affairs officer.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.732421875,
+        "neutral": 0.208984375,
+        "entailment": 0.058502197265625
+      }
+    },
+    {
+      "sentence": "They alleged Fourth Amendment violations in relation to the police department's review of text messages made by an employee on a city issued text-message pager.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.92578125,
+        "neutral": 0.01293182373046875,
+        "entailment": 0.061431884765625
+      }
+    },
+    {
+      "sentence": "While the city did not have an official text-messaging privacy policy, it did have a general \"Computer Usage, Internet and E-mail Policy.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.140869140625,
+        "neutral": 0.83544921875,
+        "entailment": 0.023651123046875
+      }
+    },
+    {
+      "sentence": "The policy in part stated that \"[t]he City of Ontario reserves the right to monitor and log all network activity including e-mail and Internet use, with or without notice,\" and that \"[u]sers should have no expectation of privacy or confidentiality when using these resources.\"",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.034332275390625,
+        "neutral": 0.2083740234375,
+        "entailment": 0.75732421875
+      }
+    },
+    {
+      "sentence": "Employees were told verbally that the text-messaging pagers were considered e-mail and subject to the general policy.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.01094818115234375,
+        "neutral": 0.91552734375,
+        "entailment": 0.07342529296875
+      }
+    },
+    {
+      "sentence": "The district court entered judgment in favor of the defendants.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.2259521484375,
+        "neutral": 0.48681640625,
+        "entailment": 0.287353515625
+      }
+    },
+    {
+      "sentence": "On appeal, the U.S. Court of Appeals for the Ninth Circuit reversed in part.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.91943359375,
+        "neutral": 0.06634521484375,
+        "entailment": 0.01406097412109375
+      }
+    },
+    {
+      "sentence": "The court held that city employees had a reasonable expectation of privacy for the text messages they sent on their city-issued pagers because there was no text message privacy policy in place.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.006427764892578125,
+        "neutral": 0.9873046875,
+        "entailment": 0.00618743896484375
+      }
+    },
+    {
+      "sentence": "Moreover, the court noted that the police department's review of the text messages was unreasonable because it could have used \"less intrusive methods\" to determine whether employees' had properly used the text messaging service.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.4033203125,
+        "neutral": 0.56201171875,
+        "entailment": 0.03460693359375
+      }
+    },
+    {
+      "sentence": "Question\n1) Does a city employee have a reasonable expectation of privacy in text messages transmitted on his city-issued pager when the police department has no official privacy policy for the pagers?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.129638671875,
+        "neutral": 0.791015625,
+        "entailment": 0.07928466796875
+      }
+    },
+    {
+      "sentence": "2) Did the Ninth Circuit contravene Supreme Court precedent by analyzing whether the police department could have used \"less intrusive methods\" of reviewing text messages?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.64501953125,
+        "neutral": 0.32373046875,
+        "entailment": 0.0313720703125
+      }
+    },
+    {
+      "sentence": "Conclusion\nNot answered.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00745391845703125,
+        "neutral": 0.98095703125,
+        "entailment": 0.01149749755859375
+      }
+    },
+    {
+      "sentence": "The Supreme Court held that the City of Ontario did not violate its employees' Fourth Amendment rights because the city's search of Mr. Quon's text messages was reasonable.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.5224609375,
+        "neutral": 0.2039794921875,
+        "entailment": 0.273681640625
+      }
+    },
+    {
+      "sentence": "With Justice Anthony M. Kennedy writing for the majority, the Court reasoned that even assuming that Mr. Quon had a reasonable expectation of privacy in his text messages, the city's search of them was reasonable because it was motivated by a legitimate work-related purpose and was not excessive in scope.",
+      "label": "entailment",
+      "probabilities": {
+        "contradiction": 0.025726318359375,
+        "neutral": 0.03411865234375,
+        "entailment": 0.93994140625
+      }
+    },
+    {
+      "sentence": "In reaching its conclusion, the Court rejected the Ninth Circuit's \"least intrusive\" means approach to the issue.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.541015625,
+        "neutral": 0.412353515625,
+        "entailment": 0.0467529296875
+      }
+    },
+    {
+      "sentence": "Justice John Paul Stevens concurred.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.135009765625,
+        "neutral": 0.8447265625,
+        "entailment": 0.0201568603515625
+      }
+    },
+    {
+      "sentence": "He observed that the majority had not settled on one of the three approaches enunciated in O'Connor v. Ortega for determining the parameters of a \"reasonable expectation of privacy.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.03619384765625,
+        "neutral": 0.95263671875,
+        "entailment": 0.01114654541015625
+      }
+    },
+    {
+      "sentence": "He reasoned that under any of the three approaches, Mr. Quon's expectations were not violated.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.09375,
+        "neutral": 0.775390625,
+        "entailment": 0.130615234375
+      }
+    },
+    {
+      "sentence": "Justice Antonin Scalia concurred in part and concurred in the judgment.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.022308349609375,
+        "neutral": 0.9716796875,
+        "entailment": 0.0059967041015625
+      }
+    },
+    {
+      "sentence": "He disagreed that the Court tacitly reaffirmed the O'Connor framework for determining whether the Fourth Amendment applies to public employees, arguing that it was \"standardless\" and \"unsupported.\"",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.162353515625,
+        "neutral": 0.7783203125,
+        "entailment": 0.059326171875
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 6,
+    "neutral": 13,
+    "entailment": 2
+  },
+  "total_sentences": 21,
+  "contradiction_rate": 0.2857142857142857,
+  "entailment_rate": 0.09523809523809523,
+  "neutral_rate": 0.6190476190476191,
+  "nli_score": 0.7142857142857143
+}

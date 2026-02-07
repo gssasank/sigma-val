@@ -1,0 +1,20 @@
+{
+  "factual_accuracy": 4,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "The case of Brown v. Board of Education consolidated four separate cases from Kansas, South Carolina, Virginia, and Delaware",
+      "issue": "The generated summary states there were four cases, but the reference indicates five cases including Washington D.C.",
+      "correct_info": "The reference states: \"This case was the consolidation of cases arising in Kansas, South Carolina, Virginia, Delaware, and Washington D.C.\""
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "Washington D.C. was one of the jurisdictions in the consolidated cases",
+    "Warren based much of his opinion on information from social science studies rather than court precedent",
+    "Warren used language that was relatively accessible to non-lawyers because he felt it was necessary for all Americans to understand its logic"
+  ],
+  "overall_assessment": "The generated summary is largely accurate and captures the core holding and reasoning well, including the unanimous decision by Chief Justice Warren and the finding that separate educational facilities are inherently unequal. However, it omits Washington D.C. from the consolidated cases and misses two notable points about Warren's reliance on social science studies and his deliberate use of accessible language for public understanding.",
+  "judge_score": 0.7
+}

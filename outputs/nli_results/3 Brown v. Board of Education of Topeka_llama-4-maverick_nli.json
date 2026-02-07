@@ -1,0 +1,122 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\nThis case was the consolidation of cases arising in Kansas, South Carolina, Virginia, Delaware, and Washington D.C. relating to the segregation of public schools on the basis of race.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.193603515625,
+        "neutral": 0.79248046875,
+        "entailment": 0.0138092041015625
+      }
+    },
+    {
+      "sentence": "In each of the cases, African American students had been denied admittance to certain public schools based on laws allowing public education to be segregated by race.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.93115234375,
+        "neutral": 0.060089111328125,
+        "entailment": 0.008575439453125
+      }
+    },
+    {
+      "sentence": "They argued that such segregation violated the Equal Protection Clause of the Fourteenth Amendment.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.98681640625,
+        "neutral": 0.009246826171875,
+        "entailment": 0.00414276123046875
+      }
+    },
+    {
+      "sentence": "The plaintiffs were denied relief in the lower courts based on Plessy v. Ferguson, which held that racially segregated public facilities were legal so long as the facilities for blacks and whites were equal.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.60546875,
+        "neutral": 0.107421875,
+        "entailment": 0.287109375
+      }
+    },
+    {
+      "sentence": "(This was known as the \u201cseparate but equal\u201d doctrine.)",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.315185546875,
+        "neutral": 0.67626953125,
+        "entailment": 0.0085296630859375
+      }
+    },
+    {
+      "sentence": "Question\nDoes the segregation of public education based solely on race violate the Equal Protection Clause of the Fourteenth Amendment?",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.9931640625,
+        "neutral": 0.0036602020263671875,
+        "entailment": 0.0029850006103515625
+      }
+    },
+    {
+      "sentence": "Conclusion\nSeparate but equal educational facilities for racial minorities is inherently unequal, violating the Equal Protection Clause of the Fourteenth Amendment.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.97802734375,
+        "neutral": 0.0172271728515625,
+        "entailment": 0.004611968994140625
+      }
+    },
+    {
+      "sentence": "Chief Justice Earl Warren delivered the opinion of the unanimous Court.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.417236328125,
+        "neutral": 0.363525390625,
+        "entailment": 0.21923828125
+      }
+    },
+    {
+      "sentence": "The Supreme Court held that \u201cseparate but equal\u201d facilities are inherently unequal and violate the protections of the Equal Protection Clause of the Fourteenth Amendment.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.99365234375,
+        "neutral": 0.00337982177734375,
+        "entailment": 0.0030498504638671875
+      }
+    },
+    {
+      "sentence": "The Court reasoned that the segregation of public education based on race instilled a sense of inferiority that had a hugely detrimental effect on the education and personal growth of African American children.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.97607421875,
+        "neutral": 0.020477294921875,
+        "entailment": 0.003269195556640625
+      }
+    },
+    {
+      "sentence": "Warren based much of his opinion on information from social science studies rather than court precedent.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00229644775390625,
+        "neutral": 0.99658203125,
+        "entailment": 0.0009617805480957031
+      }
+    },
+    {
+      "sentence": "The decision also used language that was relatively accessible to non-lawyers because Warren felt it was necessary for all Americans to understand its logic.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00720977783203125,
+        "neutral": 0.99169921875,
+        "entailment": 0.001277923583984375
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 8,
+    "neutral": 4,
+    "entailment": 0
+  },
+  "total_sentences": 12,
+  "contradiction_rate": 0.6666666666666666,
+  "entailment_rate": 0.0,
+  "neutral_rate": 0.3333333333333333,
+  "nli_score": 0.33333333333333337
+}

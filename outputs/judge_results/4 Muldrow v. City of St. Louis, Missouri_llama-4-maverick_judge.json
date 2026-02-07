@@ -1,0 +1,22 @@
+{
+  "factual_accuracy": 4,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "The transfer was initiated by the new Intelligence Division commander, Captain Michael Deeba, who wanted to replace Muldrow with a male officer.",
+      "issue": "The generated summary adds detail about Captain Deeba wanting to replace Muldrow with a male officer that is not present in the reference summary.",
+      "correct_info": "The reference summary states Captain Deeba transferred Muldrow but does not mention that he wanted to replace her with a male officer or provide his first name as Michael."
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "The reference mentions the potential $17,500 in annual overtime pay that Muldrow lost as a result of the transfer",
+    "The reference identifies Interim Police Commissioner Lawrence O'Toole as the official who appointed Captain Deeba",
+    "All three concurring opinions (Justice Thomas, Justice Alito, and Justice Kavanaugh) are completely omitted",
+    "The reference notes that the judgment was unanimous (7-0)",
+    "The reference includes specific details about Muldrow being asked to return FBI-issued equipment and having her Task Force Officer status revoked"
+  ],
+  "overall_assessment": "The generated summary accurately captures the core holding and main facts of the case, correctly stating that Title VII requires 'some harm' rather than 'significant harm' for transfer discrimination claims. However, it omits significant information including the concurrences by Justices Thomas, Alito, and Kavanaugh which provide important context about the Court's reasoning, and adds an unverified detail about Captain Deeba wanting to replace Muldrow with a male officer. The summary is factually sound but incomplete.",
+  "judge_score": 0.7
+}

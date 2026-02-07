@@ -1,0 +1,194 @@
+{
+  "sentence_results": [
+    {
+      "sentence": "Facts of the case\nAfter the 2020 census, Alabama created a redistricting plan for its seven seats in the U.S. House of Representatives.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.026123046875,
+        "neutral": 0.97021484375,
+        "entailment": 0.0038280487060546875
+      }
+    },
+    {
+      "sentence": "One of the districts in the plan is a majority-Black district.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.04833984375,
+        "neutral": 0.94677734375,
+        "entailment": 0.004871368408203125
+      }
+    },
+    {
+      "sentence": "Registered voters and several organizations challenged the map, arguing that the state had illegally packed Black voters into a single district while dividing other clusters of Black voters across multiple districts.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0209197998046875,
+        "neutral": 0.97607421875,
+        "entailment": 0.0030345916748046875
+      }
+    },
+    {
+      "sentence": "The challengers alleged that the map effectively minimizes the number of districts in which Black voters can elect their chosen candidates, in violation of Section 2 of the Voting Rights Act, which bans racial discrimination in voting policies.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.1226806640625,
+        "neutral": 0.87109375,
+        "entailment": 0.006381988525390625
+      }
+    },
+    {
+      "sentence": "A three-judge district court agreed with the challengers that the map likely violated Section 2 of the VRA, granting a preliminary injunction that ordered the state to draw a new map.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.125732421875,
+        "neutral": 0.87060546875,
+        "entailment": 0.003692626953125
+      }
+    },
+    {
+      "sentence": "Alabama asked the U.S. Supreme Court to freeze the district court\u2019s injunction, which the Court did by a 5-4 decision pending a merits decision.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00556182861328125,
+        "neutral": 0.99169921875,
+        "entailment": 0.002918243408203125
+      }
+    },
+    {
+      "sentence": "Question\nDoes Alabama\u2019s 2021 redistricting plan for its seven U.S. House seats violate Section 2 of the Voting Rights Act?",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0261993408203125,
+        "neutral": 0.9697265625,
+        "entailment": 0.003841400146484375
+      }
+    },
+    {
+      "sentence": "Conclusion\nThe district court correctly applied binding Supreme Court precedent to conclude that Alabama\u2019s redistricting map likely violates Section 2 of the Voting Rights Act.",
+      "label": "contradiction",
+      "probabilities": {
+        "contradiction": 0.95654296875,
+        "neutral": 0.039886474609375,
+        "entailment": 0.003765106201171875
+      }
+    },
+    {
+      "sentence": "Chief Justice John Roberts authored the majority opinion of the Court.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0083160400390625,
+        "neutral": 0.98974609375,
+        "entailment": 0.0017642974853515625
+      }
+    },
+    {
+      "sentence": "The Court\u2019s decision in Thornburg v. Gingles, 478 U.S. 30 (1986) sets out a three-part framework for evaluating claims brought under Section 2 of the Voting Rights Act.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.169677734375,
+        "neutral": 0.826171875,
+        "entailment": 0.004360198974609375
+      }
+    },
+    {
+      "sentence": "First, the plaintiffs must prove that the minority group is sufficiently large and geographically compact to constitute a majority in a reasonably configured district (measured by criteria such as contiguity and compactness).",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0194549560546875,
+        "neutral": 0.97802734375,
+        "entailment": 0.0027256011962890625
+      }
+    },
+    {
+      "sentence": "Second, the plaintiffs must show that the minority group is politically cohesive.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.0091705322265625,
+        "neutral": 0.98876953125,
+        "entailment": 0.0021877288818359375
+      }
+    },
+    {
+      "sentence": "Third, the plaintiffs must show that under the totality of the circumstances, the political process is not \u201cequally open\u201d to minority voters.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.020355224609375,
+        "neutral": 0.9765625,
+        "entailment": 0.003131866455078125
+      }
+    },
+    {
+      "sentence": "The majority applied that three-part framework to the facts in the record and agreed with the district court that the plaintiffs were likely to succeed on their challenge.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.239501953125,
+        "neutral": 0.75537109375,
+        "entailment": 0.005279541015625
+      }
+    },
+    {
+      "sentence": "The plaintiffs submitted maps demonstrating the traditional districting criteria, and the district court found \u201cno serious dispute\u201d that Black voters are politically cohesive or that the challenged districts\u2019 white majority consistently defeated Black voters\u2019 preferred candidates.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00702667236328125,
+        "neutral": 0.98828125,
+        "entailment": 0.004459381103515625
+      }
+    },
+    {
+      "sentence": "Justice Brett Kavanaugh joined the majority opinion except for a discussion of the difference between race-consciousness and race-predominance.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.004062652587890625,
+        "neutral": 0.99462890625,
+        "entailment": 0.0014743804931640625
+      }
+    },
+    {
+      "sentence": "He concurred separately to emphasize and clarify four additional points.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.01334381103515625,
+        "neutral": 0.984375,
+        "entailment": 0.0021533966064453125
+      }
+    },
+    {
+      "sentence": "Justice Clarence Thomas authored a dissenting opinion, in which Justice Neil Gorsuch joined in full, and Justices Amy Coney Barrett and Samuel Alito joined in part.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.005451202392578125,
+        "neutral": 0.99169921875,
+        "entailment": 0.0026073455810546875
+      }
+    },
+    {
+      "sentence": "Justice Thomas argued that Section 2 of the VRA does not require Alabama to redraw its congressional districts so that Black voters can control a number of seats proportional to Black voters in its population.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.006938934326171875,
+        "neutral": 0.9892578125,
+        "entailment": 0.0038909912109375
+      }
+    },
+    {
+      "sentence": "Justice Alito authored a dissenting opinion in which Justice Gorsuch joined arguing that the majority\u2019s understanding of Gingles\u2014specifically its understanding of the phrase \u201creasonably configured\u201d within the context of the first precondition\u2014is flawed, and that a correct understanding would lead to a different result in this case.",
+      "label": "neutral",
+      "probabilities": {
+        "contradiction": 0.00478363037109375,
+        "neutral": 0.9931640625,
+        "entailment": 0.002117156982421875
+      }
+    }
+  ],
+  "counts": {
+    "contradiction": 1,
+    "neutral": 19,
+    "entailment": 0
+  },
+  "total_sentences": 20,
+  "contradiction_rate": 0.05,
+  "entailment_rate": 0.0,
+  "neutral_rate": 0.95,
+  "nli_score": 0.95
+}

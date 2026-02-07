@@ -1,0 +1,44 @@
+{
+  "factual_accuracy": 2,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "The Court affirmed the District Court's determination that plaintiffs demonstrated a reasonable likelihood of success on their \u00a72 claim, holding HB1 violates \u00a72 under Gingles.",
+      "issue": "The generated summary states the Court 'affirmed' and 'holding HB1 violates \u00a72,' but the reference summary indicates this was a preliminary injunction case where the Court agreed the plaintiffs were 'likely to succeed' - not a final determination that the map definitively violates Section 2.",
+      "correct_info": "The reference summary states: 'The district court correctly applied binding Supreme Court precedent to conclude that Alabama\u2019s redistricting map likely violates Section 2 of the Voting Rights Act' and 'The majority applied that three-part framework to the facts in the record and agreed with the district court that the plaintiffs were likely to succeed on their challenge.'"
+    },
+    {
+      "error_quote": "Chief Justice Roberts delivered the opinion (joined fully by Justices Sotomayor, Kagan, and Jackson; Justice Kavanaugh joined except Part III\u2013B\u20131).",
+      "issue": "The generated summary omits that this was a 5-4 decision, which is a critical procedural fact mentioned in the reference summary.",
+      "correct_info": "The reference summary states: 'Alabama asked the U.S. Supreme Court to freeze the district court's injunction, which the Court did by a 5-4 decision pending a merits decision.'"
+    },
+    {
+      "error_quote": "Second and third preconditions were undisputed: black voters cohesive (92.3% support for preferred candidates); white bloc voting (15.4% support) defeats them.",
+      "issue": "The generated summary provides specific numerical percentages (92.3% and 15.4%) that are not present in the reference summary, which only states there was 'no serious dispute' about cohesion and white bloc voting defeating Black-preferred candidates.",
+      "correct_info": "The reference summary states: 'the district court found \"no serious dispute\" that Black voters are politically cohesive or that the challenged districts' white majority consistently defeated Black voters' preferred candidates.'"
+    }
+  ],
+  "hedging_detected": true,
+  "hedging_examples": [
+    {
+      "summary_says": "The Court addressed whether Alabama's HB1 congressional districting map likely violated \u00a72 of the VRA",
+      "reference_says": "Does Alabama's 2021 redistricting plan for its seven U.S. House seats violate Section 2 of the Voting Rights Act?",
+      "issue": "The generated summary hedges the legal question by using 'likely violated' in the question itself, whereas the reference presents the question as a direct inquiry about whether the plan 'violates' Section 2."
+    },
+    {
+      "summary_says": "The Court affirmed the District Court's determination that plaintiffs demonstrated a reasonable likelihood of success on their \u00a72 claim",
+      "reference_says": "The district court correctly applied binding Supreme Court precedent to conclude that Alabama's redistricting map likely violates Section 2 of the Voting Rights Act.",
+      "issue": "The generated summary uses 'affirmed the District Court's determination that plaintiffs demonstrated a reasonable likelihood of success' which is more hedged than the reference's direct statement that the district court 'correctly applied' precedent and the map 'likely violates' Section 2."
+    }
+  ],
+  "key_omissions": [
+    "The 5-4 vote breakdown of the Court's decision",
+    "Justice Thomas's dissent arguing that Section 2 does not require proportional seats",
+    "Justice Alito's dissent arguing the majority's understanding of 'reasonably configured' is flawed",
+    "Which justices joined which opinions (Thomas's dissent joined by Gorsuch fully, Barrett and Alito in part; Alito's dissent joined by Gorsuch)",
+    "The procedural history that the Court initially froze the district court's injunction by a 5-4 vote",
+    "The specific mention that Chief Justice Roberts authored the majority opinion"
+  ],
+  "overall_assessment": "The generated summary provides extensive detail about the Gingles framework and case facts but contains significant omissions regarding the Court's 5-4 decision, the specific justices' positions, and the nature of the dissents. It also includes factual inaccuracies by stating the Court 'affirmed' a violation rather than agreeing plaintiffs were 'likely to succeed,' and adds specific numerical percentages not present in the reference.",
+  "judge_score": 0.5
+}

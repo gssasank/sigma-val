@@ -1,0 +1,27 @@
+{
+  "1 Ontario v. Quon": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\1 Ontario v. Quon_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\1 Ontario v. Quon_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\1 Ontario v. Quon_llama-4-maverick.txt"
+  },
+  "2 Allen v. Michigan": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\2 Allen v. Michigan_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\2 Allen v. Michigan_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\2 Allen v. Michigan_llama-4-maverick.txt"
+  },
+  "3 Brown v. Board of Education of Topeka": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\3 Brown v. Board of Education of Topeka_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\3 Brown v. Board of Education of Topeka_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\3 Brown v. Board of Education of Topeka_llama-4-maverick.txt"
+  },
+  "4 Muldrow v. City of St. Louis, Missouri": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\4 Muldrow v. City of St. Louis, Missouri_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\4 Muldrow v. City of St. Louis, Missouri_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\4 Muldrow v. City of St. Louis, Missouri_llama-4-maverick.txt"
+  },
+  "5 Citizens United v. Federal Election Commission": {
+    "google/gemini-2.5-flash-lite": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_gemini-2.5-flash-lite.txt",
+    "x-ai/grok-4.1-fast": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_grok-4.1-fast.txt",
+    "meta-llama/llama-4-maverick": "D:\\Duke\\SCAI-Hackathon-2026\\outputs\\llm_summaries\\5 Citizens United v. Federal Election Commission_llama-4-maverick.txt"
+  }
+}

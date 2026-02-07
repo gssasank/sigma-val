@@ -1,0 +1,25 @@
+{
+  "factual_accuracy": 1,
+  "completeness": 1,
+  "factual_errors": [
+    {
+      "error_quote": "The entire generated summary is garbled text containing fragments like 'at at the the at at its to the its at at and its at at at at its the its its' and numerous '(sic)', '(citation omitted)', '(1)', '(a)', '(b)', '(c)' markers throughout",
+      "issue": "The generated summary is completely unreadable and contains no coherent information about the case. It appears to be corrupted or improperly generated text that fails to convey any facts, parties, legal issues, or holdings.",
+      "correct_info": "The reference summary contains clear, coherent information about: (1) Alabama's 2021 redistricting plan after the 2020 census, (2) the challenge alleging Section 2 VRA violations due to packing Black voters, (3) the district court's preliminary injunction, (4) the Supreme Court's 5-4 decision to freeze the injunction, (5) the Gingles three-part framework for Section 2 analysis, (6) Chief Justice Roberts' majority opinion, (7) Justice Kavanaugh's concurrence, (8) Justice Thomas' dissent (joined by Gorsuch, partially by Barrett and Alito), and (9) Justice Alito's dissent (joined by Gorsuch)."
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "Complete absence of case facts about Alabama's 2021 redistricting plan",
+    "Complete absence of information about the Voting Rights Act Section 2 challenge",
+    "Complete absence of the Gingles three-part framework",
+    "Complete absence of information about Chief Justice Roberts' majority opinion",
+    "Complete absence of information about Justice Kavanaugh's concurrence",
+    "Complete absence of information about Justice Thomas' dissent",
+    "Complete absence of information about Justice Alito's dissent",
+    "Complete absence of the case question and conclusion"
+  ],
+  "overall_assessment": "The generated summary is completely unreadable and contains no coherent information about the case. It consists entirely of garbled text with legal citation markers and fragments, making it impossible to evaluate for factual accuracy or completeness. This summary fails to convey any information about Alabama's redistricting case, the Voting Rights Act challenge, or the Supreme Court's decision.",
+  "judge_score": 0.2
+}

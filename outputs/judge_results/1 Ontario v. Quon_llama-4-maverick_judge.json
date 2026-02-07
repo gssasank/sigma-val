@@ -1,0 +1,30 @@
+{
+  "factual_accuracy": 3,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "The judgment of the Court of Appeals for the Ninth Circuit was reversed, and the case was remanded for further proceedings.",
+      "issue": "The reference summary does not mention remand. The holding section only states the Supreme Court held the City did not violate employees' Fourth Amendment rights, without mentioning remand.",
+      "correct_info": "The reference summary states: 'The Supreme Court held that the City of Ontario did not violate its employees' Fourth Amendment rights because the city's search of Mr. Quon's text messages was reasonable.' It does not mention remand."
+    },
+    {
+      "error_quote": "Quon was subsequently disciplined.",
+      "issue": "The reference summary does not mention that Quon was disciplined. It only discusses the audit and the legal claims, not the disciplinary outcome.",
+      "correct_info": "The reference summary does not mention any disciplinary action against Quon. It focuses on the legal claims and the appellate proceedings."
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "The reference lists two specific legal questions, including whether the Ninth Circuit contravened Supreme Court precedent by using a 'less intrusive means' analysis",
+    "The reference states the answer to the first question was 'Not answered' and to the second was 'Yes'",
+    "The reference mentions Justice Anthony M. Kennedy wrote for the majority",
+    "The reference notes the Court rejected the Ninth Circuit's 'least intrusive' means approach",
+    "The reference includes Justice John Paul Stevens' concurrence about the three approaches in O'Connor v. Ortega",
+    "The reference includes Justice Antonin Scalia's concurrence questioning the O'Connor framework",
+    "The reference mentions the case involved a \u00a7 1983 claim filed by employees against multiple defendants including the chief of police and an internal affairs officer",
+    "The reference mentions the general policy stated users 'should have no expectation of privacy or confidentiality when using these resources'"
+  ],
+  "overall_assessment": "The generated summary captures the core holding and reasoning accurately but contains some factual errors (remand, discipline of Quon) and significant omissions, particularly the two specific legal questions from the reference, the 'Yes/No' answers, the concurrences by Justices Stevens and Scalia, and the rejection of the Ninth Circuit's 'least intrusive means' approach. The summary is generally accurate on the main holding but incomplete in representing the full scope of the Court's decision.",
+  "judge_score": 0.6
+}

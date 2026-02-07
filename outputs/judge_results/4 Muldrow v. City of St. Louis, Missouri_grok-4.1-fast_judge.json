@@ -1,0 +1,21 @@
+{
+  "factual_accuracy": 4,
+  "completeness": 3,
+  "factual_errors": [
+    {
+      "error_quote": "with Justice Kagan writing for the Court (joined by Chief Justice Roberts and Justices Sotomayor, Gorsuch, Barrett, and Jackson)",
+      "issue": "The reference summary states the judgment was unanimous, but the generated summary lists only 6 justices joining. This is inconsistent - if it was unanimous, all 9 justices would have joined or concurred, but the generated summary only counts 6 joiners.",
+      "correct_info": "The reference summary states 'Although the judgment vacating and remanding the case was unanimous, Justice Elena Kagan authored the majority opinion of the Court, which was joined by five other Justices.' This means 7 justices joined the majority opinion (Kagan + 5 joiners), with 2 justices concurring only (Thomas and Alito, as Kavanaugh also concurred). The generated summary incorrectly lists only 6 names."
+    }
+  ],
+  "hedging_detected": false,
+  "hedging_examples": [],
+  "key_omissions": [
+    "Justice Thomas's concurrence arguing that the majority misinterpreted the Eighth Circuit's opinion and that the appeals court's language about 'tangible change in working conditions that produces a material employment disadvantage' is not a heightened-harm requirement",
+    "Justice Alito's concurrence criticizing the majority for failing to clarify the degree of harm required and arguing there is 'little if any substantive difference between the terminology the Court approves and the terminology it doesn't like'",
+    "Justice Kavanaugh's specific example: 'We are transferring you to the Cincinnati office because you are black. But your compensation will not change' - arguing any discriminatory transfer should violate Title VII regardless of quantifiable harm",
+    "The reference summary's clear statement that the judgment was unanimous (which the generated summary contradicts by only listing 6 joiners)"
+  ],
+  "overall_assessment": "The generated summary is generally accurate and well-structured, covering the core facts, legal questions, and holding correctly. However, it contains a significant inconsistency regarding the number of justices joining the opinion (listing only 6 when the reference indicates 7 joined the majority), and it omits the substantive content of the three concurring opinions (Thomas, Alito, and Kavanaugh) that provide important context about the Court's internal disagreements on the harm standard. These omissions reduce completeness from what could be a 5 to a 3.",
+  "judge_score": 0.7
+}
