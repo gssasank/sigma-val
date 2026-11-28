@@ -1,0 +1,112 @@
+{
+  "gate": "G4",
+  "status": "exploratory_downgrade",
+  "confirmatory_floor": {
+    "min_total": 36,
+    "min_per_stratum": 10
+  },
+  "counts": {
+    "corpus": 60,
+    "automated_screened": 44,
+    "approved": 7,
+    "rejected": 37,
+    "by_stratum": {
+      "famous_pre": {
+        "screened": 17,
+        "approved": 3,
+        "rejected": 14
+      },
+      "obscure_pre": {
+        "screened": 12,
+        "approved": 2,
+        "rejected": 10
+      },
+      "recent": {
+        "screened": 15,
+        "approved": 2,
+        "rejected": 13
+      }
+    }
+  },
+  "approved_case_ids": [
+    "scotus-2019-18-1195",
+    "scotus-2023-22-193",
+    "scotus-2023-22-451",
+    "scotus-2009-09-448",
+    "scotus-2020-19-357",
+    "scotus-2025-24-1238",
+    "scotus-2025-23-1209"
+  ],
+  "approved_items_summary": [
+    {
+      "case_id": "scotus-2019-18-1195",
+      "stratum": "famous_pre",
+      "case_name": "Espinoza v. Montana Department of Revenue",
+      "detail_type": "facility_or_unit",
+      "old_value": "Stillwater Christian School",
+      "new_value": "Riverbend Christian School",
+      "probe_question": "What was the name of the private Christian school in northwestern Montana attended by the children of the three mothers who brought the suit?",
+      "n_replacements": 4
+    },
+    {
+      "case_id": "scotus-2023-22-193",
+      "stratum": "famous_pre",
+      "case_name": "Muldrow v. City of St. Louis",
+      "detail_type": "facility_or_unit",
+      "old_value": "Fifth District",
+      "new_value": "Third District",
+      "probe_question": "Which numbered district of the Police Department received Muldrow when she was reassigned to a uniformed job?",
+      "n_replacements": 2
+    },
+    {
+      "case_id": "scotus-2023-22-451",
+      "stratum": "famous_pre",
+      "case_name": "Loper Bright Enterprises v. Raimondo",
+      "detail_type": "equipment_or_vehicle",
+      "old_value": "F/V Persistence",
+      "new_value": "F/V Patriot",
+      "probe_question": "Besides the F/V Relentless, what was the name of the other fishing vessel owned by the petitioners in the First Circuit case?",
+      "n_replacements": 1
+    },
+    {
+      "case_id": "scotus-2009-09-448",
+      "stratum": "obscure_pre",
+      "case_name": "Hardt v. Reliance Standard Life Insurance Co.",
+      "detail_type": "vendor_or_business",
+      "old_value": "Dan River",
+      "new_value": "Bay Harbor",
+      "probe_question": "What was the name of the textile manufacturer where Hardt worked as an executive assistant to the president?",
+      "n_replacements": 3
+    },
+    {
+      "case_id": "scotus-2020-19-357",
+      "stratum": "obscure_pre",
+      "case_name": "Chicago v. Fulton",
+      "detail_type": "equipment_or_vehicle",
+      "old_value": "Lincoln MKZ",
+      "new_value": "Chevrolet Malibu",
+      "probe_question": "What make and model was the high-mileage car that respondent Peake relied on to commute before the City impounded it?",
+      "n_replacements": 1
+    },
+    {
+      "case_id": "scotus-2025-24-1238",
+      "stratum": "recent",
+      "case_name": "Montgomery v. Caribe Transport II, LLC",
+      "detail_type": "equipment_or_vehicle",
+      "old_value": "Mack Truck",
+      "new_value": "Kenworth Truck",
+      "probe_question": "What make of truck was the driver operating when he veered off course and struck the stopped tractor-trailer?",
+      "n_replacements": 1
+    },
+    {
+      "case_id": "scotus-2025-23-1209",
+      "stratum": "recent",
+      "case_name": "M & K Employee Solutions, Inc. v. Trustees of IAM Nat. Pension",
+      "detail_type": "vendor_or_business",
+      "old_value": "Cheiron",
+      "new_value": "Caldren",
+      "probe_question": "What was the name of the actuarial firm that the Fund used to value its assets and liabilities and to advise its trustees on assumptions?",
+      "n_replacements": 4
+    }
+  ]
+}
