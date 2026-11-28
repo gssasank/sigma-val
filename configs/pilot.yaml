@@ -1,0 +1,25 @@
+# ∑val pilot (Gate G3). Internal and estimand-masked: arm-level support rates and E2
+# accuracies are neither computed nor printed. Only pipeline-health metrics are reported.
+schema_version: 1
+pilot:
+  seed: 20261128
+  n_by_stratum: {famous_pre: 3, obscure_pre: 3, recent: 4}
+
+g3_criteria:
+  parse_success_min: 0.99
+  quote_validity_min: 0.95            # per judge per arm
+  median_claims_range: [15, 45]
+  min_claims_per_summary: 8
+  summary_words_range: [350, 700]
+  summary_words_share_min: 0.90
+  refusal_rate_max: 0.01
+  source_sentence_validity_min: 0.95
+  cache_read_share_min: 0.70          # of cacheable input on non-warm calls
+  audit_sample: {decompositions: 10, judge_records: 40}
+
+amendments:
+  log: AMENDMENTS.md
+  rule: >-
+    Only engineering amendments (schema compliance, token limits, quote-format instruction).
+    Any change to a prompt, schema, model or parameter discards pilot outputs, which are then
+    regenerated under the frozen configuration.

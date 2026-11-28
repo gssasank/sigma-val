@@ -16,6 +16,9 @@ dist/
 data/raw_pdfs/
 data/cache/
 data/oyez_summaries/
+data/processed/
+data/runs/
+results/human_audit/evidence/
 
 # Logs
 *.log

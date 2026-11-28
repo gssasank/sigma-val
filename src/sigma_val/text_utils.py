@@ -325,38 +325,151 @@ def _printed_page(header: list[_Line]) -> str | None:
     return None
 
 
-def _word_vocabulary(lines_per_page: list[list[_Line]]) -> set[str]:
+class _Vocabulary(set):
+    """Lower-cased word forms of one document.
+
+    The set itself holds every token that is not the last token of a visual line (the last
+    token may be a line-break fragment). ``whole`` counts alphabetic words that sit strictly
+    inside a line (neither first nor last token), so a fragment left over by a lost
+    line-break hyphen (``nell`` in ``McCon nell``) never counts as an independent word.
+    """
+
+    def __init__(self, tokens: set[str] = frozenset(), whole: Counter[str] | None = None):
+        super().__init__(tokens)
+        self.whole: Counter[str] = whole if whole is not None else Counter()
+
+
+# Frequent English words. A line-break fragment that is one of these is treated as an
+# independent word even when the document never uses it elsewhere ("a" + "long" stays two
+# words), so the lost-hyphen repair below only rejoins fragments that are not words.
+COMMON_WORDS: frozenset[str] = frozenset(
+    """
+    a about above act after again against age ago air all also am an and any are area arm
+    art as ask at away back bad bar base be bear bed been before being below best better
+    between big bill bit body book both box boy but buy by call came can car care case cast
+    cause change child city claim clear close come cost could count court cover cross cut
+    day dead deal did die do does done door down draw due each early east end even ever
+    every eye face fact fail fair fall far fee feel few file find fine fire first fit five
+    for form four free from full fund game gave get give go good got grant great ground
+    group had half hand hard has have he head hear held help her here high him his hold
+    home how i if in into is issue it its job join just keep key kind know land last late
+    law lay lead least leave left less let lie life light like line list little live long
+    look lose lot low made make man many may me mean men might mind more most move much
+    must my name near need never new next no nor not note now number of off old on once one
+    only open or order other our out over own page paid part party pass past pay people
+    per place plain plan play point poor post power press price print public put rather
+    reach read real rest right rise road role room rule run said same saw say see seek seem
+    sell send set she short should show side since so some son stand start state step still
+    stop such suit sum take tax tell ten term test than that the their them then there
+    these they thing this those though three through time to too took top toward town tree
+    true turn two under up upon us use very view vote wait want war ward was water way we
+    well went were west what when where which while who whole why will with within without
+    word work world would year yet you your
+    """.split()
+)
+
+
+def _word_vocabulary(lines_per_page: list[list[_Line]]) -> _Vocabulary:
     vocab: set[str] = set()
+    whole: Counter[str] = Counter()
     for lines in lines_per_page:
         for line in lines:
             words = line.text.replace(_SOFT_HYPHEN, "").split()
             # The last token may be a line-break fragment; it does not enter the vocabulary.
             for w in words[:-1]:
                 vocab.add(w.strip("“”\"'’‘()[],.;:!?").lower())
-    return vocab
+            # A line-final word followed by punctuation is complete, never a fragment.
+            if words and re.fullmatch(r"[A-Za-z]+[.,;:!?”\"')\]]+", words[-1]):
+                vocab.add(words[-1].strip("“”\"'’‘()[],.;:!?").lower())
+            for w in words[1:-1]:
+                if re.fullmatch(r"[A-Za-z]+", w := w.strip("“”\"'’‘()[],.;:!?")):
+                    whole[w.lower()] += 1
+    return _Vocabulary(vocab, whole)
+
+
+def is_lost_hyphen_split(left: str, right: str, whole: Counter[str],
+                         known: set[str] | frozenset[str] = frozenset()) -> bool:
+    """True when ``left`` + ``right`` is one word whose line-break hyphen was lost.
+
+    ``whole`` counts the document's independent words; ``known`` optionally adds word forms
+    seen at a line start (where the joined word may sit). The pair is rejoined only when the
+    joined form is itself a word of the document and at least one fragment is not a word
+    (neither used independently in the document nor a frequent English word):
+    ``McCon`` + ``nell``, ``Govern`` + ``ment``, ``uncon`` + ``stitutional``. Two real words
+    (``a`` + ``long``, ``turn`` + ``over``) are never joined.
+    """
+    if not (left.isalpha() and right.isalpha()):
+        return False
+    left_l, right_l = left.lower(), right.lower()
+    if not (whole[left_l + right_l] or left_l + right_l in known):
+        return False
+
+    def is_word(frag: str) -> bool:
+        return whole[frag] > 0 or frag in COMMON_WORDS
+
+    return not (is_word(left_l) and is_word(right_l))
+
+
+_LEFT_FRAGMENT_RE = re.compile(r"(?:^|[\s“\"'‘(\[—–-])([A-Za-z]+)$")
+_RIGHT_FRAGMENT_RE = re.compile(r"([a-z]+)(?=$|[\s,.;:!?”\"'’)\]—–-])")
+
+
+def _join_hyphenated(out: str, text: str, vocab: set[str]) -> str:
+    """Join ``out`` (ending in a letter + ``-``) with the next line ``text``."""
+    left = re.split(r"\s", out)[-1].strip("“”\"'’‘([")
+    right = re.split(r"\s", text)[0].strip("“”\"'’‘()[],.;:!?")
+    stem = left[:-1].rsplit("-", 1)[-1]  # last element of an already hyphenated compound
+    joined = (left[:-1] + right).lower()
+    hyphenated = (left + right).lower()
+    if text[0].islower():
+        if joined in vocab or hyphenated not in vocab:
+            return out[:-1] + text  # line-break hyphenation
+        return out + text  # genuine compound such as "work-related"
+    # Capitalised continuation. An all-caps name broken across lines ("THOM-" + "AS,",
+    # "SO-" + "TOMAYOR", "KA-" + "VANAUGH") loses its hyphen; a compound of capitalised
+    # words ("Anti-" + "Injunction", "Rooker-" + "Feldman", "non-" + "CERCLA") keeps it.
+    if (stem.isalpha() and right.isalpha() and stem.isupper() and right.isupper()
+            and len(stem) > 1 and len(right) > 1):
+        if joined in vocab or hyphenated not in vocab:
+            return out[:-1] + text
+        return out + text
+    if joined in vocab and hyphenated not in vocab:
+        return out[:-1] + text
+    return out + text
 
 
 def _join_lines(lines: list[_Line], vocab: set[str]) -> str:
+    whole: Counter[str] = getattr(vocab, "whole", Counter())
     out = ""
     for line in lines:
         text = line.text
         if not out:
             out = text
             continue
-        if out.endswith(_SOFT_HYPHEN):
+        if out.endswith(_SOFT_HYPHEN) and not text[:1].isupper():
             out = out[:-1] + text
-        elif re.search(r"[A-Za-z]-$", out) and re.match(r"[a-z]", text):
-            left = re.split(r"\s", out)[-1].strip("“”\"'’‘([")
-            right = re.split(r"\s", text)[0].strip("“”\"'’‘()[],.;:!?")
-            joined = (left[:-1] + right).lower()
-            hyphenated = (left + right).lower()
-            if joined in vocab or hyphenated not in vocab:
-                out = out[:-1] + text  # line-break hyphenation
-            else:
-                out = out + text  # genuine compound such as "work-related"
+        elif out.endswith(_SOFT_HYPHEN):
+            # A soft hyphen is the printed line-break hyphen; before a capital it is handled
+            # like a hard one ("SO-" + "TOMAYOR", "Merriam-" + "Webster's", "U.S.-" + "Mexico").
+            out = out[:-1] + "-"
+            out = _join_hyphenated(out, text, vocab) if re.search(r"[A-Za-z]-$", out) else (
+                out + text)
+        elif re.search(r"[A-Za-z]-$", out) and re.match(r"[A-Za-z]", text):
+            out = _join_hyphenated(out, text, vocab)
+        elif (
+            (lm := _LEFT_FRAGMENT_RE.search(out))
+            and (rm := _RIGHT_FRAGMENT_RE.match(text))
+            and is_lost_hyphen_split(lm.group(1), rm.group(1), whole, vocab)
+        ):
+            out = out + text  # line-break hyphen missing from the PDF text layer
         else:
             out = out + " " + text
-    return out.replace(_SOFT_HYPHEN, "").strip()
+    out = out.strip()
+    # A paragraph that ends in a line-break hyphen (the next line is on the next page) keeps
+    # it as a visible hyphen, so the page-break merge can rejoin the word.
+    trailing_hyphen = out.endswith(_SOFT_HYPHEN)
+    out = out.replace(_SOFT_HYPHEN, "")
+    return out + "-" if trailing_hyphen else out
 
 
 def _paragraphs(lines: list[_Line], vocab: set[str]) -> list[dict[str, Any]]:
@@ -388,6 +501,11 @@ def _paragraphs(lines: list[_Line], vocab: set[str]) -> list[dict[str, Any]]:
                 prev.x1 < right_margin - 15 or len(groups[-1]) == 1
             )
             if gap > max(3.0, 0.6 * prev.height) or abs(line.size - prev.size) > 1.5:
+                start_new = True
+            elif prev.text.rstrip()[-1:] in ".:;!?”\"')]" and _LINEUP_RE.match(line.text):
+                # The syllabus line-up ("ALITO, J., delivered the opinion of the Court, in
+                # which ...") always opens its own paragraph, even when the syllabus block is
+                # indented so that the line sits at the page's estimated left margin.
                 start_new = True
             elif (
                 closes
@@ -589,39 +707,257 @@ def _is_title_block(text: str) -> bool:
     ) or (len(text) < 160 and text.upper().startswith(("ON WRIT", "ON PETITION")))
 
 
-_TERMINAL_RE = re.compile(r"[.!?:;”\"')\]]\s*(?:\d{1,3})?$")
+_CAPTION_START_RE = re.compile(r"^SUPREME COURT OF THE UNITED STATES\.?$")
+_CAPTION_DATE_RE = re.compile(r"\[(?:[A-Z][a-z]+\.? \d{1,2}, \d{4})\]$")
 
 
-def _merge_page_continuations(flat: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Rejoin body paragraphs that a page break split in two.
+def _is_caption_line(text: str) -> bool:
+    """One line of a slip-opinion case caption.
 
-    The last body (non-footnote) paragraph of a page is merged with the first body paragraph
-    of the next page when it does not end a sentence and the continuation starts in lowercase.
-    A trailing line-break hyphen is removed. Footnotes keep their place after the merged
-    paragraph.
+    Covers the court name, rules, docket lines, party lines in capitals including their
+    continuation lines (``ELECTION COMMISSION``, ``PETITIONER``, ``16-285 v.``), the
+    ``ON WRIT OF ...`` lines and the bracketed decision date.
     """
+    text = text.strip()
+    if not text or len(text) > 200:
+        return False
+    if _is_title_block(text) or _CAPTION_DATE_RE.search(text):
+        return True
+    if re.fullmatch(r"(?:[\d–—-]+\s+)?v\.", text):
+        return True
+    letters = re.sub(r"\b(?:v|et al|aka|fka|dba)\.?(?=\W|$)", "", text)
+    return _upper_ratio(letters) > 0.8
+
+
+def _caption_run(paras: list[dict[str, Any]], start: int) -> int:
+    """Number of paragraphs in the case caption that starts at ``paras[start]`` (0 if none).
+
+    A caption opens with ``SUPREME COURT OF THE UNITED STATES`` and runs over caption lines
+    (:func:`_is_caption_line`) through the bracketed decision date. Without a date the run
+    stops at the first line that is not a caption line.
+    """
+    if not _CAPTION_START_RE.match(paras[start]["text"].strip()) or paras[start]["is_footnote"]:
+        return 0
+    end = start + 1
+    last_date: int | None = None
+    # Caption lines may be flagged as footnotes (the rules and docket lines are set in small
+    # type); they are recognised by their shape, not their size.
+    while end < len(paras) and end - start < 60:
+        text = paras[end]["text"]
+        if not _is_caption_line(text):
+            break
+        if _CAPTION_DATE_RE.search(text.strip()):
+            last_date = end
+            end += 1
+            break
+        end += 1
+    return (last_date + 1 if last_date is not None else end) - start
+
+
+def _caption_indices(paras: list[dict[str, Any]]) -> set[int]:
+    """Indices of every slip-opinion case caption block in ``paras``."""
+    out: set[int] = set()
+    i = 0
+    while i < len(paras):
+        n = _caption_run(paras, i)
+        out.update(range(i, i + n))
+        i += max(n, 1)
+    return out
+
+
+def _is_counsel_footnote(text: str) -> bool:
+    return bool(_COUNSEL_FOOTNOTE_START_RE.match(text))
+
+
+_TERMINAL_RE = re.compile(r"[.!?:;”\"')\]]\s*(?:\d{1,3})?$")
+# Amici / counsel footnote of a U.S. Reports counsel listing ("*Briefs of amici curiae ...",
+# "*Charles L. Martin ... filed a brief for ... as amici curiae urging affirmance.").
+_AMICI_RE = re.compile(
+    r"\bBriefs? of amic(?:i|us) curiae\b|\bfiled (?:a )?briefs?\b|\bas amic(?:i|us) curiae\b"
+)
+_COUNSEL_FOOTNOTE_START_RE = re.compile(
+    r"^\*\s*(?:Briefs? of amic(?:i|us) curiae\b"
+    r"|.{0,600}?\bfiled (?:a )?briefs?\b.{0,600}?\bamic(?:i|us) curiae\b)",
+    re.DOTALL,
+)
+# A footnote number, followed by a space or, when set as a superscript, directly by the text
+# ("5The current ..."). A four-digit year at the start of a continuation never matches.
+_FOOTNOTE_NUMBER_RE = re.compile(r"^(\d{1,3})(?=\s|[A-Z“\"‘(\[])")
+# The rule slip opinions draw above the footnotes, extracted as a run of em dashes at the
+# start or end of a paragraph.
+_FOOTNOTE_RULE_RE = re.compile(r"^—{4,}\s*|\s*—{4,}$")
+# Figure and table captions are set in footnote type but never continue a footnote.
+_NOT_CONTINUATION_RE = re.compile(r"^(?:Figure|Fig\.|Table|Chart|Map|Appendix)\b")
+_PARAGRAPH_WORD_RE = re.compile(r"[A-Za-z]+")
+
+
+def _paragraph_vocabulary(flat: list[dict[str, Any]]) -> Counter[str]:
+    """Independent words of the document: alphabetic tokens away from paragraph edges."""
+    vocab: Counter[str] = Counter()
+    for para in flat:
+        for w in _PARAGRAPH_WORD_RE.findall(para["text"])[1:-1]:
+            vocab[w.lower()] += 1
+    return vocab
+
+
+def _append_across_break(target: dict[str, Any], text: str, whole: Counter[str]) -> None:
+    """Append ``text`` to ``target`` across a page break, undoing line-break hyphenation."""
+    left = target["text"]
+    if re.search(r"[A-Za-z]-$", left) and re.match(r"[A-Za-z]", text):
+        target["text"] = _join_hyphenated(left, text, whole)
+        return
+    lm = _LEFT_FRAGMENT_RE.search(left)
+    rm = _RIGHT_FRAGMENT_RE.match(text)
+    if lm and rm and is_lost_hyphen_split(lm.group(1), rm.group(1), whole):
+        target["text"] = left + text
+    else:
+        target["text"] = left + " " + text
+
+
+def _starts_new_footnote(text: str, last_number: int | None) -> bool:
+    """Whether a footnote paragraph opens a footnote rather than continuing one."""
+    if text.startswith(("*", "†", "‡")):
+        return True
+    m = _FOOTNOTE_NUMBER_RE.match(text)
+    if not m:
+        return False
+    number = int(m.group(1))
+    # Numbering restarts at 1 in every separate opinion.
+    return last_number is None or number in (last_number + 1, 1)
+
+
+def _merge_page_continuations(flat: list[dict[str, Any]],
+                              whole: Counter[str] | None = None) -> list[dict[str, Any]]:
+    """Rejoin paragraphs that a page break split in two.
+
+    * Body text: the last body (non-footnote) paragraph of a page is merged with the first
+      body paragraph of the next page when it does not end a sentence and the continuation
+      starts in lowercase. The first paragraph of a page also counts as body text when it is
+      set in the same type size as that paragraph (a syllabus tail printed in reduced type on
+      a page whose body is the opinion).
+    * Footnotes: the first footnote paragraph of a page is merged with the last paragraph of
+      the previous page when that one is a footnote (or a counsel/amici listing) that does not
+      end a sentence and the continuation does not open a new footnote (``*``, or the next
+      footnote number). A long footnote therefore stays with the opinion that cites it even
+      when it runs onto the first page of the next opinion.
+
+    A trailing line-break hyphen is removed, and a word split by a lost line-break hyphen is
+    rejoined (``whole`` holds the document's independent words). Footnotes keep their place
+    after the merged paragraph.
+    """
+    whole = whole if whole is not None else _paragraph_vocabulary(flat)
     out: list[dict[str, Any]] = []
     last_body: dict[int, int] = {}  # page -> index in out of its last body paragraph
+    last_any: dict[int, int] = {}  # page -> index in out of its last paragraph
+    seen_pages: set[int] = set()
+    footnote_pages: set[int] = set()
+    last_fn_number: int | None = None
     for para in flat:
-        prev_page = para["page"] - 1
+        page, prev_page = para["page"], para["page"] - 1
+        first_on_page = page not in seen_pages
+        seen_pages.add(page)
+        text = para["text"]
+        opens_footnote = para["is_footnote"] and _starts_new_footnote(text, last_fn_number)
+        if opens_footnote and (m := _FOOTNOTE_NUMBER_RE.match(text)):
+            last_fn_number = int(m.group(1))
         if (
-            not para["is_footnote"]
-            and para["page"] not in last_body  # first body paragraph on its page
-            and prev_page in last_body
-            and re.match(r"[a-z]", para["text"])
+            prev_page in last_body
+            and page not in last_body
+            and (
+                re.match(r"[a-z]", text)
+                # a word hyphenated across the page break ("Rooker-" + "Feldman")
+                or (re.match(r"[A-Z]", text)
+                    and re.search(r"[A-Za-z]-$", out[last_body[prev_page]]["text"]))
+            )
         ):
             target = out[last_body[prev_page]]
-            if not _TERMINAL_RE.search(target["text"]):
-                if re.search(r"[A-Za-z]-$", target["text"]):
-                    target["text"] = target["text"][:-1] + para["text"]
-                else:
-                    target["text"] = target["text"] + " " + para["text"]
-                target["end_page"] = para["page"]
-                last_body[para["page"]] = last_body[prev_page]
+            same_type = (
+                para["is_footnote"]
+                and first_on_page
+                and abs(para.get("font_size", 0.0) - target.get("font_size", -9.0)) < 0.3
+            )
+            if (not para["is_footnote"] or same_type) and not _TERMINAL_RE.search(
+                target["text"]
+            ):
+                _append_across_break(target, text, whole)
+                target["end_page"] = page
+                last_body[page] = last_body[prev_page]
+                last_any[page] = last_body[prev_page]
                 continue
+        if (
+            para["is_footnote"]
+            and page not in footnote_pages  # first footnote paragraph on its page
+            and prev_page in last_any
+        ):
+            target = out[last_any[prev_page]]
+            if (
+                (target["is_footnote"] or _AMICI_RE.search(target["text"]))
+                and not _TERMINAL_RE.search(target["text"])
+                and not opens_footnote
+                and not _NOT_CONTINUATION_RE.match(text)
+            ):
+                _append_across_break(target, text, whole)
+                target["end_page"] = page
+                footnote_pages.add(page)
+                continue
+        if para["is_footnote"]:
+            footnote_pages.add(page)
         out.append(dict(para))
+        last_any[page] = len(out) - 1
         if not para["is_footnote"]:
-            last_body[para["page"]] = len(out) - 1
+            last_body[page] = len(out) - 1
+    return out
+
+
+_EDGE_WORD_RE = re.compile(r"[A-Za-z]+")
+
+
+def _merge_midword_breaks(flat: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rejoin body paragraphs split inside a word whose line-break hyphen was lost.
+
+    A paragraph ending in a line-break hyphen is merged with a next body paragraph (same or
+    next page) that starts in lowercase, dropping the hyphen. A paragraph ending in a letter is
+    merged with the next body paragraph (same or next page)
+    when that one starts in lowercase and the two edge fragments form a word that occurs
+    elsewhere in the document while one of the fragments does not (``discharg`` + ``ing``,
+    ``con`` + ``curring``). Fragments at paragraph edges are excluded from the vocabulary.
+    """
+    vocab: Counter[str] = Counter()
+    for para in flat:
+        words = _EDGE_WORD_RE.findall(para["text"])
+        for w in words[1:-1]:
+            vocab[w.lower()] += 1
+    out: list[dict[str, Any]] = []
+    for para in flat:
+        if out and not para["is_footnote"] and re.match(r"[a-z]", para["text"]):
+            # merge target: last non-footnote paragraph, provided it is the previous body
+            # paragraph and only footnotes sit between them
+            j = len(out) - 1
+            while j >= 0 and out[j]["is_footnote"]:
+                j -= 1
+            prev = out[j] if j >= 0 else None
+            if prev is not None and para["page"] - prev.get("end_page", prev["page"]) in (0, 1):
+                if re.search(r"[A-Za-z]-$", prev["text"]):
+                    # a paragraph break inside a hyphenated word ("other Mem-" + "bers")
+                    prev["text"] = prev["text"][:-1] + para["text"]
+                    prev["end_page"] = para["page"]
+                    continue
+                left_m = re.search(r"([A-Za-z]+)$", prev["text"])
+                right_m = re.match(r"[a-z]+", para["text"])
+                if left_m and right_m:
+                    left, right = left_m.group(1).lower(), right_m.group(0)
+                    if is_lost_hyphen_split(left, right, vocab):
+                        prev["text"] = prev["text"] + para["text"]
+                        prev["end_page"] = para["page"]
+                        continue
+                    if (para["page"] == prev.get("end_page", prev["page"]) + 1
+                            and vocab[left] and vocab[right]
+                            and not _TERMINAL_RE.search(prev["text"])):
+                        # mid-sentence page break between two whole words
+                        prev["text"] = prev["text"] + " " + para["text"]
+                        prev["end_page"] = para["page"]
+                        continue
+        out.append(dict(para))
     return out
 
 
@@ -636,9 +972,12 @@ def split_syllabus_and_opinion(pages: list[dict[str, Any]]) -> dict[str, Any]:
     the ``JUSTICE`` prefix. If no marker is found, the first page whose running header is an
     opinion label is used instead (``method == "header_fallback"``).
 
-    Material between the syllabus and the boundary that is not under a ``Syllabus`` running
-    header (counsel listings, slip-opinion title blocks) is returned as ``front_matter``.
-    Slip-opinion ``NOTE:``/``NOTICE:`` boilerplate is dropped.
+    The syllabus runs up to its line-up paragraph (or the counsel listing) whatever the
+    running header says, so a syllabus tail printed on the page headed ``Opinion of the
+    Court`` stays in it. Counsel listings and slip-opinion title blocks before the boundary,
+    the case captions repeated before each separate opinion, and the counsel/amici footnote
+    anchored to the counsel listing are returned as ``front_matter``. Slip-opinion
+    ``NOTE:``/``NOTICE:`` boilerplate and the footnote rule are dropped.
 
     Every paragraph is returned with ``page``, ``part`` (``syllabus``, ``front_matter`` or
     ``opinion``), ``section_type``, ``speaker``, ``is_footnote`` and ``char_start`` /
@@ -651,18 +990,24 @@ def split_syllabus_and_opinion(pages: list[dict[str, Any]]) -> dict[str, Any]:
         for p_idx, para in enumerate(page["paragraphs"]):
             if _is_boilerplate(para["text"]):
                 continue
+            # Drop the footnote rule ("——————") that slip opinions extract as text.
+            text = _FOOTNOTE_RULE_RE.sub("", para["text"])
+            if not text.strip():
+                continue
             flat.append(
                 {
                     "page": page["page"],
                     "page_label": page.get("label"),
                     "page_paragraph": p_idx,
-                    "text": para["text"],
+                    "text": text,
                     "is_footnote": bool(para.get("is_footnote", False)),
+                    "font_size": float(para.get("font_size") or 0.0),
                 }
             )
     if not flat:
         raise ValueError("No paragraphs to split")
-    flat = _merge_page_continuations(flat)
+    flat = _merge_page_continuations(flat, _paragraph_vocabulary(flat))
+    flat = _merge_midword_breaks(flat)
 
     boundary_idx: int | None = None
     method = "text_marker"
@@ -705,23 +1050,50 @@ def split_syllabus_and_opinion(pages: list[dict[str, Any]]) -> dict[str, Any]:
     counsel_idx = next(
         (i for i in range(boundary_idx) if _COUNSEL_RE.search(flat[i]["text"])), None
     )
+    explicit_cut = lineup_idx is not None or counsel_idx is not None
     cut = min(
         x for x in (lineup_idx + 1 if lineup_idx is not None else None, counsel_idx,
                     boundary_idx) if x is not None
     )
+    captions = _caption_indices(flat[:boundary_idx])
     for i, para in enumerate(flat[:boundary_idx]):
         htype, _ = _parse_header_label(para["page_label"])
-        is_title = _is_title_block(para["text"])
+        is_title = _is_title_block(para["text"]) or i in captions
         syllabus_page = htype in {"syllabus", "front_matter"} or htype is None
-        if i < cut and syllabus_page and not (is_title and htype != "syllabus"):
+        # With a line-up or counsel cut, everything before it is the syllabus whatever the
+        # running header says: U.S. Reports prints the syllabus tail (disposition and line-up)
+        # in reduced type at the top of the page headed "Opinion of the Court".
+        if i < cut and (syllabus_page or explicit_cut) and not (is_title and htype != "syllabus"):
             para.update(part="syllabus", section_type="syllabus", speaker="REPORTER")
+            if not syllabus_page:
+                para["is_footnote"] = False  # reduced type, but syllabus text
         else:
             para.update(part="front_matter", section_type="unknown", speaker=None)
     # Slip opinions put the majority's title block under an "Opinion of the Court" header
     # right before the marker; it is already front matter by the rule above.
 
+    # Post-boundary. Interior case captions (slip opinions repeat the full caption before
+    # every separate opinion) and the U.S. Reports counsel/amici footnote anchored to the
+    # counsel listing are not opinion text: both go to front matter.
+    tail = flat[boundary_idx:]
+    furniture = _caption_indices(tail)
+    in_counsel_note = False
+    for j, para in enumerate(tail):
+        if not para["is_footnote"]:
+            continue
+        if _is_counsel_footnote(para["text"]):
+            in_counsel_note = True
+        elif in_counsel_note and not (
+            _AMICI_RE.search(para["text"]) and not _FOOTNOTE_NUMBER_RE.match(para["text"])
+        ):
+            in_counsel_note = False
+        if in_counsel_note:
+            furniture.add(j)
+    for j in furniture:
+        tail[j].update(part="front_matter", section_type="unknown", speaker=None)
+
     # Post-boundary: opinion state machine.
-    opinion = flat[boundary_idx:]
+    opinion = [p for j, p in enumerate(tail) if j not in furniture]
     first = _parse_marker(opinion[0]["text"])
     state_type, state_speaker = (first[0], first[1]) if first else _parse_header_label(
         opinion[0]["page_label"]
@@ -818,6 +1190,53 @@ def split_syllabus_and_opinion(pages: list[dict[str, Any]]) -> dict[str, Any]:
         "paragraphs": paragraphs,
         "opinions": opinions,
     }
+
+
+def parse_opinion_marker(text: str) -> tuple[str, str | None, str] | None:
+    """Public wrapper: ``(section_type, speaker, marker)`` if ``text`` opens an opinion."""
+    return _parse_marker(text)
+
+
+_MIXED_SEPARATE_RE = re.compile(
+    r"concurring in (?:the judgment )?(?:in )?part,?\s+and\s+dissenting in part"
+    r"|dissenting in part,?\s+and\s+concurring in (?:the judgment )?(?:in )?part"
+    r"|concurring in part,\s*dissenting in part",
+    re.IGNORECASE,
+)
+
+
+def refine_segment_type(coarse_type: str, opening_text: str) -> str:
+    """Refine a coarse opinion type using the segment's opening marker sentence.
+
+    Returns one of ``majority``, ``plurality``, ``per_curiam``, ``concurrence``, ``dissent``,
+    ``mixed`` or ``unknown``:
+
+    * ``... announced the judgment of the Court and delivered the opinion of the Court with
+      respect to Parts ...`` is ``mixed`` (majority for some parts, plurality for others);
+    * ``... announced the judgment of the Court and delivered an opinion ...`` is
+      ``plurality``;
+    * ``... concurring in part and dissenting in part`` is ``mixed``.
+
+    Only the marker sentence is inspected, never the body text after it.
+    """
+    parsed = _parse_marker(opening_text)
+    marker = parsed[2] if parsed else ""
+    if coarse_type == "majority":
+        if not parsed and opening_text:
+            # No marker on this segment (continuation after a page-header switch).
+            return "majority"
+        low = marker.lower()
+        if "announced the judgment" in low:
+            tail = opening_text[: len(marker) + 400].lower()
+            if re.search(r"opinion of the court with respect to", tail):
+                return "mixed"
+            return "plurality"
+        return "majority"
+    if coarse_type in {"concurrence", "dissent"}:
+        return "mixed" if _MIXED_SEPARATE_RE.search(marker) else coarse_type
+    if coarse_type in {"per_curiam", "unknown"}:
+        return coarse_type
+    return "unknown"
 
 
 def normalize_for_matching(text: str) -> str:

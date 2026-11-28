@@ -158,7 +158,9 @@ def test_split_boundary_and_parts():
     assert result["syllabus"].startswith("KANSAS v. GLOVER")
     assert "and GINSBURG, BREYER, and ALITO, JJ., joined." in result["syllabus"]
     assert "NOTE:" not in result["syllabus"] and "NOTICE:" not in result["front_matter"]
-    assert result["front_matter"] == "SUPREME COURT OF THE UNITED STATES\n\nNo. 18–556"
+    # The majority's title block and the separate opinion's interior caption are front matter.
+    assert result["front_matter"] == ("SUPREME COURT OF THE UNITED STATES\n\nNo. 18–556"
+                                      "\n\nSUPREME COURT OF THE UNITED STATES")
     assert result["opinion_body"].startswith("JUSTICE THOMAS delivered the opinion")
 
 
@@ -171,9 +173,11 @@ def test_split_tags_opinions_and_offsets():
         ("concurrence", "KAGAN", 4, 4),
         ("dissent", "SOTOMAYOR", 5, 6),
     ]
-    # The separate opinion's title block belongs to the separate opinion.
-    title = [p for p in result["paragraphs"] if p["page"] == 4][0]
-    assert title["section_type"] == "concurrence"
+    # The separate opinion's caption is dropped from the opinion text; its marker opens it.
+    page4 = [p for p in result["paragraphs"] if p["page"] == 4]
+    assert page4[0]["part"] == "front_matter"
+    assert page4[1]["part"] == "opinion" and page4[1]["section_type"] == "concurrence"
+    assert "SUPREME COURT" not in result["opinion_body"]
     for p in result["paragraphs"]:
         body = {"syllabus": result["syllabus"], "front_matter": result["front_matter"],
                 "opinion": result["opinion_body"]}[p["part"]]

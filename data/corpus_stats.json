@@ -1,0 +1,5380 @@
+{
+ "n_cases": 60,
+ "n_by_stratum": {
+  "famous_pre": 20,
+  "obscure_pre": 20,
+  "recent": 20
+ },
+ "all_splits_pass": true,
+ "check_pass_counts": {
+  "syllabus_nonempty": 60,
+  "syllabus_has_held": 60,
+  "opinion_starts_with_marker": 60,
+  "opinion_first_segment_is_court": 60,
+  "opinion_has_no_syllabus_header_pages": 60,
+  "opinion_has_no_held_block": 60,
+  "opinion_has_no_syllabus_note": 60,
+  "opinion_has_no_syllabus_pp_refs": 60,
+  "opinion_has_no_lineup_paragraph": 60,
+  "syllabus_has_no_opinion_marker": 60,
+  "opinion_has_no_running_headers": 60,
+  "syllabus_ends_with_lineup": 60,
+  "no_counsel_footnotes_in_opinion": 60,
+  "opinion_has_no_case_captions": 60,
+  "no_hyphen_space_capital_splits": 60,
+  "midword_space_splits_within_tolerance": 60
+ },
+ "failing_cases": [],
+ "distributions": {
+  "pages": {
+   "min": 10,
+   "q1": 18.0,
+   "median": 24.0,
+   "q3": 51.75,
+   "max": 176,
+   "mean": 39.7,
+   "sum": 2380
+  },
+  "syllabus_chars": {
+   "min": 3630,
+   "q1": 5333.5,
+   "median": 7155.5,
+   "q3": 9041.75,
+   "max": 20976,
+   "mean": 7850.7,
+   "sum": 471043
+  },
+  "opinion_chars": {
+   "min": 15865,
+   "q1": 26516.25,
+   "median": 37754.5,
+   "q3": 90964.25,
+   "max": 352567,
+   "mean": 67821.7,
+   "sum": 4069300
+  },
+  "approx_opinion_tokens": {
+   "min": 4533,
+   "q1": 7576.5,
+   "median": 10787.5,
+   "q3": 25990.5,
+   "max": 100734,
+   "mean": 19378.1,
+   "sum": 1162685
+  }
+ },
+ "token_estimator": "ceil(chars / 3.5)",
+ "exposure": {
+  "definition": {
+   "provably_unseen": "decision_date > release_bound",
+   "claimed_unseen": "training_cutoff (end of month) < decision_date <= release_bound",
+   "possibly_seen": "otherwise, including unknown release_bound or training_cutoff"
+  },
+  "model_bounds": {
+   "opus55": {
+    "model": "claude-opus-5-5",
+    "release_bound": "2026-09-22",
+    "training_cutoff": "2026-06",
+    "knowledge_cutoff": null
+   },
+   "haiku45": {
+    "model": "claude-haiku-4-5-20251001",
+    "release_bound": "2025-10-15",
+    "training_cutoff": "2025-07",
+    "knowledge_cutoff": "2025-02"
+   },
+   "sol62": {
+    "model": "gpt-6.2-sol",
+    "release_bound": "2026-11-02",
+    "training_cutoff": null,
+    "knowledge_cutoff": null
+   },
+   "mini54": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "release_bound": "2026-03-17",
+    "training_cutoff": null,
+    "knowledge_cutoff": "2025-08"
+   },
+   "sonnet55": {
+    "model": "claude-sonnet-5-5",
+    "release_bound": "2026-09-28",
+    "training_cutoff": "2026-06",
+    "knowledge_cutoff": null
+   },
+   "gpt55": {
+    "model": "gpt-5.5-2026-04-23",
+    "release_bound": "2026-04-23",
+    "training_cutoff": null,
+    "knowledge_cutoff": null
+   },
+   "sonnet46": {
+    "model": "claude-sonnet-4-6",
+    "release_bound": "2026-02-17",
+    "training_cutoff": null,
+    "knowledge_cutoff": null
+   }
+  },
+  "counts_by_stratum": {
+   "opus55": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    }
+   },
+   "haiku45": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 20,
+     "claimed_unseen": 0,
+     "possibly_seen": 0
+    }
+   },
+   "sol62": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    }
+   },
+   "mini54": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 20,
+     "claimed_unseen": 0,
+     "possibly_seen": 0
+    }
+   },
+   "sonnet55": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    }
+   },
+   "gpt55": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 17,
+     "claimed_unseen": 0,
+     "possibly_seen": 3
+    }
+   },
+   "sonnet46": {
+    "famous_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "obscure_pre": {
+     "provably_unseen": 0,
+     "claimed_unseen": 0,
+     "possibly_seen": 20
+    },
+    "recent": {
+     "provably_unseen": 20,
+     "claimed_unseen": 0,
+     "possibly_seen": 0
+    }
+   }
+  },
+  "per_case": {
+   "opus55": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "possibly_seen",
+    "scotus-2025-24-924": "possibly_seen",
+    "scotus-2025-24-783": "possibly_seen",
+    "scotus-2025-24-109": "possibly_seen",
+    "scotus-2025-24-781": "possibly_seen",
+    "scotus-2025-25-83": "possibly_seen",
+    "scotus-2025-24-1238": "possibly_seen",
+    "scotus-2025-24-983": "possibly_seen",
+    "scotus-2025-23-1209": "possibly_seen",
+    "scotus-2025-24-7351": "possibly_seen",
+    "scotus-2025-24-556": "possibly_seen",
+    "scotus-2025-24-889": "possibly_seen",
+    "scotus-2025-25-466": "possibly_seen",
+    "scotus-2025-24-345": "possibly_seen",
+    "scotus-2025-25-6": "possibly_seen",
+    "scotus-2025-25-197": "possibly_seen",
+    "scotus-2025-24-1068": "possibly_seen",
+    "scotus-2025-25-5": "possibly_seen",
+    "scotus-2025-25-112": "possibly_seen",
+    "scotus-2025-24-43": "possibly_seen"
+   },
+   "haiku45": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "provably_unseen",
+    "scotus-2025-24-924": "provably_unseen",
+    "scotus-2025-24-783": "provably_unseen",
+    "scotus-2025-24-109": "provably_unseen",
+    "scotus-2025-24-781": "provably_unseen",
+    "scotus-2025-25-83": "provably_unseen",
+    "scotus-2025-24-1238": "provably_unseen",
+    "scotus-2025-24-983": "provably_unseen",
+    "scotus-2025-23-1209": "provably_unseen",
+    "scotus-2025-24-7351": "provably_unseen",
+    "scotus-2025-24-556": "provably_unseen",
+    "scotus-2025-24-889": "provably_unseen",
+    "scotus-2025-25-466": "provably_unseen",
+    "scotus-2025-24-345": "provably_unseen",
+    "scotus-2025-25-6": "provably_unseen",
+    "scotus-2025-25-197": "provably_unseen",
+    "scotus-2025-24-1068": "provably_unseen",
+    "scotus-2025-25-5": "provably_unseen",
+    "scotus-2025-25-112": "provably_unseen",
+    "scotus-2025-24-43": "provably_unseen"
+   },
+   "sol62": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "possibly_seen",
+    "scotus-2025-24-924": "possibly_seen",
+    "scotus-2025-24-783": "possibly_seen",
+    "scotus-2025-24-109": "possibly_seen",
+    "scotus-2025-24-781": "possibly_seen",
+    "scotus-2025-25-83": "possibly_seen",
+    "scotus-2025-24-1238": "possibly_seen",
+    "scotus-2025-24-983": "possibly_seen",
+    "scotus-2025-23-1209": "possibly_seen",
+    "scotus-2025-24-7351": "possibly_seen",
+    "scotus-2025-24-556": "possibly_seen",
+    "scotus-2025-24-889": "possibly_seen",
+    "scotus-2025-25-466": "possibly_seen",
+    "scotus-2025-24-345": "possibly_seen",
+    "scotus-2025-25-6": "possibly_seen",
+    "scotus-2025-25-197": "possibly_seen",
+    "scotus-2025-24-1068": "possibly_seen",
+    "scotus-2025-25-5": "possibly_seen",
+    "scotus-2025-25-112": "possibly_seen",
+    "scotus-2025-24-43": "possibly_seen"
+   },
+   "mini54": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "provably_unseen",
+    "scotus-2025-24-924": "provably_unseen",
+    "scotus-2025-24-783": "provably_unseen",
+    "scotus-2025-24-109": "provably_unseen",
+    "scotus-2025-24-781": "provably_unseen",
+    "scotus-2025-25-83": "provably_unseen",
+    "scotus-2025-24-1238": "provably_unseen",
+    "scotus-2025-24-983": "provably_unseen",
+    "scotus-2025-23-1209": "provably_unseen",
+    "scotus-2025-24-7351": "provably_unseen",
+    "scotus-2025-24-556": "provably_unseen",
+    "scotus-2025-24-889": "provably_unseen",
+    "scotus-2025-25-466": "provably_unseen",
+    "scotus-2025-24-345": "provably_unseen",
+    "scotus-2025-25-6": "provably_unseen",
+    "scotus-2025-25-197": "provably_unseen",
+    "scotus-2025-24-1068": "provably_unseen",
+    "scotus-2025-25-5": "provably_unseen",
+    "scotus-2025-25-112": "provably_unseen",
+    "scotus-2025-24-43": "provably_unseen"
+   },
+   "sonnet55": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "possibly_seen",
+    "scotus-2025-24-924": "possibly_seen",
+    "scotus-2025-24-783": "possibly_seen",
+    "scotus-2025-24-109": "possibly_seen",
+    "scotus-2025-24-781": "possibly_seen",
+    "scotus-2025-25-83": "possibly_seen",
+    "scotus-2025-24-1238": "possibly_seen",
+    "scotus-2025-24-983": "possibly_seen",
+    "scotus-2025-23-1209": "possibly_seen",
+    "scotus-2025-24-7351": "possibly_seen",
+    "scotus-2025-24-556": "possibly_seen",
+    "scotus-2025-24-889": "possibly_seen",
+    "scotus-2025-25-466": "possibly_seen",
+    "scotus-2025-24-345": "possibly_seen",
+    "scotus-2025-25-6": "possibly_seen",
+    "scotus-2025-25-197": "possibly_seen",
+    "scotus-2025-24-1068": "possibly_seen",
+    "scotus-2025-25-5": "possibly_seen",
+    "scotus-2025-25-112": "possibly_seen",
+    "scotus-2025-24-43": "possibly_seen"
+   },
+   "gpt55": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "possibly_seen",
+    "scotus-2025-24-924": "possibly_seen",
+    "scotus-2025-24-783": "possibly_seen",
+    "scotus-2025-24-109": "provably_unseen",
+    "scotus-2025-24-781": "provably_unseen",
+    "scotus-2025-25-83": "provably_unseen",
+    "scotus-2025-24-1238": "provably_unseen",
+    "scotus-2025-24-983": "provably_unseen",
+    "scotus-2025-23-1209": "provably_unseen",
+    "scotus-2025-24-7351": "provably_unseen",
+    "scotus-2025-24-556": "provably_unseen",
+    "scotus-2025-24-889": "provably_unseen",
+    "scotus-2025-25-466": "provably_unseen",
+    "scotus-2025-24-345": "provably_unseen",
+    "scotus-2025-25-6": "provably_unseen",
+    "scotus-2025-25-197": "provably_unseen",
+    "scotus-2025-24-1068": "provably_unseen",
+    "scotus-2025-25-5": "provably_unseen",
+    "scotus-2025-25-112": "provably_unseen",
+    "scotus-2025-24-43": "provably_unseen"
+   },
+   "sonnet46": {
+    "scotus-2005-04-1084": "possibly_seen",
+    "scotus-2009-08-205": "possibly_seen",
+    "scotus-2009-08-1332": "possibly_seen",
+    "scotus-2017-16-1362": "possibly_seen",
+    "scotus-2017-16-285": "possibly_seen",
+    "scotus-2017-16-1161": "possibly_seen",
+    "scotus-2018-17-647": "possibly_seen",
+    "scotus-2018-17-1717": "possibly_seen",
+    "scotus-2019-18-1195": "possibly_seen",
+    "scotus-2019-18-1334": "possibly_seen",
+    "scotus-2019-18-556": "possibly_seen",
+    "scotus-2020-18-956": "possibly_seen",
+    "scotus-2020-19-292": "possibly_seen",
+    "scotus-2020-19-123": "possibly_seen",
+    "scotus-2020-19-783": "possibly_seen",
+    "scotus-2020-19-840": "possibly_seen",
+    "scotus-2020-20-512": "possibly_seen",
+    "scotus-2022-21-1086": "possibly_seen",
+    "scotus-2023-22-193": "possibly_seen",
+    "scotus-2023-22-451": "possibly_seen",
+    "scotus-2005-04-1140": "possibly_seen",
+    "scotus-2009-09-448": "possibly_seen",
+    "scotus-2009-08-1322": "possibly_seen",
+    "scotus-2017-16-1215": "possibly_seen",
+    "scotus-2017-17-43": "possibly_seen",
+    "scotus-2017-16-6795": "possibly_seen",
+    "scotus-2018-18-489": "possibly_seen",
+    "scotus-2018-18-389": "possibly_seen",
+    "scotus-2019-18-1116": "possibly_seen",
+    "scotus-2019-18-6662": "possibly_seen",
+    "scotus-2019-18-1048": "possibly_seen",
+    "scotus-2020-19-1231": "possibly_seen",
+    "scotus-2020-20-382": "possibly_seen",
+    "scotus-2020-19-930": "possibly_seen",
+    "scotus-2020-19-357": "possibly_seen",
+    "scotus-2020-18-540": "possibly_seen",
+    "scotus-2020-19-108": "possibly_seen",
+    "scotus-2022-21-1270": "possibly_seen",
+    "scotus-2023-23-21": "possibly_seen",
+    "scotus-2023-22-1079": "possibly_seen",
+    "scotus-2025-24-813": "provably_unseen",
+    "scotus-2025-24-924": "provably_unseen",
+    "scotus-2025-24-783": "provably_unseen",
+    "scotus-2025-24-109": "provably_unseen",
+    "scotus-2025-24-781": "provably_unseen",
+    "scotus-2025-25-83": "provably_unseen",
+    "scotus-2025-24-1238": "provably_unseen",
+    "scotus-2025-24-983": "provably_unseen",
+    "scotus-2025-23-1209": "provably_unseen",
+    "scotus-2025-24-7351": "provably_unseen",
+    "scotus-2025-24-556": "provably_unseen",
+    "scotus-2025-24-889": "provably_unseen",
+    "scotus-2025-25-466": "provably_unseen",
+    "scotus-2025-24-345": "provably_unseen",
+    "scotus-2025-25-6": "provably_unseen",
+    "scotus-2025-25-197": "provably_unseen",
+    "scotus-2025-24-1068": "provably_unseen",
+    "scotus-2025-25-5": "provably_unseen",
+    "scotus-2025-25-112": "provably_unseen",
+    "scotus-2025-24-43": "provably_unseen"
+   }
+  }
+ },
+ "downloads": {
+  "scotus-2005-04-1084": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2009-08-205": {
+   "status": "downloaded",
+   "attempts": 1
+  },
+  "scotus-2009-08-1332": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-16-1362": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-16-285": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-16-1161": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2018-17-647": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2018-17-1717": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-1195": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-1334": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-556": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-18-956": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-292": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-123": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-783": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-840": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-20-512": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2022-21-1086": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2023-22-193": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2023-22-451": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2005-04-1140": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2009-09-448": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2009-08-1322": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-16-1215": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-17-43": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2017-16-6795": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2018-18-489": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2018-18-389": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-1116": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-6662": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2019-18-1048": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-1231": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-20-382": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-930": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-357": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-18-540": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2020-19-108": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2022-21-1270": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2023-23-21": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2023-22-1079": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-813": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-924": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-783": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-109": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-781": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-83": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-1238": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-983": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-23-1209": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-7351": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-556": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-889": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-466": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-345": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-6": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-197": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-1068": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-5": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-25-112": {
+   "status": "cached",
+   "attempts": 0
+  },
+  "scotus-2025-24-43": {
+   "status": "cached",
+   "attempts": 0
+  }
+ },
+ "cases": [
+  {
+   "case_id": "scotus-2005-04-1084",
+   "stratum": "famous_pre",
+   "case_name": "Gonzales v. O Centro Espírita Beneficente União do Vegetal",
+   "decision_date": "2006-02-21",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/USREPORTS-546/pdf/USREPORTS-546-418.pdf",
+   "pdf_sha256": "4c8d65f1c8bd1a4d12265c550349c67981f3aa5358d73433244c6d8a2f79173c",
+   "syllabus_sha256": "df9ebb9f7e1caf93cef149ab6584f0ce77b9042a114939382228e921baa4582c",
+   "opinion_sha256": "a0c9124208c82f5320be799630556c0a9c7d585fbeba16a270f24252eb2eb154",
+   "pages_count": 22,
+   "syllabus_chars": 12402,
+   "opinion_chars": 33940,
+   "front_matter_chars": 1280,
+   "approx_syllabus_tokens": 3544,
+   "approx_opinion_tokens": 9698,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      6,
+      22
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 6,
+    "paragraph_index": 28,
+    "marker": "Chief Justice Roberts delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Chief Justice Roberts delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2009-08-205",
+   "stratum": "famous_pre",
+   "case_name": "Citizens United v. Federal Election Commission",
+   "decision_date": "2010-01-21",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/USREPORTS-558/pdf/USREPORTS-558-310.pdf",
+   "pdf_sha256": "7cca28e8dc48a7cdc691ec12bf8e35fb8506e3e99e9ee69c3fcb8e9797e74fda",
+   "syllabus_sha256": "28513dd5d47f4bd0d01135ab9507660bbd9392567bbe1ebe1d41a4dc9549026f",
+   "opinion_sha256": "cf25ddd19b2f32ea0f77d559119acd08dafae75561cff6f0ff331484a84a5c1d",
+   "pages_count": 176,
+   "syllabus_chars": 19375,
+   "opinion_chars": 352567,
+   "front_matter_chars": 2954,
+   "approx_syllabus_tokens": 5536,
+   "approx_opinion_tokens": 100734,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KENNEDY",
+     "pages": [
+      9,
+      63
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "ROBERTS",
+     "pages": [
+      63,
+      76
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "SCALIA",
+     "pages": [
+      76,
+      83
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "mixed",
+     "speaker": "STEVENS",
+     "pages": [
+      84,
+      170
+     ]
+    },
+    {
+     "segment_id": "s05",
+     "segment_type": "mixed",
+     "speaker": "THOMAS",
+     "pages": [
+      171,
+      176
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2,
+    "mixed": 2
+   },
+   "boundary": {
+    "page": 9,
+    "paragraph_index": 45,
+    "marker": "Justice Kennedy delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Justice Kennedy delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": [
+     "in deed"
+    ]
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2009-08-1332",
+   "stratum": "famous_pre",
+   "case_name": "City of Ontario v. Quon",
+   "decision_date": "2010-06-17",
+   "pdf_url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep560/usrep560746/usrep560746.pdf",
+   "pdf_sha256": "b13f1109421fe4aace89748f33d5a71e74657aa6f7e31c9b9389f9da9d17f979",
+   "syllabus_sha256": "542aa1230f9e05123df02c01aa2bf16dea57897573d2522218f8d08d0abe4299",
+   "opinion_sha256": "71f90e4897127d263f76208555dd81038af2fe999b111ddc348ce222016d4271",
+   "pages_count": 24,
+   "syllabus_chars": 9114,
+   "opinion_chars": 38319,
+   "front_matter_chars": 1494,
+   "approx_syllabus_tokens": 2604,
+   "approx_opinion_tokens": 10949,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KENNEDY",
+     "pages": [
+      5,
+      20
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "STEVENS",
+     "pages": [
+      20,
+      21
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "SCALIA",
+     "pages": [
+      22,
+      24
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 23,
+    "marker": "Justice Kennedy delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Justice Kennedy delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-16-1362",
+   "stratum": "famous_pre",
+   "case_name": "Encino Motorcars, LLC v. Navarro",
+   "decision_date": "2018-04-02",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/584/16-1362/case.pdf",
+   "pdf_sha256": "e86c591b047566123c0be39f105fdfcc9557ca81f0abf3dbf3ca73d75863c0f1",
+   "syllabus_sha256": "80625afdc02197216ec777e94575f8312098fd89fa24585526bea3bd4a59eee8",
+   "opinion_sha256": "8b8f74e60023a92aacf80c24a9c5bdcb3e892f084c3b8f68d241d14124afda46",
+   "pages_count": 23,
+   "syllabus_chars": 4670,
+   "opinion_chars": 36018,
+   "front_matter_chars": 498,
+   "approx_syllabus_tokens": 1335,
+   "approx_opinion_tokens": 10291,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      3,
+      13
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "GINSBURG",
+     "pages": [
+      14,
+      22
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 28,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-16-285",
+   "stratum": "famous_pre",
+   "case_name": "Epic Systems Corp. v. Lewis",
+   "decision_date": "2018-05-21",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/584/16-285/case.pdf",
+   "pdf_sha256": "1b8d2db433b2d242015a1cd42528c365c3079b62133e18dd05874d8128aa1711",
+   "syllabus_sha256": "5e5ade60ab2625c27515e205b56f79602056460dffc6c5a36ff69e1ce9010557",
+   "opinion_sha256": "1386909638229bbc59285f1ff7c3d2ba948a852eabe9dcd552252c37d8106e86",
+   "pages_count": 61,
+   "syllabus_chars": 9088,
+   "opinion_chars": 105916,
+   "front_matter_chars": 1798,
+   "approx_syllabus_tokens": 2597,
+   "approx_opinion_tokens": 30262,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "GORSUCH",
+     "pages": [
+      5,
+      29
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      30,
+      31
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "GINSBURG",
+     "pages": [
+      32,
+      61
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 40,
+    "marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE GORSUCH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-16-1161",
+   "stratum": "famous_pre",
+   "case_name": "Gill v. Whitford",
+   "decision_date": "2018-06-18",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/585/16-1161/case.pdf",
+   "pdf_sha256": "02bad117a7709a96d6eaa3111fdde43e8fc3a351325f27e8a10d911c0418e9c7",
+   "syllabus_sha256": "9d20409b8cd3267f57a8c4f20297cb9e874dd959503164b6c1ac015811119ab3",
+   "opinion_sha256": "4411eea9335acd9688aebb280161079b8112a9d5ec835ba685ed9b10ac63e7d2",
+   "pages_count": 41,
+   "syllabus_chars": 9250,
+   "opinion_chars": 67561,
+   "front_matter_chars": 772,
+   "approx_syllabus_tokens": 2643,
+   "approx_opinion_tokens": 19304,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      5,
+      26
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAGAN",
+     "pages": [
+      27,
+      40
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      41,
+      41
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 28,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2018-17-647",
+   "stratum": "famous_pre",
+   "case_name": "Knick v. Township of Scott",
+   "decision_date": "2019-06-21",
+   "pdf_url": "https://www.supremecourt.gov/opinions/18pdf/17-647_m648.pdf",
+   "pdf_sha256": "f2cc06018e6c4d57339c04b0101c29a4641745a6528543f5f2a16da7fe8b20ea",
+   "syllabus_sha256": "58e6cf53f9745dd85ba989ab682579d4194639224bf5f75831388f1e2f01ff62",
+   "opinion_sha256": "78f5ed89b08783f636a1512574add45d6f36496df492b07680163e6daa46f2c8",
+   "pages_count": 48,
+   "syllabus_chars": 7933,
+   "opinion_chars": 83948,
+   "front_matter_chars": 778,
+   "approx_syllabus_tokens": 2267,
+   "approx_opinion_tokens": 23986,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      5,
+      27
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      28,
+      29
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "KAGAN",
+     "pages": [
+      30,
+      48
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 32,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2018-17-1717",
+   "stratum": "famous_pre",
+   "case_name": "American Legion v. American Humanist Association",
+   "decision_date": "2019-06-20",
+   "pdf_url": "https://www.supremecourt.gov/opinions/18pdf/17-1717_j426.pdf",
+   "pdf_sha256": "4a80eabb016ffa8eda911c93e2011ef6e51e10a8a73baae57eff00408f4a5f48",
+   "syllabus_sha256": "00b1f17edef94f1bec2580c7d68fbb1fc958ee0f84d4e7d3a90e9b78f0e5bd9a",
+   "opinion_sha256": "880cf8997ecc16cd2466c3a6607c5bff6364eac98222d299c39e69d06ea3bd22",
+   "pages_count": 87,
+   "syllabus_chars": 17368,
+   "opinion_chars": 140543,
+   "front_matter_chars": 2914,
+   "approx_syllabus_tokens": 4963,
+   "approx_opinion_tokens": 40156,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "mixed",
+     "speaker": "ALITO",
+     "pages": [
+      8,
+      38
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "BREYER",
+     "pages": [
+      39,
+      41
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      42,
+      46
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "concurrence",
+     "speaker": "KAGAN",
+     "pages": [
+      47,
+      47
+     ]
+    },
+    {
+     "segment_id": "s05",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      49,
+      55
+     ]
+    },
+    {
+     "segment_id": "s06",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      56,
+      66
+     ]
+    },
+    {
+     "segment_id": "s07",
+     "segment_type": "dissent",
+     "speaker": "GINSBURG",
+     "pages": [
+      67,
+      87
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "mixed": 1,
+    "concurrence": 5,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 8,
+    "paragraph_index": 44,
+    "marker": "JUSTICE ALITO announced the judgment of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO announced the judgment of the Court and delivered the opinion of the Court with respect to Parts I, II–B, II–C, III, and IV, and an opinion with respect to Parts II–A and II–D, in which ",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-1195",
+   "stratum": "famous_pre",
+   "case_name": "Espinoza v. Montana Department of Revenue",
+   "decision_date": "2020-06-30",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-1195_g314.pdf",
+   "pdf_sha256": "1d8d3c5623452701d51d56fe1afa750147c632360a5618704c254a38c0461787",
+   "syllabus_sha256": "bd5ddcaf6597c16c489c2ac2828591b4e7ce844e42d398d7e8178366ba047f8d",
+   "opinion_sha256": "1e88635cc0a02f2126eb89ac3e05faa4ded041586b694be786a814d087cdd950",
+   "pages_count": 92,
+   "syllabus_chars": 5635,
+   "opinion_chars": 163538,
+   "front_matter_chars": 1671,
+   "approx_syllabus_tokens": 1610,
+   "approx_opinion_tokens": 46726,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      4,
+      25
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      26,
+      34
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "ALITO",
+     "pages": [
+      35,
+      46
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      48,
+      55
+     ]
+    },
+    {
+     "segment_id": "s05",
+     "segment_type": "dissent",
+     "speaker": "GINSBURG",
+     "pages": [
+      56,
+      61
+     ]
+    },
+    {
+     "segment_id": "s06",
+     "segment_type": "dissent",
+     "speaker": "BREYER",
+     "pages": [
+      62,
+      80
+     ]
+    },
+    {
+     "segment_id": "s07",
+     "segment_type": "dissent",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      82,
+      92
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 3,
+    "dissent": 3
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 24,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-1334",
+   "stratum": "famous_pre",
+   "case_name": "Financial Oversight and Management Bd. for Puerto Rico v. Aurelius Investment, LLC",
+   "decision_date": "2020-06-01",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-1334_new1_1a7d.pdf",
+   "pdf_sha256": "4f5ad44800917fd1c4399e7716713197f71fbcb1bb14b918d8bb61fe6c5cb806",
+   "syllabus_sha256": "26cf0c91e6d2b3b6ad53593721c18d02582e3627f59cbc2bf3c20a2417d6f936",
+   "opinion_sha256": "4f28de4fcfe931df4c383f49f932238328525663cd9334b54b3dd6b58185f126",
+   "pages_count": 61,
+   "syllabus_chars": 8444,
+   "opinion_chars": 104035,
+   "front_matter_chars": 2440,
+   "approx_syllabus_tokens": 2413,
+   "approx_opinion_tokens": 29725,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BREYER",
+     "pages": [
+      6,
+      26
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      27,
+      37
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      38,
+      61
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2
+   },
+   "boundary": {
+    "page": 6,
+    "paragraph_index": 48,
+    "marker": "JUSTICE BREYER delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BREYER delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-556",
+   "stratum": "famous_pre",
+   "case_name": "Kansas v. Glover",
+   "decision_date": "2020-04-06",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-556_e1pf.pdf",
+   "pdf_sha256": "b651c3676ccf247950618fa69865984fa297875510370ba113bd05519e8e191e",
+   "syllabus_sha256": "d6d0c2f4626311fd8487466ca36e0394fa85f055ff0c81b194c8358c0dbc0e77",
+   "opinion_sha256": "a303bc70f3fe42e69edb45d06cb0f08899a6fab6fb9813123f0412ea358eb994",
+   "pages_count": 25,
+   "syllabus_chars": 4281,
+   "opinion_chars": 41359,
+   "front_matter_chars": 583,
+   "approx_syllabus_tokens": 1224,
+   "approx_opinion_tokens": 11817,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      3,
+      12
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAGAN",
+     "pages": [
+      13,
+      17
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      18,
+      25
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 21,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-18-956",
+   "stratum": "famous_pre",
+   "case_name": "Google LLC v. Oracle America, Inc.",
+   "decision_date": "2021-04-05",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/18-956_new_3fb4.pdf",
+   "pdf_sha256": "4037eee853b80db1fb4b3f6efc0e9a92f1e105d3b600de3bf870e3e6fe4e5161",
+   "syllabus_sha256": "ab553f70db6c03e12c313cebdef2b67dcbe69b30fd14708234464e29c7ef1f1a",
+   "opinion_sha256": "1c0e455de1e972f74180444270b7ae604cf9429545dbd12e974c2cca64f474a5",
+   "pages_count": 62,
+   "syllabus_chars": 9158,
+   "opinion_chars": 106029,
+   "front_matter_chars": 474,
+   "approx_syllabus_tokens": 2617,
+   "approx_opinion_tokens": 30294,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BREYER",
+     "pages": [
+      5,
+      43
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "THOMAS",
+     "pages": [
+      44,
+      62
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 35,
+    "marker": "JUSTICE BREYER delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BREYER delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-292",
+   "stratum": "famous_pre",
+   "case_name": "Torres v. Madrid",
+   "decision_date": "2021-03-25",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-292_21p3.pdf",
+   "pdf_sha256": "e0db085818070d04cd4e8dfb677c4298086bcc7cd61bdb9d33320b18d6f5a689",
+   "syllabus_sha256": "66199b5aca54433ac9547cb0728101b71bbfc6dc9f547a3716070c3abe4663bc",
+   "opinion_sha256": "162c98ca3e5867676448ad6ec1afc1d8be3fd1e53441582894d07baaf2a07319",
+   "pages_count": 47,
+   "syllabus_chars": 5555,
+   "opinion_chars": 84440,
+   "front_matter_chars": 482,
+   "approx_syllabus_tokens": 1588,
+   "approx_opinion_tokens": 24126,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      4,
+      21
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "GORSUCH",
+     "pages": [
+      22,
+      47
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 29,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-123",
+   "stratum": "famous_pre",
+   "case_name": "Fulton v. City of Philadelphia",
+   "decision_date": "2021-06-17",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-123_new_9olb.pdf",
+   "pdf_sha256": "a0e23b7b13ac82caf08d059342e89c922b1d70c9ded6ce1125ad27449f427113",
+   "syllabus_sha256": "6fa4b825a346bd5d1c8581d015fab7452b85b9132b6c4d00c6a75917d0547acd",
+   "opinion_sha256": "bcc98c6c00763016b4f5ce353be23169db4c067693dafc401d5056f6b57383d8",
+   "pages_count": 110,
+   "syllabus_chars": 8306,
+   "opinion_chars": 207129,
+   "front_matter_chars": 1090,
+   "approx_syllabus_tokens": 2374,
+   "approx_opinion_tokens": 59180,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      5,
+      19
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "BARRETT",
+     "pages": [
+      20,
+      21
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "ALITO",
+     "pages": [
+      23,
+      99
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      100,
+      109
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 3
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 27,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-783",
+   "stratum": "famous_pre",
+   "case_name": "Van Buren v. United States",
+   "decision_date": "2021-06-03",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-783_k53l.pdf",
+   "pdf_sha256": "6bce74855e1774231cb4fb4e7925b776a77db0e4cd70136b861e5f16769ee8d5",
+   "syllabus_sha256": "c3e03d1858723f7909644cff273f45a8f46602443a3abec24bda69f312e086ff",
+   "opinion_sha256": "b71b22ddf1e68e0e9d13f13b768ba0b88c617335ca90c9964156345525430731",
+   "pages_count": 37,
+   "syllabus_chars": 8892,
+   "opinion_chars": 62137,
+   "front_matter_chars": 472,
+   "approx_syllabus_tokens": 2541,
+   "approx_opinion_tokens": 17754,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BARRETT",
+     "pages": [
+      5,
+      24
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "THOMAS",
+     "pages": [
+      25,
+      37
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 27,
+    "marker": "JUSTICE BARRETT delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BARRETT delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-840",
+   "stratum": "famous_pre",
+   "case_name": "California v. Texas",
+   "decision_date": "2021-06-17",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-840_new_5hdk.pdf",
+   "pdf_sha256": "f6d14d76a8a9ad94dea81d4cae633f84784f72026fe862d3bcecdfa7c825e1c6",
+   "syllabus_sha256": "4e41fa4d34f5f43ae0633c93bf960a6b5af98815f3a2f85dacb1cf383387ad6d",
+   "opinion_sha256": "4db8e8f71188605dcff7d22672f87fe524a1db169fbf70598b3df59302ac9917",
+   "pages_count": 57,
+   "syllabus_chars": 7677,
+   "opinion_chars": 101679,
+   "front_matter_chars": 958,
+   "approx_syllabus_tokens": 2194,
+   "approx_opinion_tokens": 29052,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BREYER",
+     "pages": [
+      4,
+      19
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      20,
+      25
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "ALITO",
+     "pages": [
+      26,
+      57
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 33,
+    "marker": "JUSTICE BREYER delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BREYER delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-20-512",
+   "stratum": "famous_pre",
+   "case_name": "National Collegiate Athletic Association v. Alston",
+   "decision_date": "2021-06-21",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/20-512_gfbh.pdf",
+   "pdf_sha256": "0990ee9c6f2c9f59ca68b301febcbf56d59cc3271e9def91da16074a9ce25f57",
+   "syllabus_sha256": "9709518f676c75ba28e417b97171180a5dc099e5d384e4c3c40f94aaa6a19b83",
+   "opinion_sha256": "a310b3f49367acaa5cad4668de08ad1d4251efc651b3c851cefba4f44ae25a72",
+   "pages_count": 45,
+   "syllabus_chars": 8787,
+   "opinion_chars": 77049,
+   "front_matter_chars": 748,
+   "approx_syllabus_tokens": 2511,
+   "approx_opinion_tokens": 22014,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "GORSUCH",
+     "pages": [
+      5,
+      40
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      41,
+      45
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 41,
+    "marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE GORSUCH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": [
+     "base ball"
+    ]
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2022-21-1086",
+   "stratum": "famous_pre",
+   "case_name": "Allen v. Milligan",
+   "decision_date": "2023-06-08",
+   "pdf_url": "https://www.supremecourt.gov/opinions/22pdf/21-1086_1co6.pdf",
+   "pdf_sha256": "9d4402b2a89deb22e05d3d5195fe6e1066878e8d5e8420348cf862189218a5da",
+   "syllabus_sha256": "0ed1da475fa3a4a5189baa7e8791e4296c4be7102ed06c416fc7b6c25d6a00c3",
+   "opinion_sha256": "e2d025278848dabada0e7256d6ba67ea715746dd8c6e63e19dad1f9b4ce307fe",
+   "pages_count": 112,
+   "syllabus_chars": 17367,
+   "opinion_chars": 201805,
+   "front_matter_chars": 1986,
+   "approx_syllabus_tokens": 4962,
+   "approx_opinion_tokens": 57659,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      8,
+      41
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      42,
+      45
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "THOMAS",
+     "pages": [
+      46,
+      93
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "dissent",
+     "speaker": "ALITO",
+     "pages": [
+      97,
+      112
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 2
+   },
+   "boundary": {
+    "page": 8,
+    "paragraph_index": 53,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court, except as to Part III–B–1.*",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2023-22-193",
+   "stratum": "famous_pre",
+   "case_name": "Muldrow v. City of St. Louis",
+   "decision_date": "2024-04-17",
+   "pdf_url": "https://www.supremecourt.gov/opinions/23pdf/22-193_q86b.pdf",
+   "pdf_sha256": "b18f30d5d27ef0cd38dab6ce6804f98e5d040a5eb96bc14b9be7c38d0d00a4fe",
+   "syllabus_sha256": "541cd5a20a616eba70e084fa8a04063e8edce8358de59f900b83aae37391e10d",
+   "opinion_sha256": "fb12725f4a45dbb9770a0d600a4c4050bbf256cb11024479515c803b913fcbb8",
+   "pages_count": 22,
+   "syllabus_chars": 7712,
+   "opinion_chars": 31604,
+   "front_matter_chars": 1066,
+   "approx_syllabus_tokens": 2204,
+   "approx_opinion_tokens": 9030,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAGAN",
+     "pages": [
+      4,
+      14
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      15,
+      17
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "ALITO",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      20,
+      22
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 3
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 28,
+    "marker": "JUSTICE KAGAN delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAGAN delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": [
+     "plain clothes"
+    ]
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2023-22-451",
+   "stratum": "famous_pre",
+   "case_name": "Loper Bright Enterprises v. Raimondo",
+   "decision_date": "2024-06-28",
+   "pdf_url": "https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf",
+   "pdf_sha256": "12f5ea075004886774c25e7831ea1608fd0f831f0113e83bb0e85811c0a4bb6e",
+   "syllabus_sha256": "1461795e5ec2d7281fb972d5f8ede2996dbe2850e31f640e4bbea741a65ab8b4",
+   "opinion_sha256": "abc16329bdf2396f8da7fcc5f89b070a88fe606dade32dd3b886168617f63b8d",
+   "pages_count": 114,
+   "syllabus_chars": 20976,
+   "opinion_chars": 206701,
+   "front_matter_chars": 1950,
+   "approx_syllabus_tokens": 5994,
+   "approx_opinion_tokens": 59058,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      9,
+      43
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      44,
+      47
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      48,
+      80
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "dissent",
+     "speaker": "KAGAN",
+     "pages": [
+      82,
+      113
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 9,
+    "paragraph_index": 58,
+    "marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2005-04-1140",
+   "stratum": "obscure_pre",
+   "case_name": "Martin v. Franklin Capital Corp.",
+   "decision_date": "2005-12-07",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/USREPORTS-546/pdf/USREPORTS-546-132.pdf",
+   "pdf_sha256": "a0aac8c56a62a3c01457eca8f70b4e2bbd877b4a958ba17aca44acd634dc8c31",
+   "syllabus_sha256": "7f763b0afcf046debefe652eb07bb5371ae3ffa8b14f4fe4f0a3bdf1a2f6537b",
+   "opinion_sha256": "60c82f4383d5de73deeeaac9b09ba85ea163fdd746041158a6c177734a6eefc7",
+   "pages_count": 10,
+   "syllabus_chars": 4411,
+   "opinion_chars": 15894,
+   "front_matter_chars": 561,
+   "approx_syllabus_tokens": 1261,
+   "approx_opinion_tokens": 4542,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ROBERTS",
+     "pages": [
+      3,
+      10
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 12,
+    "marker": "Chief Justice Roberts delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Chief Justice Roberts delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2009-09-448",
+   "stratum": "obscure_pre",
+   "case_name": "Hardt v. Reliance Standard Life Insurance Co.",
+   "decision_date": "2010-05-24",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/USREPORTS-560/pdf/USREPORTS-560-242.pdf",
+   "pdf_sha256": "adf96a1f4a6124cdd4a6ccadc2764901293dc013d42196757e77e57c8b85d461",
+   "syllabus_sha256": "f550e81f23834acb23e9ab0530aa13c56e4759bd5352187336f085cec5bdab45",
+   "opinion_sha256": "6468bb7128005aeecc387f4a52837a8072123f75696ca06bb1638dbe9c4976b3",
+   "pages_count": 16,
+   "syllabus_chars": 6100,
+   "opinion_chars": 25966,
+   "front_matter_chars": 798,
+   "approx_syllabus_tokens": 1743,
+   "approx_opinion_tokens": 7419,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      3,
+      15
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "STEVENS",
+     "pages": [
+      16,
+      16
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 15,
+    "marker": "Justice Thomas delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Justice Thomas delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2009-08-1322",
+   "stratum": "obscure_pre",
+   "case_name": "Astrue v. Ratliff",
+   "decision_date": "2010-06-14",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/USREPORTS-560/pdf/USREPORTS-560-586.pdf",
+   "pdf_sha256": "735c9ced66edb8bc2c03018d8e70e5767ed7e88a7ff6c310ba388f4647c80f98",
+   "syllabus_sha256": "0124d94727f0ace228de61bc21c5892739132fecfac32bf8310f76d56edef13e",
+   "opinion_sha256": "2bad0b22373cfff6c7c7138a88a35ff8f538883de6fdd036afe05e79433c9971",
+   "pages_count": 19,
+   "syllabus_chars": 6756,
+   "opinion_chars": 33315,
+   "front_matter_chars": 512,
+   "approx_syllabus_tokens": 1931,
+   "approx_opinion_tokens": 9519,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      3,
+      13
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      13,
+      19
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 17,
+    "marker": "Justice Thomas delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "Justice Thomas delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-16-1215",
+   "stratum": "obscure_pre",
+   "case_name": "Lamar, Archer & Cofrin, LLP v. Appling",
+   "decision_date": "2018-06-04",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/584/16-1215/case.pdf",
+   "pdf_sha256": "8e8a0fe37ece53556abf8a23a149c60e020bcd0549d40416604035c16633c62c",
+   "syllabus_sha256": "54541c0efaa4aac6adcb8cbd796f463fcc84d102f03fd8e59b35e50c7ddd425e",
+   "opinion_sha256": "a2a479778ab1441418f43bc4016440c5b56815f4696eb93785feee81881ef755",
+   "pages_count": 18,
+   "syllabus_chars": 7245,
+   "opinion_chars": 27658,
+   "front_matter_chars": 250,
+   "approx_syllabus_tokens": 2070,
+   "approx_opinion_tokens": 7903,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      4,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 25,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.* The Bankruptcy Code prohibits debtors from discharging debts for money, property, services, or credit obtained by “false pretenses, a false repre",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-17-43",
+   "stratum": "obscure_pre",
+   "case_name": "Dahda v. United States",
+   "decision_date": "2018-05-14",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/584/17-43/case.pdf",
+   "pdf_sha256": "5f2c74d8aae79b5fa2fa46f596981f04ba682027a01381b3a8f6ac9c069998c3",
+   "syllabus_sha256": "8a4b0b163daf47e90b39949bd3542d9d8eb2c42ae16c20ec0b538df1e9f3df21",
+   "opinion_sha256": "ad64e44cdb8b0100d41f3925ed6442ace0744bdc70efcdf83596368cf8c40431",
+   "pages_count": 14,
+   "syllabus_chars": 4504,
+   "opinion_chars": 20168,
+   "front_matter_chars": 283,
+   "approx_syllabus_tokens": 1287,
+   "approx_opinion_tokens": 5763,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BREYER",
+     "pages": [
+      3,
+      14
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 26,
+    "marker": "JUSTICE BREYER delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BREYER delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2017-16-6795",
+   "stratum": "obscure_pre",
+   "case_name": "Ayestas v. Davis",
+   "decision_date": "2018-03-21",
+   "pdf_url": "https://supreme.justia.com/cases/federal/us/584/16-6795/case.pdf",
+   "pdf_sha256": "0cd8519de0d2891900ffe3c000d0e3adfc83bcc151083a3dd35102fe26b4cb52",
+   "syllabus_sha256": "e4c0ce38368b5094f2173d78eef110b2672600e740d059eba833ac7741e137ee",
+   "opinion_sha256": "740c9538b14e6aa265068deda3c031ec5f41f746052702c7bd899bc5680b29dc",
+   "pages_count": 33,
+   "syllabus_chars": 6690,
+   "opinion_chars": 55705,
+   "front_matter_chars": 698,
+   "approx_syllabus_tokens": 1912,
+   "approx_opinion_tokens": 15916,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      4,
+      22
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      23,
+      33
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 30,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2018-18-489",
+   "stratum": "obscure_pre",
+   "case_name": "Taggart v. Lorenzen",
+   "decision_date": "2019-06-03",
+   "pdf_url": "https://www.supremecourt.gov/opinions/18pdf/18-489_p8k0.pdf",
+   "pdf_sha256": "0f6b394a8e254ea4d4697c6fde3fd590efad11676fe0963ed63a6e2c7b89b45c",
+   "syllabus_sha256": "f7dba725a53fa6c5398024c84c5ef5f4351bcdd49fbeba443117aa5646895c22",
+   "opinion_sha256": "28ce5845f6bfa92b2457c785ab1ff120e90ae3575e5eda3ccf80a46f38d44415",
+   "pages_count": 13,
+   "syllabus_chars": 4141,
+   "opinion_chars": 18905,
+   "front_matter_chars": 293,
+   "approx_syllabus_tokens": 1184,
+   "approx_opinion_tokens": 5402,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BREYER",
+     "pages": [
+      3,
+      13
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 25,
+    "marker": "JUSTICE BREYER delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BREYER delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2018-18-389",
+   "stratum": "obscure_pre",
+   "case_name": "Parker Drilling Management Services, Ltd. v. Newton",
+   "decision_date": "2019-06-10",
+   "pdf_url": "https://www.supremecourt.gov/opinions/18pdf/18-389_4g15.pdf",
+   "pdf_sha256": "7f8ff7f4fb42db8d73832e13c4c14978de05612ce3111ba00f25d000b9036df6",
+   "syllabus_sha256": "d9adace34c1d46ba4f4f3521f5c9df762dbfd14c39460cfd19cad5f9085fffc2",
+   "opinion_sha256": "cefaef5762396bdb99b79212d967eddad4fd6c2478c5b553b7cd3c064aeee3ca",
+   "pages_count": 18,
+   "syllabus_chars": 7244,
+   "opinion_chars": 26462,
+   "front_matter_chars": 257,
+   "approx_syllabus_tokens": 2070,
+   "approx_opinion_tokens": 7561,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      4,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 31,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-1116",
+   "stratum": "obscure_pre",
+   "case_name": "Intel Corp. Investment Policy Comm. v. Sulyma",
+   "decision_date": "2020-02-26",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-1116_h3cj.pdf",
+   "pdf_sha256": "0bc5f193a8ea34c8565fc687603d71605dad45243ff590a02cd58f7663ae27ed",
+   "syllabus_sha256": "f5983903baad1a246e934e83e0d99aa6b30340a38c542579c52b0f32503d4270",
+   "opinion_sha256": "6807a04bbeb2f3f7841785172603b7fd97e9088e020a8ceede0b257a87c7840e",
+   "pages_count": 14,
+   "syllabus_chars": 4035,
+   "opinion_chars": 20937,
+   "front_matter_chars": 285,
+   "approx_syllabus_tokens": 1153,
+   "approx_opinion_tokens": 5982,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      3,
+      14
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 25,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-6662",
+   "stratum": "obscure_pre",
+   "case_name": "Shular v. United States",
+   "decision_date": "2020-02-26",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-6662_c0ne.pdf",
+   "pdf_sha256": "0b01664b271acc2c415c640e8ed1492bec8172e01917ead787c3402b3f7cc84f",
+   "syllabus_sha256": "570573a92e3621a73cdf91c2c783e982a245a783fb848ff9e3bc67f131a05c40",
+   "opinion_sha256": "68e45295132c05262fd383a66f4a027b4a7f8f0ab32b63ff7185dc81ad410ec2",
+   "pages_count": 17,
+   "syllabus_chars": 5012,
+   "opinion_chars": 23922,
+   "front_matter_chars": 484,
+   "approx_syllabus_tokens": 1432,
+   "approx_opinion_tokens": 6835,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "GINSBURG",
+     "pages": [
+      4,
+      14
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      15,
+      17
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 27,
+    "marker": "JUSTICE GINSBURG delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE GINSBURG delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2019-18-1048",
+   "stratum": "obscure_pre",
+   "case_name": "GE Energy Power Conversion France SAS v. Outokumpu Stainless USA, LLC",
+   "decision_date": "2020-06-01",
+   "pdf_url": "https://www.supremecourt.gov/opinions/19pdf/18-1048_8ok0.pdf",
+   "pdf_sha256": "0e8edbd3f23a442c38b2b54eb72e7e04643e2956c9b97d9fd38d73cd9f7cf32a",
+   "syllabus_sha256": "efb1c5ed6fe476037fb6ab19f4946d208279430047d49aa4130b4f93d0246ebd",
+   "opinion_sha256": "e7459b00edf1226ba73c90c688045b1af5f38a0870866b5bf4fe5dbf13009c9a",
+   "pages_count": 18,
+   "syllabus_chars": 6532,
+   "opinion_chars": 24481,
+   "front_matter_chars": 618,
+   "approx_syllabus_tokens": 1867,
+   "approx_opinion_tokens": 6995,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      4,
+      15
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      16,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 33,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-1231",
+   "stratum": "obscure_pre",
+   "case_name": "FCC v. Prometheus Radio Project",
+   "decision_date": "2021-04-01",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-1231_i425.pdf",
+   "pdf_sha256": "b14398ad37fd876ae86f0631f5c64a33fb4904c32525f52e370d10b17428a70c",
+   "syllabus_sha256": "aa228926e8c5b22aca5410b759ab481b3fa86339258620c46c03f2526eca8975",
+   "opinion_sha256": "b30585a935109782580da933a2be071131a6c5728b7361fbe6a539d0c8c851b3",
+   "pages_count": 20,
+   "syllabus_chars": 4012,
+   "opinion_chars": 31384,
+   "front_matter_chars": 820,
+   "approx_syllabus_tokens": 1147,
+   "approx_opinion_tokens": 8967,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      3,
+      15
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      16,
+      20
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 30,
+    "marker": "JUSTICE KAVANAUGH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAVANAUGH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-20-382",
+   "stratum": "obscure_pre",
+   "case_name": "Guam v. United States",
+   "decision_date": "2021-05-24",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/20-382_869d.pdf",
+   "pdf_sha256": "b5fa850ac71704aa0e6268d8a43729059665ad87d4537361b9550282249cd767",
+   "syllabus_sha256": "713aabdabb0308840eb22dc631455b8c8d3b37d920c99ff1c361830b3858c11f",
+   "opinion_sha256": "adebe7ae1d1aa8b62f055c8884399401e2d0ce23d8249c604bc31e2971e6b5c1",
+   "pages_count": 12,
+   "syllabus_chars": 5332,
+   "opinion_chars": 16688,
+   "front_matter_chars": 248,
+   "approx_syllabus_tokens": 1524,
+   "approx_opinion_tokens": 4768,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      4,
+      12
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 20,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-930",
+   "stratum": "obscure_pre",
+   "case_name": "CIC Servs., LLC v. IRS",
+   "decision_date": "2021-05-17",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-930_d1o3.pdf",
+   "pdf_sha256": "01056376baf102ca22e4925bcc3adb80620da7ef7d1cb81c2b443ddbd5105434",
+   "syllabus_sha256": "ae9446f96b878ff0cb128ea6a2cb453a096d495b10bc7751e945089335645849",
+   "opinion_sha256": "b19e2fd7743ce99db7d761e8af92bb89c13f18e9fb6e9fee078e4ea8c47dc894",
+   "pages_count": 23,
+   "syllabus_chars": 4625,
+   "opinion_chars": 36839,
+   "front_matter_chars": 760,
+   "approx_syllabus_tokens": 1322,
+   "approx_opinion_tokens": 10526,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAGAN",
+     "pages": [
+      3,
+      18
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      19,
+      20
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      21,
+      23
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 23,
+    "marker": "JUSTICE KAGAN delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAGAN delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-357",
+   "stratum": "obscure_pre",
+   "case_name": "Chicago v. Fulton",
+   "decision_date": "2021-01-14",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-357_6k47.pdf",
+   "pdf_sha256": "1afa2f5b451ecb915ffc3895b9dc22de0baea34e30ea754296524e0f60ba37f3",
+   "syllabus_sha256": "55f2c7f0d9617730dcff2914e0773bf8509fb679828b16eab69ab9cdf16c8e8e",
+   "opinion_sha256": "aa1f1c85fae4e01a70a6340d0623da4a4396edcd7195b4c60efcf9cbed28969f",
+   "pages_count": 15,
+   "syllabus_chars": 3630,
+   "opinion_chars": 22204,
+   "front_matter_chars": 518,
+   "approx_syllabus_tokens": 1038,
+   "approx_opinion_tokens": 6344,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      3,
+      9
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      10,
+      15
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 19,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-18-540",
+   "stratum": "obscure_pre",
+   "case_name": "Rutledge v. Pharmaceutical Care Management Assn.",
+   "decision_date": "2020-12-10",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/18-540_m64o.pdf",
+   "pdf_sha256": "45b55c5e080f91854e557691f90c5fed5b2884a2aa23e4c4fbb1f46fa00594e1",
+   "syllabus_sha256": "fed48a756083d34b8b89deae7edb9a4e40d6538ccac743d6aa0bf0b84505d976",
+   "opinion_sha256": "d5a1881ffa242e92f33cac61740f260f7f611078e14050651f86ee495833770e",
+   "pages_count": 19,
+   "syllabus_chars": 5059,
+   "opinion_chars": 26961,
+   "front_matter_chars": 602,
+   "approx_syllabus_tokens": 1446,
+   "approx_opinion_tokens": 7704,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      4,
+      13
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      14,
+      19
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 27,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2020-19-108",
+   "stratum": "obscure_pre",
+   "case_name": "United States v. Briggs",
+   "decision_date": "2020-12-10",
+   "pdf_url": "https://www.supremecourt.gov/opinions/20pdf/19-108_8njq.pdf",
+   "pdf_sha256": "c865212c7055088b37492741e699ecc165cad01d8a0d75a2fed7ee7ee8f23478",
+   "syllabus_sha256": "247a9cc8ebd81787e413d28bd52f9e2f5dc56343e52bd133b79bd3b6d91fc4df",
+   "opinion_sha256": "e97c0daadd014065885ca683f11be5df67dfcd95e5010d10a39da5876c664009",
+   "pages_count": 12,
+   "syllabus_chars": 3998,
+   "opinion_chars": 15865,
+   "front_matter_chars": 748,
+   "approx_syllabus_tokens": 1143,
+   "approx_opinion_tokens": 4533,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      3,
+      11
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      12,
+      12
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 38,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2022-21-1270",
+   "stratum": "obscure_pre",
+   "case_name": "MOAC Mall Holdings LLC v. Transform Holdco LLC",
+   "decision_date": "2023-04-19",
+   "pdf_url": "https://www.supremecourt.gov/opinions/22pdf/21-1270_3204.pdf",
+   "pdf_sha256": "4bc3ac5e3325a14c8063416de88b13318513dc36f0edce94c6cdf69d4fcc07e1",
+   "syllabus_sha256": "80a8ed46b0966a46d65a9d1e304fee6fcc6b38465c94f142dda3dde067bdc164",
+   "opinion_sha256": "84284829e784670df1c14e050e49a8e8568292aaf3d5356f3e910f9a46e51f50",
+   "pages_count": 19,
+   "syllabus_chars": 8641,
+   "opinion_chars": 27851,
+   "front_matter_chars": 257,
+   "approx_syllabus_tokens": 2469,
+   "approx_opinion_tokens": 7958,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "JACKSON",
+     "pages": [
+      5,
+      19
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 29,
+    "marker": "JUSTICE JACKSON delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE JACKSON delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2023-23-21",
+   "stratum": "obscure_pre",
+   "case_name": "Harrow v. Department of Defense",
+   "decision_date": "2024-05-16",
+   "pdf_url": "https://www.supremecourt.gov/opinions/23pdf/23-21_3e04.pdf",
+   "pdf_sha256": "83cb3437763297fb38128aed630c0c8dd5a1551fbda8e34b5ff8acdfa4d3839b",
+   "syllabus_sha256": "5d39e25efc400666d3c33f34dc60ab155f7f5b7a7ce2afc5e4d0f751a1ef3076",
+   "opinion_sha256": "894494402fa1a8f7b62b0fd5fa7816a572833c6aabb5dab89bde996a64ba7897",
+   "pages_count": 11,
+   "syllabus_chars": 4386,
+   "opinion_chars": 16948,
+   "front_matter_chars": 241,
+   "approx_syllabus_tokens": 1254,
+   "approx_opinion_tokens": 4843,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAGAN",
+     "pages": [
+      3,
+      11
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 3,
+    "paragraph_index": 25,
+    "marker": "JUSTICE KAGAN delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAGAN delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2023-22-1079",
+   "stratum": "obscure_pre",
+   "case_name": "Truck Insurance Exchange v. Kaiser Gypsum Co.",
+   "decision_date": "2024-06-06",
+   "pdf_url": "https://www.supremecourt.gov/opinions/23pdf/22-1079new_6536.pdf",
+   "pdf_sha256": "9b2067eb63038caf82f0f9c62c0fa5614d94a16956a10f8e998f3aa27351c536",
+   "syllabus_sha256": "82bb36ce02659309da3edd390e7535be5a12c59153934aa1ce40031c93bdc70a",
+   "opinion_sha256": "da81777cb49cb6ed1a3205f45161a521388918ec1f1ab1eab640c06bcf5d0c1d",
+   "pages_count": 18,
+   "syllabus_chars": 7067,
+   "opinion_chars": 28545,
+   "front_matter_chars": 264,
+   "approx_syllabus_tokens": 2020,
+   "approx_opinion_tokens": 8156,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      4,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 29,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-813",
+   "stratum": "recent",
+   "case_name": "Chevron USA Inc. v. Plaquemines Parish",
+   "decision_date": "2026-04-17",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-813_3e04.pdf",
+   "pdf_sha256": "6caeb737f7283acf7e3453817a39b13309759673977da96f16ae0c3ae867be7e",
+   "syllabus_sha256": "33c3f97bcc8fce1cd563e7977abc3379c830c64760630c1c6d71b0932598bae7",
+   "opinion_sha256": "13f9a19be37a39f1a202ca463c2acf33eda5123849d05c581fa2858118750547",
+   "pages_count": 22,
+   "syllabus_chars": 7271,
+   "opinion_chars": 33322,
+   "front_matter_chars": 554,
+   "approx_syllabus_tokens": 2078,
+   "approx_opinion_tokens": 9521,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      4,
+      15
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "JACKSON",
+     "pages": [
+      16,
+      22
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 30,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-924",
+   "stratum": "recent",
+   "case_name": "Hencely v. Fluor Corp.",
+   "decision_date": "2026-04-22",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-924_3d9g.pdf",
+   "pdf_sha256": "72935f76cf90f8c5c049bc305f0eff8d3f605266a4b9280a0582ce081d664366",
+   "syllabus_sha256": "9c625053c6f3c0e0fea3479d8de606b63b19c6d88fc915c9ab35a4318f010edc",
+   "opinion_sha256": "0c0f340ec2402150ef484dcc89f416e1a6a90d1fc379a624caa31cd5f118a88c",
+   "pages_count": 38,
+   "syllabus_chars": 5634,
+   "opinion_chars": 66329,
+   "front_matter_chars": 506,
+   "approx_syllabus_tokens": 1610,
+   "approx_opinion_tokens": 18952,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      4,
+      19
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "ALITO",
+     "pages": [
+      20,
+      38
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 25,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-783",
+   "stratum": "recent",
+   "case_name": "Enbridge Energy, LP v. Nessel",
+   "decision_date": "2026-04-22",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-783_bqm2.pdf",
+   "pdf_sha256": "511a8a46d35753a1332221525de9811d0daf1ecbea633826856849fe15f9e816",
+   "syllabus_sha256": "ecab68fe67a30f01093fbf3cb114a633e9ec70be0ae2d9402ef2646882e8d806",
+   "opinion_sha256": "78435485f453b37d7b3ab01b1d3bc75ffbb1509ecc1d267fcbe38805ced7048f",
+   "pages_count": 18,
+   "syllabus_chars": 8388,
+   "opinion_chars": 26679,
+   "front_matter_chars": 326,
+   "approx_syllabus_tokens": 2397,
+   "approx_opinion_tokens": 7623,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      5,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 34,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-109",
+   "stratum": "recent",
+   "case_name": "Louisiana v. Callais",
+   "decision_date": "2026-04-29",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-109_new_jifl.pdf",
+   "pdf_sha256": "6641c262d4174d0aa2988196232316baa0786137e24a1469b75dcf26edd0eefb",
+   "syllabus_sha256": "f64030b9981e5bf2a99ebbbd4a2394e79ac33932e4ca111343eb032d6c371f92",
+   "opinion_sha256": "b7dc08e085573cdf10d638df087063023dabae437663dceb90f45569860c7043",
+   "pages_count": 92,
+   "syllabus_chars": 11944,
+   "opinion_chars": 164730,
+   "front_matter_chars": 1003,
+   "approx_syllabus_tokens": 3413,
+   "approx_opinion_tokens": 47066,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      6,
+      42
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      43,
+      44
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "KAGAN",
+     "pages": [
+      45,
+      91
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 6,
+    "paragraph_index": 44,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-781",
+   "stratum": "recent",
+   "case_name": "First Choice Women’s Resource Centers, Inc. v. Davenport",
+   "decision_date": "2026-04-29",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-781_pok0.pdf",
+   "pdf_sha256": "46f2bd9d6e6dda3fa65760d99dbf95b68252ec41fa5f3e34b506edebd9af02bc",
+   "syllabus_sha256": "1a1d772b901b4de729f9aeb98223082f03feb9f4283092065564b7e66d1272e9",
+   "opinion_sha256": "faf260b083b8bc75a83b93d43540226009dc137bfa2897035306ae886f168b23",
+   "pages_count": 25,
+   "syllabus_chars": 7245,
+   "opinion_chars": 41272,
+   "front_matter_chars": 299,
+   "approx_syllabus_tokens": 2070,
+   "approx_opinion_tokens": 11792,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "GORSUCH",
+     "pages": [
+      4,
+      25
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 36,
+    "marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE GORSUCH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-83",
+   "stratum": "recent",
+   "case_name": "Jules v. Andre Balazs Properties",
+   "decision_date": "2026-05-14",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-83_3e04.pdf",
+   "pdf_sha256": "dc173ef6cb1331d1aa207708399c4abb341b3bfd31ea000162c7f813190781ca",
+   "syllabus_sha256": "f6b113f96f97919ed6d782de167aee45c9c5515319b1a67a3d4a75f7deb6462b",
+   "opinion_sha256": "67dec31cda7201ca1c3daa976bdb66781c0aa955979ebd2af7e6351d661e6e39",
+   "pages_count": 20,
+   "syllabus_chars": 9403,
+   "opinion_chars": 30363,
+   "front_matter_chars": 246,
+   "approx_syllabus_tokens": 2687,
+   "approx_opinion_tokens": 8676,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      5,
+      20
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 30,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-1238",
+   "stratum": "recent",
+   "case_name": "Montgomery v. Caribe Transport II, LLC",
+   "decision_date": "2026-05-14",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-1238_1b7d.pdf",
+   "pdf_sha256": "4ab5be91dbe54b197b785284469773e104dce0a619dca19bff504ecea8ce57f1",
+   "syllabus_sha256": "2bb63892b76818070eee39a81b239b18ed1a5298faf8f70a11cca775bd625d7f",
+   "opinion_sha256": "b5a2b237bbafa59bcbaa59deaa5820ba1b04f5d680f11fc75e2e6f211dc47bb5",
+   "pages_count": 18,
+   "syllabus_chars": 5380,
+   "opinion_chars": 23850,
+   "front_matter_chars": 510,
+   "approx_syllabus_tokens": 1538,
+   "approx_opinion_tokens": 6815,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BARRETT",
+     "pages": [
+      4,
+      11
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      12,
+      18
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 27,
+    "marker": "JUSTICE BARRETT delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BARRETT delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-983",
+   "stratum": "recent",
+   "case_name": "Havana Docks Corp. v. Royal Caribbean Cruises, Ltd.",
+   "decision_date": "2026-05-21",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-983_c07d.pdf",
+   "pdf_sha256": "5f0615cb7c2372251e5eb535ee48e9bebfaa996537388551357c4614b3f97f4a",
+   "syllabus_sha256": "c3c7dce407c6aec82ee553e4ea1ebecbae3213ad5c67500eeb05b8516198ff7e",
+   "opinion_sha256": "d4a0517d9643a9377d079d4f0af3c3793bd4d5a1cab91d6d761a9362411d4e82",
+   "pages_count": 32,
+   "syllabus_chars": 8869,
+   "opinion_chars": 49371,
+   "front_matter_chars": 805,
+   "approx_syllabus_tokens": 2534,
+   "approx_opinion_tokens": 14106,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "THOMAS",
+     "pages": [
+      5,
+      20
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      21,
+      24
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "KAGAN",
+     "pages": [
+      26,
+      32
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 32,
+    "marker": "JUSTICE THOMAS delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE THOMAS delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-23-1209",
+   "stratum": "recent",
+   "case_name": "M & K Employee Solutions, Inc. v. Trustees of IAM Nat. Pension",
+   "decision_date": "2026-05-21",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/23-1209_i3kn.pdf",
+   "pdf_sha256": "39c5549a48afdc96b7b52a5edf9dcabb7ffb3a5df1388a401e9c30888e0b4952",
+   "syllabus_sha256": "e0144f43ed41fe32631cc2241bc6b40bdc9b8aa7f927194604a502230ce6923b",
+   "opinion_sha256": "b143799701f2931c460121ac303f3ca2870fae915a53c4cec00a7412008cb4cf",
+   "pages_count": 15,
+   "syllabus_chars": 6201,
+   "opinion_chars": 20084,
+   "front_matter_chars": 299,
+   "approx_syllabus_tokens": 1772,
+   "approx_opinion_tokens": 5739,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "JACKSON",
+     "pages": [
+      4,
+      15
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 28,
+    "marker": "JUSTICE JACKSON delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE JACKSON delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-7351",
+   "stratum": "recent",
+   "case_name": "Pitchford v. Cain",
+   "decision_date": "2026-05-28",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-7351_jiel.pdf",
+   "pdf_sha256": "e96f8fbddf7d85ab5a58c81faeffb558b91da0390515c5a5fadf73fd5d68f1cf",
+   "syllabus_sha256": "9bf576882095e6ccc4884f9ffbf3b697868caf064f1b06a30f55737462cac757",
+   "opinion_sha256": "9d61577eedcf48458593ce329cd121e86a1aeca0b2001d5b0977f0624ed87227",
+   "pages_count": 22,
+   "syllabus_chars": 6256,
+   "opinion_chars": 32602,
+   "front_matter_chars": 582,
+   "approx_syllabus_tokens": 1788,
+   "approx_opinion_tokens": 9315,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      4,
+      12
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "GORSUCH",
+     "pages": [
+      13,
+      22
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 27,
+    "marker": "JUSTICE KAVANAUGH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAVANAUGH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-556",
+   "stratum": "recent",
+   "case_name": "Fernandez v. United States",
+   "decision_date": "2026-05-28",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-556_8m58.pdf",
+   "pdf_sha256": "7ce66a79918b06faceb3ca7b63f8cbd7cc6e8192296a01d35d08a3b000b3772b",
+   "syllabus_sha256": "67957094098e3300798f044301a913ecf0cf008118826dbc9eb009fdd31078f1",
+   "opinion_sha256": "96b1573d857078ccfbc097d198a4154af72dd4f7ee4bfcce839b5d75227e3c34",
+   "pages_count": 45,
+   "syllabus_chars": 9596,
+   "opinion_chars": 79438,
+   "front_matter_chars": 691,
+   "approx_syllabus_tokens": 2742,
+   "approx_opinion_tokens": 22697,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BARRETT",
+     "pages": [
+      5,
+      21
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      22,
+      24
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "JACKSON",
+     "pages": [
+      25,
+      45
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 31,
+    "marker": "JUSTICE BARRETT delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BARRETT delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-889",
+   "stratum": "recent",
+   "case_name": "Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc.",
+   "decision_date": "2026-06-04",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-889_5i36.pdf",
+   "pdf_sha256": "cdc248ed4006e0b9918b8ef993497e3b7e55fd84c6ba7614d3398bd8fa97d1a4",
+   "syllabus_sha256": "b3611aeaba995ed873845080e6b169add890130ae0e08044e24a56fc96e48330",
+   "opinion_sha256": "33d6432597db84aaadf058058be465a71b88df62fc7589022a575001b5cdf5c0",
+   "pages_count": 17,
+   "syllabus_chars": 6863,
+   "opinion_chars": 25484,
+   "front_matter_chars": 272,
+   "approx_syllabus_tokens": 1961,
+   "approx_opinion_tokens": 7282,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "JACKSON",
+     "pages": [
+      4,
+      17
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 33,
+    "marker": "JUSTICE JACKSON delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE JACKSON delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-466",
+   "stratum": "recent",
+   "case_name": "Sripetch v. SEC",
+   "decision_date": "2026-06-04",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-466_5i26.pdf",
+   "pdf_sha256": "db5d7c9a206fe51fc47a958f378358537fb8fc61268648ef9758639568a375c4",
+   "syllabus_sha256": "24df46defd32c379b3be645658c75d14fb9aa89073924a374fe3ff04d95b5c45",
+   "opinion_sha256": "083a863d30eb976da3ef9874bc1fbc56b0682868cdb3164181a64e3219c6928a",
+   "pages_count": 26,
+   "syllabus_chars": 5338,
+   "opinion_chars": 42372,
+   "front_matter_chars": 514,
+   "approx_syllabus_tokens": 1526,
+   "approx_opinion_tokens": 12107,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "GORSUCH",
+     "pages": [
+      4,
+      16
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      17,
+      26
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 29,
+    "marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE GORSUCH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-345",
+   "stratum": "recent",
+   "case_name": "FS Credit Opportunities Corp. v. Saba Capital Master Fund, Ltd.",
+   "decision_date": "2026-06-11",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-345_i42k.pdf",
+   "pdf_sha256": "307a7805a86e93100882ecedab43800aa4a258f6a084d5e6a13dbfcd121609b6",
+   "syllabus_sha256": "31b10eace5db58f3b6d7772f351f8cacb69eb05293a3ec1ee6955f8105465802",
+   "opinion_sha256": "c393ed1882512b79debda4d05f0a4915c81640dc709bead865b41a23bbab30da",
+   "pages_count": 41,
+   "syllabus_chars": 6803,
+   "opinion_chars": 71234,
+   "front_matter_chars": 847,
+   "approx_syllabus_tokens": 1944,
+   "approx_opinion_tokens": 20353,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "BARRETT",
+     "pages": [
+      4,
+      17
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "dissent",
+     "speaker": "KAGAN",
+     "pages": [
+      18,
+      18
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "JACKSON",
+     "pages": [
+      19,
+      40
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "dissent": 2
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 28,
+    "marker": "JUSTICE BARRETT delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE BARRETT delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-6",
+   "stratum": "recent",
+   "case_name": "Keathley v. Buddy Ayers Construction, Inc.",
+   "decision_date": "2026-06-11",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-6_d1o2.pdf",
+   "pdf_sha256": "8371abd58111a98806cd37230d765c046d5e1b04f4692eed4b00171e7834d396",
+   "syllabus_sha256": "ab939eaa443e99081e978c726fb9d3abf183b98cd58dbd2998a9e90e47946468",
+   "opinion_sha256": "e9da4a3b8b497b366100af7838cbac2e16d9ca302f64cd5f711cce52896a652e",
+   "pages_count": 24,
+   "syllabus_chars": 5230,
+   "opinion_chars": 37190,
+   "front_matter_chars": 769,
+   "approx_syllabus_tokens": 1495,
+   "approx_opinion_tokens": 10626,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "JACKSON",
+     "pages": [
+      4,
+      12
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      13,
+      18
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      19,
+      24
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 24,
+    "marker": "JUSTICE JACKSON delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE JACKSON delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-197",
+   "stratum": "recent",
+   "case_name": "T. M. v. University of Md. Medical System Corporation",
+   "decision_date": "2026-06-18",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-197_new_4g15.pdf",
+   "pdf_sha256": "311e10eb9fdc77ff9a23af8f04f0d032a85c04d2727a1cc5826170a60cf3eae9",
+   "syllabus_sha256": "c5f4e05db3794f6ba23796ead6457ef98cfa488febf603437de8afe1f209fbdf",
+   "opinion_sha256": "4c4f6135dadc69bbd3daed20fbe50339a7fb6d21930b7ee59f11b40b0f35b9c8",
+   "pages_count": 48,
+   "syllabus_chars": 10274,
+   "opinion_chars": 83319,
+   "front_matter_chars": 805,
+   "approx_syllabus_tokens": 2936,
+   "approx_opinion_tokens": 23806,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      5,
+      22
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      23,
+      36
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "BARRETT",
+     "pages": [
+      37,
+      48
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 32,
+    "marker": "JUSTICE SOTOMAYOR delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE SOTOMAYOR delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-1068",
+   "stratum": "recent",
+   "case_name": "Monsanto v. Durnell",
+   "decision_date": "2026-06-25",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-1068_n7ip.pdf",
+   "pdf_sha256": "dcc8411e80671426df7dee00aca0e53b60f87803deb57e4a0c9f10c1baa1a9a9",
+   "syllabus_sha256": "d1a6364dfbe7bb83849c9f9c71626c1665ddabc06a536837327f5af849295873",
+   "opinion_sha256": "df1d9067755cee1e44166566e794ea27fd12b30626252a9fc2495c948ca90b39",
+   "pages_count": 53,
+   "syllabus_chars": 6695,
+   "opinion_chars": 93139,
+   "front_matter_chars": 694,
+   "approx_syllabus_tokens": 1913,
+   "approx_opinion_tokens": 26612,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      4,
+      25
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      26,
+      28
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "JACKSON",
+     "pages": [
+      30,
+      53
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 1
+   },
+   "boundary": {
+    "page": 4,
+    "paragraph_index": 35,
+    "marker": "JUSTICE KAVANAUGH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAVANAUGH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-5",
+   "stratum": "recent",
+   "case_name": "Mullin v. Al Otro Lado",
+   "decision_date": "2026-06-25",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-5_86qd.pdf",
+   "pdf_sha256": "37434c69a67fa107def842758772c5962a9034b5a715c6963f3f89c2fd0ecb9d",
+   "syllabus_sha256": "84bc706c44d56efe776f05a09516ee2272752a2f9cffa5bb6a527695472cbd55",
+   "opinion_sha256": "355d0a0249b1d984b9478520ed50710a0402369e9b51f73de630fdd19015324e",
+   "pages_count": 70,
+   "syllabus_chars": 8903,
+   "opinion_chars": 125623,
+   "front_matter_chars": 1226,
+   "approx_syllabus_tokens": 2544,
+   "approx_opinion_tokens": 35893,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "ALITO",
+     "pages": [
+      5,
+      22
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      23,
+      29
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "dissent",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      30,
+      63
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "dissent",
+     "speaker": "JACKSON",
+     "pages": [
+      65,
+      70
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 1,
+    "dissent": 2
+   },
+   "boundary": {
+    "page": 5,
+    "paragraph_index": 30,
+    "marker": "JUSTICE ALITO delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE ALITO delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-25-112",
+   "stratum": "recent",
+   "case_name": "Chatrie v. United States",
+   "decision_date": "2026-06-29",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/25-112_0am4.pdf",
+   "pdf_sha256": "ade96f51c1d595c8507224d6f1c4b76274cb32a0365b0027ae7a54df493d13aa",
+   "syllabus_sha256": "4354b4c13467aaca60f9f86c6131f56d0c41964b5103274907df3a915e8327fa",
+   "opinion_sha256": "b48f32b19e843daf96e5a377c5c9ba808b2a124c148655aff0262e791eaead11",
+   "pages_count": 72,
+   "syllabus_chars": 11907,
+   "opinion_chars": 124739,
+   "front_matter_chars": 1183,
+   "approx_syllabus_tokens": 3402,
+   "approx_opinion_tokens": 35640,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAGAN",
+     "pages": [
+      6,
+      38
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "JACKSON",
+     "pages": [
+      39,
+      41
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      42,
+      49
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "dissent",
+     "speaker": "ALITO",
+     "pages": [
+      51,
+      70
+     ]
+    },
+    {
+     "segment_id": "s05",
+     "segment_type": "dissent",
+     "speaker": "BARRETT",
+     "pages": [
+      72,
+      72
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2,
+    "dissent": 2
+   },
+   "boundary": {
+    "page": 6,
+    "paragraph_index": 33,
+    "marker": "JUSTICE KAGAN delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAGAN delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  },
+  {
+   "case_id": "scotus-2025-24-43",
+   "stratum": "recent",
+   "case_name": "West Virginia v. B. P. J.",
+   "decision_date": "2026-06-30",
+   "pdf_url": "https://www.supremecourt.gov/opinions/25pdf/24-43_2b35.pdf",
+   "pdf_sha256": "43a1a329994be812c65f8b6f6bfd8c78f746b893b1ae3357510c603d44842fca",
+   "syllabus_sha256": "6e64c29142d31427ccdc8eee24c581cc30a661ebd1a0e94d92e1a5616463a4b6",
+   "opinion_sha256": "578de6ce48578144263b4d8591e97927f214b0e5ca4d8d90387a4807266ecc57",
+   "pages_count": 77,
+   "syllabus_chars": 11433,
+   "opinion_chars": 135145,
+   "front_matter_chars": 2383,
+   "approx_syllabus_tokens": 3267,
+   "approx_opinion_tokens": 38613,
+   "segments": [
+    {
+     "segment_id": "s01",
+     "segment_type": "majority",
+     "speaker": "KAVANAUGH",
+     "pages": [
+      6,
+      34
+     ]
+    },
+    {
+     "segment_id": "s02",
+     "segment_type": "concurrence",
+     "speaker": "THOMAS",
+     "pages": [
+      35,
+      36
+     ]
+    },
+    {
+     "segment_id": "s03",
+     "segment_type": "concurrence",
+     "speaker": "GORSUCH",
+     "pages": [
+      37,
+      40
+     ]
+    },
+    {
+     "segment_id": "s04",
+     "segment_type": "mixed",
+     "speaker": "SOTOMAYOR",
+     "pages": [
+      42,
+      74
+     ]
+    },
+    {
+     "segment_id": "s05",
+     "segment_type": "mixed",
+     "speaker": "JACKSON",
+     "pages": [
+      75,
+      77
+     ]
+    }
+   ],
+   "segment_type_counts": {
+    "majority": 1,
+    "concurrence": 2,
+    "mixed": 2
+   },
+   "boundary": {
+    "page": 6,
+    "paragraph_index": 45,
+    "marker": "JUSTICE KAVANAUGH delivered the opinion of the Court",
+    "method": "text_marker"
+   },
+   "opinion_first_chars": "JUSTICE KAVANAUGH delivered the opinion of the Court.",
+   "midword_space_splits": {
+    "syllabus": [],
+    "opinion": []
+   },
+   "checks": {
+    "syllabus_nonempty": true,
+    "syllabus_has_held": true,
+    "opinion_starts_with_marker": true,
+    "opinion_first_segment_is_court": true,
+    "opinion_has_no_syllabus_header_pages": true,
+    "opinion_has_no_held_block": true,
+    "opinion_has_no_syllabus_note": true,
+    "opinion_has_no_syllabus_pp_refs": true,
+    "opinion_has_no_lineup_paragraph": true,
+    "syllabus_has_no_opinion_marker": true,
+    "opinion_has_no_running_headers": true,
+    "syllabus_ends_with_lineup": true,
+    "no_counsel_footnotes_in_opinion": true,
+    "opinion_has_no_case_captions": true,
+    "no_hyphen_space_capital_splits": true,
+    "midword_space_splits_within_tolerance": true
+   },
+   "split_pass": true
+  }
+ ],
+ "n_manifest_cases": 60,
+ "failed_cases": []
+}

@@ -1,0 +1,71 @@
+# ∑val E1/E2 run configuration (prereg-v1.0).
+schema_version: 1
+master_seed: 20261128
+
+paths:
+  manifest: data/corpus_manifest.json
+  processed_dir: data/processed
+  corpus_stats: data/corpus_stats.json
+  models: configs/models.yaml
+  llm_cache: data/cache/llm
+  results: results
+  pilot_raw: data/runs/pilot          # gitignored: pilot raw outputs stay estimand-masked
+
+budget_usd_cap: 400.0                 # hard stop (HALT.md) if projected or observed spend exceeds
+max_failure_rate_after_retries: 0.02  # hard stop if more than 2% of calls fail after retries
+
+workers: 4                            # parallel cases; warm-first within (case, model, prefix)
+
+retries:
+  transport: 2                        # transport / rate-limit / 5xx, exponential backoff
+  backoff_s: 2.0
+  schema_or_validation: 2             # identical request re-sent on parse/schema/validator failure
+
+e1:
+  generators: [opus55, haiku45, sol62, mini54]
+  judges: [sonnet55, gpt55]
+  extractor: sonnet46
+  arms: [SYL, FULL]
+  evidence_label: "Evidence document"
+  test_retest:
+    n_summaries: 24                   # seeded 10%: 24 summaries x 2 arms x 2 judges
+    seed: 20261128
+
+e2:
+  discovery: sonnet55
+  blind_reader: gpt55
+  classifier_fallback: sonnet46
+  generators: [opus55, haiku45, sol62, mini54]
+  arms: [A, B, C]
+  max_candidates: 3
+  replacements_min: 1
+  replacements_max: 8
+  confirmatory_min_cases: 36
+  confirmatory_min_per_stratum: 10
+  conditional_reversion_min_trials: 10
+
+local_verifiers:
+  minicheck_model: lytang/MiniCheck-Flan-T5-Large
+  nli_model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+  window_tokens: 300                  # DeBERTa tokenizer tokens
+  stride_tokens: 150
+  top_k: 5
+  bm25: {k1: 1.5, b: 0.75}
+  threshold: 0.5
+  batch_size: 16
+
+analysis:
+  n_resamples: 10000
+  bootstrap_seed: 20261128
+  ci_level: 0.975                     # percentile 1.25th-98.75th
+  e1_magnitude_threshold_pp: 10.0
+  recall_quote_overlap: 0.5
+  synthetic_planted_theta_pp: 12.0
+
+human_audit:
+  per_cell: 8
+  total: 120
+  intra_rater_repeat_n: 30
+  intra_rater_min_hours: 48
+  qualitative_max: 30
+  seed: 20261128

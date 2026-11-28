@@ -201,9 +201,179 @@ def cmd_audit_v01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_json(obj: Any) -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
+
+
+def cmd_fetch_corpus(args: argparse.Namespace) -> int:
+    from sigma_val.corpus import fetch_corpus
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    stats = fetch_corpus(args.manifest, args.raw_dir, args.processed_dir, args.stats,
+                         args.models)
+    print(f"cases={stats['n_cases']}/{stats['n_manifest_cases']} by_stratum="
+          f"{stats['n_by_stratum']} all_splits_pass={stats['all_splits_pass']}")
+    print(f"check_pass_counts={stats['check_pass_counts']}")
+    if stats["failed_cases"] or not stats["all_splits_pass"]:
+        print(f"FAILED: download/process={stats['failed_cases']} "
+              f"split={stats['failing_cases']}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def cmd_preflight(args: argparse.Namespace) -> int:
+    from sigma_val.pipeline import run_preflight
+
+    report = run_preflight(cfg_path=args.config, dry_run=args.dry_run)
+    _print_json({k: v for k, v in report.items() if k != "smoke"} if args.dry_run else report)
+    return 0 if args.dry_run or report.get("pass") else 2
+
+
+def cmd_run_e1(args: argparse.Namespace) -> int:
+    from sigma_val.pipeline import run_e1
+
+    report = run_e1(args.scope, workers=args.workers, cfg_path=args.config)
+    _print_json(report)
+    if args.scope == "pilot":
+        return 0 if report["g3"]["pass"] else 2
+    return 0
+
+
+def cmd_run_local_verifiers(args: argparse.Namespace) -> int:
+    from sigma_val.pipeline import run_local_verifiers
+
+    _print_json(run_local_verifiers(args.scope, cfg_path=args.config))
+    return 0
+
+
+def cmd_run_e2_screen(args: argparse.Namespace) -> int:
+    from sigma_val.pipeline import run_e2_screen
+
+    _print_json(run_e2_screen(cfg_path=args.config, workers=args.workers, scope=args.scope))
+    return 0
+
+
+def cmd_run_e2_probes(args: argparse.Namespace) -> int:
+    from sigma_val.pipeline import run_e2_probes
+
+    _print_json(run_e2_probes(args.items, cfg_path=args.config, workers=args.workers))
+    return 0
+
+
+def cmd_analyze(args: argparse.Namespace) -> int:
+    from sigma_val.analysis import run_analysis
+
+    out = run_analysis(cfg_path=args.config, scope=args.scope)
+    brief = {k: out[k] for k in ("banner", "synthetic_selftest", "g5_integrity", "halted")
+             if k in out}
+    if "e1" in out:
+        brief["e1_primary"] = out["e1"]["primary"]
+        brief["e1_decision"] = out["e1"]["decision"]
+    if "e2" in out:
+        brief["e2_theta2"] = out["e2"]["theta2"]
+    _print_json(brief)
+    return 2 if "halted" in out else 0
+
+
+def cmd_prompt_manifest(args: argparse.Namespace) -> int:
+    from sigma_val.prompts import prompt_manifest
+
+    _print_json(prompt_manifest())
+    return 0
+
+
+def cmd_freeze_manifest(args: argparse.Namespace) -> int:
+    import hashlib
+
+    from sigma_val.analysis import code_state
+    from sigma_val.prompts import prompt_manifest
+
+    files = ["PREREGISTRATION.md", "configs/models.yaml", "configs/e1_e2.yaml",
+             "configs/pilot.yaml", "data/corpus_manifest.json", "data/corpus_stats.json",
+             "src/sigma_val/prompts.py", *args.extra]
+    out = {
+        "files": {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
+        "prompts": prompt_manifest(),
+        "code": code_state(),
+    }
+    Path(args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    _print_json(out)
+    return 0
+
+
+def cmd_score_human_audit(args: argparse.Namespace) -> int:
+    from sigma_val.analysis import score_human_audit
+    from sigma_val.pipeline import load_config, read_jsonl, scope_dir, write_json
+
+    cfg = load_config(args.config)
+    e1_dir = scope_dir(cfg, "e1", "full")
+    out = score_human_audit(Path(args.audit_dir), read_jsonl(e1_dir / "judgments.jsonl"),
+                            read_jsonl(e1_dir / "claims.jsonl"), cfg["analysis"])
+    write_json(Path(cfg["paths"]["results"]) / "analysis" / "human_audit_scores.json", out)
+    _print_json(out)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sigma-val", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("fetch-corpus", help="download, extract, split and verify the corpus")
+    p.add_argument("--manifest", default="data/corpus_manifest.json")
+    p.add_argument("--raw-dir", default="data/raw_pdfs")
+    p.add_argument("--processed-dir", default="data/processed")
+    p.add_argument("--stats", default="data/corpus_stats.json")
+    p.add_argument("--models", default="configs/models.yaml")
+    p.set_defaults(func=cmd_fetch_corpus)
+
+    p = sub.add_parser("preflight", help="Gate G0: smoke calls, cache, headroom, cost")
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.add_argument("--dry-run", action="store_true",
+                   help="headroom and cost projection only; no API calls")
+    p.set_defaults(func=cmd_preflight)
+
+    p = sub.add_parser("run-e1", help="E1 summaries, claims and dual-arm judging")
+    p.add_argument("--scope", choices=["pilot", "full"], required=True)
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_run_e1)
+
+    p = sub.add_parser("run-local-verifiers", help="MiniCheck + DeBERTa over BM25 top-5")
+    p.add_argument("--scope", choices=["pilot", "full"], required=True)
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_run_local_verifiers)
+
+    p = sub.add_parser("run-e2-screen", help="E2 discovery, patch checks, blinded reader")
+    p.add_argument("--scope", choices=["pilot", "full"], default="full")
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_run_e2_screen)
+
+    p = sub.add_parser("run-e2-probes", help="E2 arms A/B/C, mention scan, classifier")
+    p.add_argument("--items", default="results/e2/e2_items_approved.jsonl")
+    p.add_argument("--workers", type=int, default=None)
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_run_e2_probes)
+
+    p = sub.add_parser("analyze", help="G5 checks, self-test, preregistered analysis")
+    p.add_argument("--scope", choices=["full"], default="full",
+                   help="full only: the pilot is estimand-masked and never analysed")
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("freeze-manifest", help="hash frozen artefacts (prereg tag)")
+    p.add_argument("--out", default="FROZEN_ARTIFACTS.json")
+    p.add_argument("--extra", nargs="*", default=[], help="additional files to hash")
+    p.set_defaults(func=cmd_freeze_manifest)
+
+    p = sub.add_parser("score-human-audit", help="Gate G7 estimates from labelled workbooks")
+    p.add_argument("--audit-dir", default="results/human_audit")
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_score_human_audit)
+
+    p = sub.add_parser("prompt-manifest", help="print SHA256 of every frozen prompt/schema")
+    p.set_defaults(func=cmd_prompt_manifest)
 
     p = sub.add_parser("verify-gpu", help="check CUDA and run DeBERTa / MiniCheck sanity tests")
     p.add_argument("--batch-size", type=int, default=4)
