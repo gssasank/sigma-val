@@ -270,3 +270,38 @@ def exact_mcnemar_test(b: int, c: int) -> float:
     if b + c == 0:
         return 1.0
     return float(binomtest(int(b), int(b + c), 0.5, alternative="two-sided").pvalue)
+
+
+def exact_sign_flip_test(differences: Sequence[float]) -> float:
+    """Exact two-sided paired sign-flip (randomization) test on integer paired differences.
+
+    The statistic is the sum of the paired differences. Under H0 (exchangeable arms within each
+    pair) every non-zero difference keeps or flips its sign with probability 1/2,
+    independently. The null distribution of the sum is enumerated exactly by integer
+    convolution, which is cheap for small counts such as per-call retry counts. Zero
+    differences carry no information and are dropped. The p-value is
+    ``P(|S| >= |S_obs|)``; it is 1.0 when every difference is zero.
+    """
+    mags: list[int] = []
+    observed = 0
+    for x in differences:
+        xi = int(x)
+        if xi != x:
+            raise ValueError("sign-flip test requires integer differences")
+        if xi:
+            mags.append(abs(xi))
+            observed += xi
+    if not mags:
+        return 1.0
+    total = sum(mags)
+    counts = [0] * (2 * total + 1)  # index = sum + total
+    counts[total] = 1
+    for m in mags:
+        nxt = [0] * len(counts)
+        for i, c in enumerate(counts):
+            if c:
+                nxt[i - m] += c
+                nxt[i + m] += c
+        counts = nxt
+    extreme = sum(c for i, c in enumerate(counts) if abs(i - total) >= abs(observed))
+    return min(1.0, extreme / 2 ** len(mags))

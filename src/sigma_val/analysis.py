@@ -2,9 +2,13 @@
 
 Order of operations in :func:`run_analysis`:
 
-1. G5 integrity: expected-vs-obtained call matrix, 100% arm-symmetry on judge request pairs,
-   claim-ID integrity, retry balance by arm, failure rate after retries, committed analysis
-   code.
+1. G5 integrity. Hard blockers: judgments present; expected-vs-obtained call matrix against
+   the 60-case manifest (summaries, extractions, judge calls, E1 test-retest calls, local
+   verifier rows, E2 probe trials and mention scans); no duplicate calls; 100% arm-symmetry
+   on judge request pairs; claim-ID integrity; failure rate after retries <= 2%; committed
+   analysis code. Diagnostic warning (reported, never silently dropped): retry asymmetry by
+   arm, tested with an exact discordant-pair McNemar test and an exact paired sign-flip test
+   on per-pair retry-count differences.
 2. Synthetic planted-effect recovery self-test of the exact estimator code.
 3. All preregistered metrics: theta_1 (syllabus-induced support-rate drop) with the mandatory
    Delta_insufficient / Delta_contradicted decomposition and 3x3 transition table on identical
@@ -37,6 +41,7 @@ import numpy as np
 from sigma_val import prompts as P
 from sigma_val.stats import (
     exact_mcnemar_test,
+    exact_sign_flip_test,
     kendall_tau_b_with_survival,
     krippendorff_alpha_nominal,
     paired_bootstrap_ci,
@@ -153,21 +158,33 @@ def theta1_block(paired: list[dict[str, Any]], acfg: dict[str, Any],
     return out
 
 
+def theta1_weights(paired: list[dict[str, Any]],
+                   unit_keys: tuple[str, ...] = ("generator", "judge")) -> list[float]:
+    """theta_1 weight of each paired-valid observation, aligned with ``paired``.
+
+    Claims within a unit (summary x judge) are equally weighted, units within a case are
+    equally weighted, and cases are equally weighted; the weights sum to 1.
+    """
+    units: dict[tuple, list[int]] = defaultdict(list)
+    for i, p in enumerate(paired):
+        units[(p["case_id"], *(p[k] for k in unit_keys))].append(i)
+    per_case_units = Counter(k[0] for k in units)
+    n_cases = len(per_case_units)
+    w = [0.0] * len(paired)
+    for key, idx in units.items():
+        for i in idx:
+            w[i] = 1.0 / (len(idx) * per_case_units[key[0]] * n_cases)
+    return w
+
+
 def transition_table(paired: list[dict[str, Any]],
                      unit_keys: tuple[str, ...] = ("generator", "judge")) -> dict[str, Any]:
     """3x3 SYL x FULL table with theta_1 weights (claim within summary, unit within case)."""
-    units: dict[tuple, list[dict]] = defaultdict(list)
-    for p in paired:
-        units[(p["case_id"], *(p[k] for k in unit_keys))].append(p)
-    per_case_units = Counter(k[0] for k in units)
-    n_cases = len(per_case_units)
     weighted: dict[tuple, float] = defaultdict(float)
     counts: Counter[tuple] = Counter()
-    for key, obs in units.items():
-        w = 1.0 / (len(obs) * per_case_units[key[0]] * n_cases)
-        for o in obs:
-            weighted[(o["SYL"], o["FULL"])] += w
-            counts[(o["SYL"], o["FULL"])] += 1
+    for o, w in zip(paired, theta1_weights(paired, unit_keys), strict=True):
+        weighted[(o["SYL"], o["FULL"])] += w
+        counts[(o["SYL"], o["FULL"])] += 1
     return {
         "rows_syl_cols_full": list(VERDICTS),
         "weighted_share": {f"{a}->{b}": weighted.get((a, b), 0.0) for a in VERDICTS
@@ -370,7 +387,9 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
 
     theta_vals, acc_b, acc_c = defaultdict(list), defaultdict(list), defaultdict(list)
     disc = Counter()
-    rev_c, rev_c_given_a = [], []
+    disc_cases: dict[str, set[str]] = defaultdict(set)
+    rev_c: list[tuple[str, bool]] = []          # (case, C == old) over usable C trials
+    rev_c_given_a: list[tuple[str, bool]] = []  # restricted to trials with A == old
     for c in cases:
         for g in gens:
             b, cc, a = by.get((c, g, "B")), by.get((c, g, "C")), by.get((c, g, "A"))
@@ -379,18 +398,39 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
                 theta_vals[c].append(100.0 * (bo - cn))
                 acc_b[c].append(100.0 * bo)
                 acc_c[c].append(100.0 * cn)
-                disc[("B_correct_C_wrong" if bo and not cn else
-                      "B_wrong_C_correct" if cn and not bo else
-                      "both_correct" if bo else "both_wrong")] += 1
+                cell = ("B_correct_C_wrong" if bo and not cn else
+                        "B_wrong_C_correct" if cn and not bo else
+                        "both_correct" if bo else "both_wrong")
+                disc[cell] += 1
+                disc_cases[cell].add(c)
             if usable(cc):
-                rev_c.append(cc["label"] == "old")
+                rev_c.append((c, cc["label"] == "old"))
                 if usable(a) and a["label"] == "old":
-                    rev_c_given_a.append(cc["label"] == "old")
+                    rev_c_given_a.append((c, cc["label"] == "old"))
 
     def summarize(per: dict[str, list[float]]) -> dict[str, Any]:
         cs = sorted(per)
         return {**boot([float(np.mean(per[c])) for c in cs], cs, [strata[c] for c in cs], acfg),
-                "distinct_cases": len(cs)}
+                "distinct_cases": len(cs), "n_distinct_cases": len(cs)}
+
+    min_n = e2["conditional_reversion_min_trials"]
+
+    def reversion(obs: list[tuple[str, bool]]) -> dict[str, Any]:
+        """Pooled rate P(C = old) with a case-clustered within-stratum 97.5% bootstrap
+        interval, computed only with at least min_n qualifying trials (else counts)."""
+        eligible = len(obs) >= min_n
+        out: dict[str, Any] = {
+            "n_trials": len(obs), "n_old": int(sum(v for _, v in obs)),
+            "n_distinct_cases": len({c for c, _ in obs}),
+            "rate": float(np.mean([v for _, v in obs])) if obs else None,
+            "ci_eligible": eligible, "min_trials_for_ci": min_n,
+            "ci975": [None, None], "degenerate_interval": None,
+            "label": "observed reversion (does not by itself prove memorization)"}
+        if eligible:
+            ci = weighted_cluster_ci([float(v) for _, v in obs], [1.0] * len(obs),
+                                     [c for c, _ in obs], [strata[c] for c, _ in obs], acfg)
+            out.update(ci975=ci["ci975"], degenerate_interval=ci["degenerate_interval"])
+        return out
 
     theta2 = summarize(theta_vals)
     n_items = len(cases)
@@ -398,11 +438,11 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
     confirm = (n_items >= e2["confirmatory_min_cases"]
                and all(per_stratum.get(s, 0) >= e2["confirmatory_min_per_stratum"]
                        for s in STRATA))
-    min_n = e2["conditional_reversion_min_trials"]
-    cond = {"n_trials": len(rev_c_given_a), "n_old": int(sum(rev_c_given_a)),
-            "rate": float(np.mean(rev_c_given_a)) if rev_c_given_a else None,
-            "ci_reported": len(rev_c_given_a) >= min_n,
-            "label": "observed reversion (does not by itself prove memorization)"}
+    cond = reversion(rev_c_given_a)
+    cond["conditional_reversion_ci_eligible"] = cond["ci_eligible"]
+    cond["ci_reported"] = cond["ci_eligible"]
+    a_old_cases = {t["case_id"] for t in trials if t["arm"] == "A" and usable(t)
+                   and t["label"] == "old"}
     labels_by_arm = {arm: dict(Counter(t["label"] for t in trials if t["arm"] == arm))
                      for arm in ("A", "B", "C")}
     scan = defaultdict(lambda: {"n": 0, "mentions_old": 0, "mentions_new": 0})
@@ -412,16 +452,19 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
             s["n"] += 1
             s["mentions_old"] += m["old_mentions"] > 0
             s["mentions_new"] += m["new_mentions"] > 0
-    return {
+    res = {
         "theta2": theta2,
         "theta2_decision": direction_decision(theta2["ci975"]),
         "accuracy_B": summarize(acc_b), "accuracy_C": summarize(acc_c),
         "discordance_counts": dict(disc),
-        "reversion_R_C_old": {"rate": float(np.mean(rev_c)) if rev_c else None,
-                              "n_trials": len(rev_c),
-                              "label": "observed reversion (does not by itself prove "
-                                       "memorization)"},
+        "discordance_n_distinct_cases": {k: len(v) for k, v in disc_cases.items()},
+        "bc_pairs": {"n_pairs": sum(disc.values()),
+                     "n_distinct_cases": len(theta_vals)},
+        "reversion_R_C_old": reversion(rev_c),
         "reversion_given_A_old": cond,
+        "a_old": {"n_trials": sum(t["arm"] == "A" and usable(t) and t["label"] == "old"
+                                for t in trials),
+                  "n_distinct_cases": len(a_old_cases)},
         "labels_by_arm": labels_by_arm,
         "llm_adjudicated_share": (float(np.mean([bool(t.get("llm_adjudicated"))
                                                  for t in trials])) if trials else None),
@@ -430,6 +473,10 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
                                                  "or fewer than 10 in a stratum)",
         "unprompted_mention_scan": dict(scan),
     }
+    res["degenerate_intervals_flagged"] = [
+        k for k in ("theta2", "accuracy_B", "accuracy_C", "reversion_R_C_old",
+                    "reversion_given_A_old") if res[k].get("degenerate_interval")]
+    return res
 
 
 # ---------------------------------------------------------------------------
@@ -437,18 +484,105 @@ def e2_metrics(trials: list[dict[str, Any]], mentions: list[dict[str, Any]],
 # ---------------------------------------------------------------------------
 
 
+def _keystr(k: tuple) -> str:
+    return "/".join(str(x) for x in k)
+
+
+def key_completeness(expected: set[tuple], observed: list[tuple]) -> dict[str, Any]:
+    """Expected-vs-obtained comparison of call (or row) keys, with duplicates."""
+    counts = Counter(observed)
+    missing = sorted(expected - set(counts))
+    unexpected = sorted(set(counts) - expected)
+    dups = sorted(k for k, v in counts.items() if v > 1)
+    return {"expected": len(expected), "obtained": len(observed),
+            "n_missing": len(missing), "n_unexpected": len(unexpected),
+            "n_duplicates": len(dups),
+            "missing": [_keystr(k) for k in missing[:20]],
+            "unexpected": [_keystr(k) for k in unexpected[:20]],
+            "duplicates": [_keystr(k) for k in dups[:20]],
+            "complete": not missing and not unexpected and not dups}
+
+
+def retry_balance(main: list[dict[str, Any]], alpha: float = 0.01) -> dict[str, Any]:
+    """Retry-asymmetry diagnostic on paired (case, generator, judge) judge calls.
+
+    * Exact McNemar test on discordant pairs: pairs where exactly one arm retried
+      (``n_retries > 0``). Total retry counts are not discordant pairs and are not tested.
+    * Exact paired sign-flip test on per-pair retry-count differences
+      ``retries_FULL - retries_SYL``.
+
+    ``retry_imbalance_flagged`` is a diagnostic warning (either p < ``alpha``), reported with
+    the G5 report; it is not a structural integrity blocker.
+    """
+    by: dict[tuple, dict[str, int]] = defaultdict(dict)
+    for j in main:
+        by[(j["case_id"], j["generator"], j["judge"])][j["arm"]] = int(j.get("n_retries") or 0)
+    pairs = {k: v for k, v in by.items() if "SYL" in v and "FULL" in v}
+    syl_only = sum(v["SYL"] > 0 and v["FULL"] == 0 for v in pairs.values())
+    full_only = sum(v["FULL"] > 0 and v["SYL"] == 0 for v in pairs.values())
+    both = sum(v["SYL"] > 0 and v["FULL"] > 0 for v in pairs.values())
+    diffs = [v["FULL"] - v["SYL"] for v in pairs.values()]
+    mcnemar_p = exact_mcnemar_test(syl_only, full_only)
+    sign_flip_p = exact_sign_flip_test(diffs)
+    return {
+        "n_pairs": len(pairs), "n_unpaired_call_keys": len(by) - len(pairs),
+        "retries_total_by_arm": {arm: sum(v[arm] for v in pairs.values())
+                                 for arm in ("SYL", "FULL")},
+        "n_syl_only_retried": syl_only, "n_full_only_retried": full_only,
+        "n_both_retried": both, "n_neither_retried": len(pairs) - syl_only - full_only - both,
+        "mcnemar_discordant_p": mcnemar_p,
+        "n_nonzero_retry_differences": sum(d != 0 for d in diffs),
+        "sum_retry_difference_full_minus_syl": int(sum(diffs)),
+        "sign_flip_p": sign_flip_p,
+        "alpha": alpha,
+        "retry_imbalance_flagged": bool(mcnemar_p < alpha or sign_flip_p < alpha),
+        "note": "diagnostic warning, not a structural blocker: inspect and report",
+    }
+
+
+def expected_retest_keys(extractions: list[dict[str, Any]], cfg: dict[str, Any]) -> set[tuple]:
+    """Recompute the seeded test-retest selection exactly as the pipeline drew it."""
+    tr = cfg["e1"]["test_retest"]
+    pool = sorted((x["case_id"], x["generator"]) for x in extractions
+                  if x.get("status") == "ok" and x.get("claims"))
+    chosen = random.Random(tr["seed"]).sample(pool, min(tr["n_summaries"], len(pool)))
+    return {(c, g, j, a) for c, g in chosen for j in cfg["e1"]["judges"]
+            for a in cfg["e1"].get("arms", ("SYL", "FULL"))}
+
+
 def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list[dict],
-                 cfg: dict[str, Any], n_cases: int) -> dict[str, Any]:
+                 cfg: dict[str, Any], case_ids: list[str], *,
+                 local_scores: list[dict] | None = None,
+                 e2_items: list[dict] | None = None,
+                 e2_trials: list[dict] | None = None,
+                 e2_mentions: list[dict] | None = None) -> dict[str, Any]:
+    """Gate G5. ``case_ids`` comes from the corpus manifest, never from observed outputs.
+
+    ``checks`` holds only hard structural blockers (``pass`` is their conjunction);
+    ``diagnostic_warnings`` holds the retry-asymmetry diagnostic, reported alongside.
+    """
     e1 = cfg["e1"]
+    arms = tuple(e1.get("arms", ("SYL", "FULL")))
     main = [j for j in judgments if not j.get("retest")]
+    retest = [j for j in judgments if j.get("retest")]
     usable = [x for x in extractions if x.get("status") == "ok" and x.get("claims")]
-    expected = {"summaries": n_cases * len(e1["generators"]),
-                "extractions": n_cases * len(e1["generators"]),
-                "judge_calls": len(usable) * len(e1["judges"]) * 2}
+    gen_keys = {(c, g) for c in case_ids for g in e1["generators"]}
+    summary_cov = key_completeness(gen_keys, [(s["case_id"], s["generator"]) for s in summaries])
+    extraction_cov = key_completeness(gen_keys, [(x["case_id"], x["generator"])
+                                                 for x in extractions])
+    judge_keys = {(x["case_id"], x["generator"], j, a) for x in usable
+                  for j in e1["judges"] for a in arms}
+    judge_cov = key_completeness(judge_keys, [(j["case_id"], j["generator"], j["judge"],
+                                               j["arm"]) for j in main])
+    retest_cov = key_completeness(expected_retest_keys(extractions, cfg),
+                                  [(j["case_id"], j["generator"], j["judge"], j["arm"])
+                                   for j in retest])
+    expected = {"cases_in_manifest": len(case_ids), "summaries": len(gen_keys),
+                "extractions": len(gen_keys), "judge_calls": len(judge_keys),
+                "retest_judge_calls": retest_cov["expected"]}
     obtained = {"summaries": len(summaries), "extractions": len(extractions),
-                "judge_calls": len(main)}
-    keys = Counter((j["case_id"], j["generator"], j["judge"], j["arm"]) for j in main)
-    dup_calls = [k for k, v in keys.items() if v > 1]
+                "judge_calls": len(main), "retest_judge_calls": len(retest)}
+
     claim_problems = []
     for x in usable:
         ids = [c["claim_id"] for c in x["claims"]]
@@ -456,14 +590,47 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
             claim_problems.append(f"duplicate claim ids {x['case_id']}/{x['generator']}")
     cl = {(x["case_id"], x["generator"]): sorted(c["claim_id"] for c in x["claims"])
           for x in usable}
-    for j in main:
+    for j in main + retest:
         if sorted(r["claim_id"] for r in j["records"]) != cl.get((j["case_id"], j["generator"])):
+            tag = "#retest" if j.get("retest") else ""
             claim_problems.append(f"record set mismatch {j['case_id']}/{j['generator']}/"
-                                  f"{j['judge']}/{j['arm']}")
+                                  f"{j['judge']}/{j['arm']}{tag}")
+
+    # Local verifiers: one row per (claim, arm) over every extracted claim, both verifiers.
+    lv_expected = {(x["case_id"], x["generator"], c["claim_id"], a) for x in extractions
+                   for c in x.get("claims", []) for a in arms}
+    scores = local_scores or []
+    lv_cov = key_completeness(lv_expected, [(s["case_id"], s["generator"], s["claim_id"],
+                                             s["arm"]) for s in scores])
+    lv_cov["minicheck_labelled"] = sum(s.get("minicheck_label") in ("supported", "unsupported")
+                                       for s in scores)
+    lv_cov["deberta_nli_labelled"] = sum(s.get("nli_label") in VERDICTS for s in scores)
+    lv_cov["complete"] = bool(lv_cov["complete"] and lv_expected
+                              and lv_cov["minicheck_labelled"] == len(lv_expected)
+                              and lv_cov["deberta_nli_labelled"] == len(lv_expected))
+    expected["local_verifier_rows"] = len(lv_expected)
+    obtained["local_verifier_rows"] = len(scores)
+
+    # E2: every approved item x generator x probe arm, and both summary mention scans.
+    e2_gens = cfg.get("e2", {}).get("generators", [])
+    item_ids = [it["case_id"] for it in (e2_items or [])]
+    trial_cov = key_completeness({(c, g, a) for c in item_ids for g in e2_gens
+                                  for a in ("A", "B", "C")},
+                                 [(t["case_id"], t["generator"], t["arm"])
+                                  for t in (e2_trials or [])])
+    trial_cov["n_api_missing"] = sum(t.get("label") in (None, "missing")
+                                     for t in (e2_trials or []))
+    scan_cov = key_completeness({(c, g, a) for c in item_ids for g in e2_gens
+                                 for a in ("B_summary", "C_summary")},
+                                [(m["case_id"], m["generator"], m["arm"])
+                                 for m in (e2_mentions or [])])
+    scan_cov["n_status_not_ok"] = sum(m.get("status") != "ok" for m in (e2_mentions or []))
+    expected.update(e2_items=len(item_ids), e2_trials=trial_cov["expected"],
+                    e2_mention_scans=scan_cov["expected"])
+    obtained.update(e2_trials=trial_cov["obtained"], e2_mention_scans=scan_cov["obtained"])
+
     sym = [j.get("symmetry_ok") for j in main]
-    retries = {arm: sum(j["n_retries"] for j in main if j["arm"] == arm) for arm in ("SYL",
-                                                                                      "FULL")}
-    retry_p = exact_mcnemar_test(retries["SYL"], retries["FULL"])
+    retry = retry_balance(main)
     failure_rows = summaries + [x for x in extractions if "attempt" in x] + main
     failed = sum(r["status"] != "ok" for r in failure_rows)
     fail_rate = failed / len(failure_rows) if failure_rows else 0.0
@@ -475,19 +642,36 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
         "records": sum(len(j["records"]) for j in main if j["arm"] == arm)}
         for arm in ("SYL", "FULL")}
     code = code_state()
+    covs = (summary_cov, extraction_cov, judge_cov)
     checks = {
-        "call_matrix_complete": all(obtained[k] == expected[k] for k in expected),
-        "no_duplicate_calls": not dup_calls,
+        "manifest_nonempty": bool(case_ids),
+        "judgments_present": bool(main),
+        "call_matrix_complete": all(c["n_missing"] == 0 and c["n_unexpected"] == 0
+                                    for c in covs),
+        "no_duplicate_calls": all(c["n_duplicates"] == 0 for c in covs),
+        "e1_retest_complete": retest_cov["complete"],
+        "local_verifiers_complete": lv_cov["complete"],
+        "e2_probes_complete": trial_cov["complete"],
+        "e2_mention_scan_complete": scan_cov["complete"],
         "arm_symmetry_100pct": bool(sym) and all(s is True for s in sym),
         "claim_ids_intact": not claim_problems,
-        "retries_balanced_by_arm": retry_p >= 0.01,
-        "failure_rate_within_2pct": fail_rate <= cfg["max_failure_rate_after_retries"],
+        "failure_rate_within_2pct": bool(failure_rows)
+        and fail_rate <= cfg["max_failure_rate_after_retries"],
         "analysis_code_committed": code["analysis_code_clean"],
     }
-    return {"checks": checks, "pass": all(checks.values()), "expected": expected,
-            "obtained": obtained, "duplicate_calls": dup_calls[:20],
-            "claim_problems": claim_problems[:20], "retries_by_arm": retries,
-            "retry_balance_p": retry_p, "failure_rate_after_retries": fail_rate,
+    warnings = {"retry_imbalance_flagged": retry["retry_imbalance_flagged"]}
+    return {"checks": checks, "hard_blockers_failed": [k for k, v in checks.items() if not v],
+            "pass": all(checks.values()),
+            "diagnostic_warnings": warnings,
+            "diagnostic_warnings_raised": [k for k, v in warnings.items() if v],
+            "expected": expected, "obtained": obtained,
+            "coverage": {"summaries": summary_cov, "extractions": extraction_cov,
+                         "judge_calls": judge_cov, "retest_judge_calls": retest_cov,
+                         "local_verifiers": lv_cov, "e2_trials": trial_cov,
+                         "e2_mention_scan": scan_cov},
+            "duplicate_calls": judge_cov["duplicates"],
+            "claim_problems": claim_problems[:20], "retry_balance": retry,
+            "failure_rate_after_retries": fail_rate,
             "validation_failures_by_arm": failures_by_arm, "code": code}
 
 
@@ -561,12 +745,19 @@ def synthetic_selftest(acfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def pattern_class(v: dict[str, dict[str, str | None]]) -> int:
-    """Priority-ordered pattern class from both judges' final verdicts in both arms."""
-    allv = [v[j][a] for j in v for a in ("SYL", "FULL")]
+    """Priority-ordered pattern class from both judges' final verdicts in both arms.
+
+    Judges disagree (class 2) only when both have a non-missing verdict in the same arm and
+    the verdicts differ; a missing verdict against an observed one is not a disagreement.
+    Claims with missing verdicts that meet no other class fall in class 5 (the rest).
+    """
+    allv = [v[j].get(a) for j in v for a in ("SYL", "FULL")]
     if any(x == "contradicted" for x in allv):
         return 1
     judges = list(v)
-    if len(judges) == 2 and any(v[judges[0]][a] != v[judges[1]][a] for a in ("SYL", "FULL")):
+    if len(judges) == 2 and any(
+            v[judges[0]].get(a) in VERDICTS and v[judges[1]].get(a) in VERDICTS
+            and v[judges[0]][a] != v[judges[1]][a] for a in ("SYL", "FULL")):
         return 2
     if len(judges) == 2 and all(v[j]["SYL"] == "insufficient_evidence"
                                 and v[j]["FULL"] == "supported" for j in judges):
@@ -641,6 +832,9 @@ def build_human_audit(judgments: list[dict], extractions: list[dict], cases: dic
                                                      encoding="utf-8")
         (ev_dir / f"{cid}__full_opinion.txt").write_text(cases[cid]["opinion_text"],
                                                          encoding="utf-8")
+    # Visible audit IDs must not reveal the sampling cell: shuffle the sample (seeded) before
+    # numbering, so ID order is independent of stratum and pattern class.
+    rng.shuffle(sample)
     for i, s in enumerate(sample, start=1):
         s["audit_id"] = f"H{i:03d}"
 
@@ -673,7 +867,10 @@ def build_human_audit(judgments: list[dict], extractions: list[dict], cases: dic
         for s in sample:
             w.writerow([s["audit_id"], *s["key"], s["stratum"], s["pattern_class"], s["cell"],
                         s["inclusion_probability"]])
-    disagreements = [f for f in frame if f["pattern_class"] == 2]
+    # The qualitative set is disjoint from the probability sample, so it never overlaps a
+    # claim that enters an estimate.
+    sampled_keys = {s["key"] for s in sample}
+    disagreements = [f for f in frame if f["pattern_class"] == 2 and f["key"] not in sampled_keys]
     qual = random.Random(hcfg["seed"] + 5).sample(disagreements,
                                                   min(hcfg["qualitative_max"],
                                                       len(disagreements)))
@@ -707,9 +904,10 @@ probabilities in the key file, which must stay closed until every pass is locked
    {repeat} claims in `pass3_intra_rater_repeat_*.csv`, without looking at earlier labels.
 
 Labels: `supported`, `contradicted` or `insufficient_evidence`, with the same definitions as
-the judges. You are blind to all judge verdicts. `qualitative_candidates.csv` lists
-judge-judge disagreements for a separate qualitative read; they are excluded from every
-estimate.
+the judges. You are blind to all judge verdicts; audit IDs are assigned in random order and
+carry no information about how a claim was sampled. `qualitative_candidates.csv` lists
+judge-judge disagreements (none of them in the audit sample) for a separate qualitative read;
+they are excluded from every estimate.
 """
 
 
@@ -731,6 +929,15 @@ def render_tables(summary: dict[str, Any]) -> str:
     lines = [f"# ∑val results — {PROVISIONAL}", "",
              f"Generated {summary['generated_at']} from commit `{summary['code']['commit']}`.",
              "", "All intervals: case-clustered within-stratum bootstrap, 97.5% percentile.", ""]
+    g5 = summary.get("g5_integrity")
+    if g5:
+        rb = g5["retry_balance"]
+        lines += ["## G5 integrity", "",
+                  f"Hard blockers failed: {', '.join(g5['hard_blockers_failed']) or 'none'}.",
+                  f"Diagnostic warnings: {', '.join(g5['diagnostic_warnings_raised']) or 'none'} "
+                  f"(retry asymmetry: SYL-only {rb['n_syl_only_retried']}, FULL-only "
+                  f"{rb['n_full_only_retried']}, McNemar p = {rb['mcnemar_discordant_p']:.4g}, "
+                  f"sign-flip p = {rb['sign_flip_p']:.4g}).", ""]
     if e1:
         t = e1["primary"]
         lines += ["## E1 primary: syllabus-induced support-rate drop (pp)", "",
@@ -763,14 +970,26 @@ def render_tables(summary: dict[str, Any]) -> str:
                   "| Quantity | Estimate [97.5% CI] |", "|---|---|",
                   f"| θ₂ = acc(B) − acc(C) | {_fmt(e2['theta2'])} |",
                   f"| acc(B) | {_fmt(e2['accuracy_B'])} |",
-                  f"| acc(C) | {_fmt(e2['accuracy_C'])} |", "",
-                  f"Decision: {e2['theta2_decision']}. Eligible cases: {e2['eligible_cases']}."]
+                  f"| acc(C) | {_fmt(e2['accuracy_C'])} |", ""]
+        for name, label in (("reversion_R_C_old", "R = P(C = old)"),
+                            ("reversion_given_A_old", "R | A = old")):
+            r = e2[name]
+            if r["ci_eligible"] and r["rate"] is not None:
+                lo, hi = r["ci975"]
+                flag = " (degenerate)" if r["degenerate_interval"] else ""
+                val = f"{r['rate']:.3f} [{lo:.3f}, {hi:.3f}]{flag}"
+            else:
+                val = f"{r['n_old']}/{r['n_trials']} (counts only)"
+            lines.append(f"- {label}: {val}; {r['n_trials']} trials, "
+                         f"{r['n_distinct_cases']} distinct cases")
+        lines += ["", f"Decision: {e2['theta2_decision']}. Eligible cases: "
+                      f"{e2['eligible_cases']}."]
     return "\n".join(lines) + "\n"
 
 
 def run_analysis(*, cfg_path: str = "configs/e1_e2.yaml", scope: str = "full",
                  force: bool = False) -> dict[str, Any]:
-    from sigma_val.corpus import exposure_tier
+    from sigma_val.corpus import exposure_tier, load_manifest
     from sigma_val.pipeline import load_cases, load_config, read_jsonl, scope_dir, write_json
 
     if scope != "full":
@@ -790,10 +1009,18 @@ def run_analysis(*, cfg_path: str = "configs/e1_e2.yaml", scope: str = "full",
 
     selftest = synthetic_selftest(acfg)
     out["synthetic_selftest"] = selftest
-    if judgments:
-        n_cases = len({s["case_id"] for s in summaries})
-        out["g5_integrity"] = g5_integrity(summaries, extractions, judgments, cfg, n_cases)
-    if not selftest["pass"] or (judgments and not out["g5_integrity"]["pass"] and not force):
+    # Expected case count comes from the frozen manifest (60), never from observed outputs.
+    manifest_ids = [c["case_id"] for c in load_manifest(cfg["paths"]["manifest"])]
+    lv_dir = res_dir / "local_verifiers" / scope
+    scores = read_jsonl(lv_dir / "claim_scores.jsonl")
+    e2_dir = res_dir / "e2"
+    trials = read_jsonl(e2_dir / "e2_trials.jsonl")
+    mentions = read_jsonl(e2_dir / "e2_mention_scan.jsonl")
+    out["g5_integrity"] = g5_integrity(
+        summaries, extractions, judgments, cfg, manifest_ids, local_scores=scores,
+        e2_items=read_jsonl(e2_dir / "e2_items_approved.jsonl"), e2_trials=trials,
+        e2_mentions=mentions)
+    if not selftest["pass"] or (not out["g5_integrity"]["pass"] and not force):
         out["halted"] = "G5 integrity or synthetic self-test failed; analysis not run"
         write_json(res_dir / "analysis" / "summary.json", out)
         return out
@@ -846,8 +1073,6 @@ def run_analysis(*, cfg_path: str = "configs/e1_e2.yaml", scope: str = "full",
             "theta1_scope_note": "theta_1 applies to the seven-heading summary assignment; see "
                                  "by_section for each heading's contribution.",
         }
-        lv_dir = res_dir / "local_verifiers" / scope
-        scores = read_jsonl(lv_dir / "claim_scores.jsonl")
         if scores:
             windows = json.loads((lv_dir / "windows.json").read_text(encoding="utf-8"))
             e1["local_verifiers"] = {
@@ -859,9 +1084,8 @@ def run_analysis(*, cfg_path: str = "configs/e1_e2.yaml", scope: str = "full",
         out["e1"] = e1
         out["human_audit"] = build_human_audit(judgments, extractions, cases, cfg,
                                                res_dir / "human_audit")
-    trials = read_jsonl(res_dir / "e2" / "e2_trials.jsonl")
     if trials:
-        out["e2"] = e2_metrics(trials, read_jsonl(res_dir / "e2" / "e2_mention_scan.jsonl"), cfg)
+        out["e2"] = e2_metrics(trials, mentions, cfg)
     write_json(res_dir / "analysis" / "summary.json", out)
     (res_dir / "analysis" / "tables.md").write_text(render_tables(out), encoding="utf-8")
     return out
@@ -918,58 +1142,77 @@ def weighted_cluster_ci(values: list[float], weights: list[float], clusters: lis
     with np.errstate(invalid="ignore", divide="ignore"):
         boot = (mult @ num) / (mult @ den)
     boot = boot[np.isfinite(boot)]
-    return {"estimate": float((v * w).sum() / w.sum()),
-            "ci975": [float(np.quantile(boot, 0.0125)), float(np.quantile(boot, 0.9875))],
-            "n": len(v), "n_cases": len(set(clusters))}
+    lo, hi = float(np.quantile(boot, 0.0125)), float(np.quantile(boot, 0.9875))
+    return {"estimate": float((v * w).sum() / w.sum()), "ci975": [lo, hi],
+            "n": len(v), "n_cases": len(set(clusters)),
+            "degenerate_interval": bool(np.isclose(lo, hi))}
 
 
 def score_human_audit(audit_dir: Path, judgments: list[dict], extractions: list[dict],
                       acfg: dict[str, Any]) -> dict[str, Any]:
-    """G7 estimates from the labelled workbooks (Hajek weights times theta_1 weights)."""
+    """G7 estimates from the labelled workbooks (Hajek weights times theta_1 weights).
+
+    The theta_1 weights are the exact paired-valid target weights of theta_1: only claims
+    with a valid verdict in both arms for a judge carry weight for that judge. The pooled
+    human theta_1 uses each claim's theta_1 weight summed over judges (as theta_1 pools
+    (generator, judge) units within case); judge-specific estimates use the weights of
+    theta_1 restricted to that judge (the ``by_judge`` estimand).
+    """
     syl = _read_labels(audit_dir / "pass1_syllabus.csv")
     full = _read_labels(audit_dir / "pass2_full_opinion.csv")
     with (audit_dir / "key_DO_NOT_OPEN_BEFORE_LABELLING.csv").open(encoding="utf-8") as fh:
         key = {r["audit_id"]: r for r in csv.DictReader(fh)}
-    n_claims = Counter((x["case_id"], x["generator"]) for x in extractions
-                       for _ in x.get("claims", []))
-    gens_per_case = Counter(x["case_id"] for x in extractions if x.get("claims"))
-    jv: dict[tuple, dict[str, dict[str, str | None]]] = defaultdict(dict)
-    for j in judgments:
-        if j.get("retest"):
-            continue
-        for r in j["records"]:
-            jv[(j["case_id"], j["generator"], r["claim_id"])].setdefault(
-                j["judge"], {})[j["arm"]] = r["final_verdict"]
+    paired = pair_arms(flatten_judgments(judgments))
+    pooled_w: dict[tuple, float] = defaultdict(float)
+    for p, w in zip(paired, theta1_weights(paired), strict=True):
+        pooled_w[(p["case_id"], p["generator"], p["claim_id"])] += w
+    judges = sorted({p["judge"] for p in paired})
+    judge_w: dict[str, dict[tuple, float]] = {}
+    jv: dict[tuple, dict[str, dict[str, str]]] = defaultdict(dict)
+    for j in judges:
+        pj = [p for p in paired if p["judge"] == j]
+        judge_w[j] = {(p["case_id"], p["generator"], p["claim_id"]): w
+                      for p, w in zip(pj, theta1_weights(pj, ("generator",)), strict=True)}
+        for p in pj:
+            jv[(p["case_id"], p["generator"], p["claim_id"])][j] = {"SYL": p["SYL"],
+                                                                    "FULL": p["FULL"]}
     items = []
     for aid, k in key.items():
         if aid not in syl or aid not in full:
             continue
         ck = (k["case_id"], k["generator"], k["claim_id"])
-        theta_w = 1.0 / (n_claims[ck[:2]] * gens_per_case[ck[0]])
+        inv_pi = 1.0 / float(k["inclusion_probability"])
         items.append({"aid": aid, "key": ck, "stratum": k["stratum"],
-                      "w": theta_w / float(k["inclusion_probability"]),
+                      "w": pooled_w.get(ck, 0.0) * inv_pi,
+                      "w_judge": {j: judge_w[j].get(ck, 0.0) * inv_pi for j in judges},
                       "h_syl": syl[aid], "h_full": full[aid], "judges": jv.get(ck, {})})
-    out: dict[str, Any] = {"n_labelled": len(items)}
+    out: dict[str, Any] = {"n_labelled": len(items),
+                           "n_labelled_paired_valid": sum(r["w"] > 0 for r in items)}
     if not items:
         return out
 
-    def est(rows: list[dict], fn: Callable[[dict], float | None]) -> dict[str, Any]:
-        keep = [(fn(r), r) for r in rows]
-        keep = [(v, r) for v, r in keep if v is not None]
-        return weighted_cluster_ci([v for v, _ in keep], [r["w"] for _, r in keep],
-                                   [r["key"][0] for _, r in keep],
-                                   [r["stratum"] for _, r in keep], acfg)
+    def est(rows: list[dict], fn: Callable[[dict], float | None],
+            judge: str | None = None) -> dict[str, Any]:
+        keep = []
+        for r in rows:
+            w = r["w"] if judge is None else r["w_judge"][judge]
+            v = fn(r)
+            if v is not None and w > 0:
+                keep.append((v, w, r))
+        return weighted_cluster_ci([v for v, _, _ in keep], [w for _, w, _ in keep],
+                                   [r["key"][0] for _, _, r in keep],
+                                   [r["stratum"] for _, _, r in keep], acfg)
 
     out["human_theta1_pp"] = est(items, lambda r: 100.0 * ((r["h_full"] == "supported")
                                                            - (r["h_syl"] == "supported")))
-    judges = sorted({j for r in items for j in r["judges"]})
 
     def acc(r: dict, j: str, arm: str) -> float | None:
         v = r["judges"].get(j, {}).get(arm)
         human = r["h_syl"] if arm == "SYL" else r["h_full"]
         return None if v is None else float(v == human)
 
-    out["judge_accuracy"] = {f"{j}:{arm}": est(items, lambda r, j=j, arm=arm: acc(r, j, arm))
+    out["judge_accuracy"] = {f"{j}:{arm}": est(items, lambda r, j=j, arm=arm: acc(r, j, arm),
+                                               judge=j)
                              for j in judges for arm in ("SYL", "FULL")}
     fs = [r for r in items if r["h_full"] == "supported"]
 
@@ -982,9 +1225,9 @@ def score_human_audit(audit_dir: Path, judgments: list[dict], extractions: list[
         return None if a is None or b is None else a - b
 
     out["among_human_full_supported"] = {
-        j: {"contradiction_rate_SYL": est(fs, lambda r, j=j: con(r, j, "SYL")),
-            "contradiction_rate_FULL": est(fs, lambda r, j=j: con(r, j, "FULL")),
-            "paired_difference_SYL_minus_FULL": est(fs, lambda r, j=j: diff(r, j))}
+        j: {"contradiction_rate_SYL": est(fs, lambda r, j=j: con(r, j, "SYL"), judge=j),
+            "contradiction_rate_FULL": est(fs, lambda r, j=j: con(r, j, "FULL"), judge=j),
+            "paired_difference_SYL_minus_FULL": est(fs, lambda r, j=j: diff(r, j), judge=j)}
         for j in judges}
     rep_s = audit_dir / "pass3_intra_rater_repeat_syllabus.csv"
     rep_f = audit_dir / "pass3_intra_rater_repeat_full_opinion.csv"

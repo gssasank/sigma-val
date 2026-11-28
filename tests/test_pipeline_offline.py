@@ -191,6 +191,9 @@ def test_full_pipeline_offline(tmp_path):
     assert out["synthetic_selftest"]["pass"]
     g5 = out["g5_integrity"]["checks"]
     assert g5["call_matrix_complete"] and g5["arm_symmetry_100pct"] and g5["claim_ids_intact"]
+    assert g5["judgments_present"] and g5["e1_retest_complete"]
+    assert out["g5_integrity"]["expected"]["cases_in_manifest"] == 6  # from the manifest
+    assert "retry_balance" in out["g5_integrity"]
     # c01 is insufficient under SYL and supported under FULL; c02 supported in both: 50 pp.
     assert abs(out["e1"]["primary"]["theta1"]["estimate"] - 50.0) < 1e-9
     assert abs(out["e1"]["primary"]["delta_insufficient"]["estimate"] - 50.0) < 1e-9
