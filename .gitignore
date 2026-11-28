@@ -22,3 +22,9 @@ results/human_audit/evidence/
 
 # Logs
 *.log
+
+# Large result files are committed gzipped (*.jsonl.gz); readers fall back to the archive
+results/e1/full/judgments.jsonl
+results/local_verifiers/full/claim_scores.jsonl
+
+results/human_audit/key_DO_NOT_OPEN_BEFORE_LABELLING.csv

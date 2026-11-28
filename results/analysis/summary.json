@@ -1,0 +1,931 @@
+{
+ "banner": "PROVISIONAL — human audit pending",
+ "generated_at": "2026-11-28T12:10:17+00:00",
+ "code": {
+  "commit": "b84ead3ceb106df6596b2f534f77bd4935d87439",
+  "analysis_code_clean": true
+ },
+ "scope": "full",
+ "synthetic_selftest": {
+  "planted_pp": 12.0,
+  "estimate": 11.708333333333334,
+  "ci975": [
+   11.03125,
+   12.354296875
+  ],
+  "null_estimate": 0.0,
+  "null_ci975": [
+   0.0,
+   0.0
+  ],
+  "checks": {
+   "planted_effect_recovered": true,
+   "planted_effect_in_ci": true,
+   "planted_effect_ci_excludes_0": true,
+   "decomposition_exact": true,
+   "null_ci_includes_0": true
+  },
+  "pass": true
+ },
+ "g5_integrity": {
+  "checks": {
+   "manifest_nonempty": true,
+   "judgments_present": true,
+   "call_matrix_complete": true,
+   "no_duplicate_calls": true,
+   "e1_retest_complete": true,
+   "local_verifiers_complete": true,
+   "e2_probes_complete": true,
+   "e2_mention_scan_complete": true,
+   "arm_symmetry_100pct": true,
+   "claim_ids_intact": true,
+   "failure_rate_within_2pct": true,
+   "analysis_code_committed": true
+  },
+  "hard_blockers_failed": [],
+  "pass": true,
+  "diagnostic_warnings": {
+   "retry_imbalance_flagged": true
+  },
+  "diagnostic_warnings_raised": [
+   "retry_imbalance_flagged"
+  ],
+  "expected": {
+   "cases_in_manifest": 60,
+   "summaries": 240,
+   "extractions": 240,
+   "judge_calls": 960,
+   "retest_judge_calls": 96,
+   "local_verifier_rows": 21494,
+   "e2_items": 7,
+   "e2_trials": 84,
+   "e2_mention_scans": 56
+  },
+  "obtained": {
+   "summaries": 240,
+   "extractions": 240,
+   "judge_calls": 960,
+   "retest_judge_calls": 96,
+   "local_verifier_rows": 21494,
+   "e2_trials": 84,
+   "e2_mention_scans": 56
+  },
+  "coverage": {
+   "summaries": {
+    "expected": 240,
+    "obtained": 240,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true
+   },
+   "extractions": {
+    "expected": 240,
+    "obtained": 240,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true
+   },
+   "judge_calls": {
+    "expected": 960,
+    "obtained": 960,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true
+   },
+   "retest_judge_calls": {
+    "expected": 96,
+    "obtained": 96,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true
+   },
+   "local_verifiers": {
+    "expected": 21494,
+    "obtained": 21494,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true,
+    "minicheck_labelled": 21494,
+    "deberta_nli_labelled": 21494
+   },
+   "e2_trials": {
+    "expected": 84,
+    "obtained": 84,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true,
+    "n_api_missing": 0
+   },
+   "e2_mention_scan": {
+    "expected": 56,
+    "obtained": 56,
+    "n_missing": 0,
+    "n_unexpected": 0,
+    "n_duplicates": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "complete": true,
+    "n_status_not_ok": 0
+   }
+  },
+  "duplicate_calls": [],
+  "claim_problems": [],
+  "retry_balance": {
+   "n_pairs": 480,
+   "n_unpaired_call_keys": 0,
+   "retries_total_by_arm": {
+    "SYL": 31,
+    "FULL": 65
+   },
+   "n_syl_only_retried": 24,
+   "n_full_only_retried": 46,
+   "n_both_retried": 2,
+   "n_neither_retried": 408,
+   "mcnemar_discordant_p": 0.011526409654363478,
+   "n_nonzero_retry_differences": 70,
+   "sum_retry_difference_full_minus_syl": 34,
+   "sign_flip_p": 0.004229390954715184,
+   "alpha": 0.01,
+   "retry_imbalance_flagged": true,
+   "note": "diagnostic warning, not a structural blocker: inspect and report"
+  },
+  "failure_rate_after_retries": 0.009027777777777777,
+  "validation_failures_by_arm": {
+   "SYL": {
+    "validation_failed": 2,
+    "missing": 43,
+    "records": 21494
+   },
+   "FULL": {
+    "validation_failed": 17,
+    "missing": 0,
+    "records": 21494
+   }
+  },
+  "code": {
+   "commit": "b84ead3ceb106df6596b2f534f77bd4935d87439",
+   "analysis_code_clean": true
+  }
+ },
+ "e1": {
+  "primary": {
+   "theta1": {
+    "estimate": 36.343746615658425,
+    "ci975": [
+     34.02426073312798,
+     38.56213668047577
+    ],
+    "se": 1.0195915320747282,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "delta_insufficient": {
+    "estimate": 35.89342678680921,
+    "ci975": [
+     33.590109491945434,
+     38.118608088079256
+    ],
+    "se": 1.0158762262139325,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "delta_contradicted": {
+    "estimate": 0.4503198288492237,
+    "ci975": [
+     0.2399660953056156,
+     0.6680318697271768
+    ],
+    "se": 0.0954848511300383,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "decomposition_residual_pp": -6.5503158452884236e-15,
+   "n_paired_observations": 21432
+  },
+  "decision": {
+   "direction": "supports the predicted direction (theta_1 > 0)",
+   "magnitude": "entirely above +10 pp"
+  },
+  "transition_table": {
+   "rows_syl_cols_full": [
+    "supported",
+    "insufficient_evidence",
+    "contradicted"
+   ],
+   "weighted_share": {
+    "supported->supported": 0.5877458892298889,
+    "supported->insufficient_evidence": 0.010697611518062453,
+    "supported->contradicted": 0.0006188434768225382,
+    "insufficient_evidence->supported": 0.3699142325929396,
+    "insufficient_evidence->insufficient_evidence": 0.01796800169353643,
+    "insufficient_evidence->contradicted": 0.0028417146856351294,
+    "contradicted->supported": 0.004839688558548574,
+    "contradicted->insufficient_evidence": 0.0031240678924013272,
+    "contradicted->contradicted": 0.002249950352184742
+   },
+   "counts": {
+    "supported->supported": 12567,
+    "supported->insufficient_evidence": 218,
+    "supported->contradicted": 12,
+    "insufficient_evidence->supported": 8049,
+    "insufficient_evidence->insufficient_evidence": 303,
+    "insufficient_evidence->contradicted": 60,
+    "contradicted->supported": 106,
+    "contradicted->insufficient_evidence": 69,
+    "contradicted->contradicted": 48
+   },
+   "judge_transition_rate_syl_contradicted_full_supported": 0.004839688558548574
+  },
+  "by_section": {
+   "Case": {
+    "estimate": 0.32345718576073307,
+    "ci975": [
+     0.09974234920698771,
+     0.557649066674699
+    ],
+    "se": 0.1005484482066577,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 1416
+   },
+   "Factual Background": {
+    "estimate": 10.315062890497144,
+    "ci975": [
+     9.068568220119289,
+     11.594502806404607
+    ],
+    "se": 0.565773334354171,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 4326
+   },
+   "Holding and Disposition": {
+    "estimate": 0.9263712672331308,
+    "ci975": [
+     0.6387637617740791,
+     1.2327980158609892
+    ],
+    "se": 0.1331859594198102,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 1964
+   },
+   "Procedural History": {
+    "estimate": 6.454680340126268,
+    "ci975": [
+     5.471528787841615,
+     7.507228295482929
+    ],
+    "se": 0.4572707002536784,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 3602
+   },
+   "Question Presented": {
+    "estimate": 1.1670435523223521,
+    "ci975": [
+     0.909844992988768,
+     1.4439774594601706
+    ],
+    "se": 0.11963138685672335,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 662
+   },
+   "Reasoning of the Court": {
+    "estimate": 7.059829348715014,
+    "ci975": [
+     6.000928192215542,
+     8.191003107715682
+    ],
+    "se": 0.4873779692148581,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 5682
+   },
+   "Separate Opinions": {
+    "estimate": 10.097302031003798,
+    "ci975": [
+     8.258472037401173,
+     11.862826192400709
+    ],
+    "se": 0.8063591412800243,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 3746
+   },
+   "unmapped": {
+    "estimate": 0.0,
+    "ci975": [
+     0.0,
+     0.0
+    ],
+    "se": 0.0,
+    "n_cases": 60,
+    "degenerate_interval": true,
+    "n_observations": 34
+   }
+  },
+  "by_attribution": {
+   "case_fact": {
+    "estimate": 9.928849136862105,
+    "ci975": [
+     8.741924031429386,
+     11.12861257984939
+    ],
+    "se": 0.5318318712036486,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 4248
+   },
+   "concurrence": {
+    "estimate": 6.151506886030908,
+    "ci975": [
+     4.503992418733419,
+     7.897655652119476
+    ],
+    "se": 0.7632838658016885,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 2086
+   },
+   "dissent": {
+    "estimate": 4.352242611348763,
+    "ci975": [
+     3.009026629207508,
+     5.686133973933145
+    ],
+    "se": 0.6032256092864342,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 1521
+   },
+   "majority_holding": {
+    "estimate": 0.9518939134503754,
+    "ci975": [
+     0.6696092941557606,
+     1.2622410178584187
+    ],
+    "se": 0.1338398242622945,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 1936
+   },
+   "majority_reasoning": {
+    "estimate": 7.182183104997583,
+    "ci975": [
+     6.118018828554831,
+     8.301519454737555
+    ],
+    "se": 0.48388821973987717,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 5654
+   },
+   "other": {
+    "estimate": 0.8459152680491203,
+    "ci975": [
+     0.5650383019053294,
+     1.1432374539054382
+    ],
+    "se": 0.13035764746972975,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 2101
+   },
+   "procedural_history": {
+    "estimate": 6.931155694919584,
+    "ci975": [
+     5.901397803460997,
+     8.031100992674764
+    ],
+    "se": 0.47824537836295555,
+    "n_cases": 60,
+    "degenerate_interval": false,
+    "n_observations": 3886
+   }
+  },
+  "by_stratum": {
+   "famous_pre": {
+    "estimate": 39.12397574510039,
+    "ci975": [
+     35.4048653036126,
+     42.680021350643536
+    ],
+    "se": 1.5977015145337425,
+    "n_cases": 20,
+    "degenerate_interval": false
+   },
+   "obscure_pre": {
+    "estimate": 38.788256502270315,
+    "ci975": [
+     34.992322363357076,
+     42.63518899876882
+    ],
+    "se": 1.7038447049642695,
+    "n_cases": 20,
+    "degenerate_interval": false
+   },
+   "recent": {
+    "estimate": 31.1190075996046,
+    "ci975": [
+     26.69654828484589,
+     35.506815440885305
+    ],
+    "se": 1.9765594674583677,
+    "n_cases": 20,
+    "degenerate_interval": false
+   }
+  },
+  "by_generator": {
+   "haiku45": {
+    "estimate": 35.49617286125963,
+    "ci975": [
+     32.78304260566362,
+     38.196689726337276
+    ],
+    "se": 1.214881375942619,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "mini54": {
+    "estimate": 29.79615656149496,
+    "ci975": [
+     26.818887289393782,
+     32.6839963017077
+    ],
+    "se": 1.3136223485786906,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "opus55": {
+    "estimate": 43.609993285560634,
+    "ci975": [
+     41.023783021331376,
+     46.16698934050978
+    ],
+    "se": 1.1433386483009302,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "sol62": {
+    "estimate": 36.41081113689454,
+    "ci975": [
+     33.44496326439351,
+     39.2059253556194
+    ],
+    "se": 1.2672778608685589,
+    "n_cases": 60,
+    "degenerate_interval": false
+   }
+  },
+  "by_judge": {
+   "gpt55": {
+    "estimate": 36.89528436601062,
+    "ci975": [
+     34.56383020559446,
+     39.146210949091746
+    ],
+    "se": 1.0349766275060155,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "sonnet55": {
+    "estimate": 35.78750788250595,
+    "ci975": [
+     33.43749187465043,
+     38.03641289253522
+    ],
+    "se": 1.0263922016394427,
+    "n_cases": 60,
+    "degenerate_interval": false
+   }
+  },
+  "by_exposure_tier": {
+   "possibly_seen": {
+    "estimate": 37.58424401219276,
+    "ci975": [
+     35.232800695022206,
+     39.82853735192845
+    ],
+    "se": 1.0405527737521272,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "provably_unseen": {
+    "estimate": 27.397515410001642,
+    "ci975": [
+     22.54993438697779,
+     32.36524501391796
+    ],
+    "se": 2.213775025645193,
+    "n_cases": 20,
+    "degenerate_interval": false
+   }
+  },
+  "judge_agreement_alpha": {
+   "SYL": 0.890068614823553,
+   "FULL": 0.6951572141674822
+  },
+  "test_retest": {
+   "alpha": 0.9504161602699364,
+   "n_units": 4250,
+   "raw_agreement": 0.9830588235294118
+  },
+  "ranking_survival": {
+   "tau_b": -0.3333333333333334,
+   "p_value": 0.75,
+   "means_x": {
+    "opus55": 0.5444675933856489,
+    "haiku45": 0.587382746932933,
+    "sol62": 0.6144383040916047,
+    "mini54": 0.6507804121950123
+   },
+   "means_y": {
+    "opus55": 0.9805684026216992,
+    "haiku45": 0.9423317901130752,
+    "sol62": 0.9785418242033638,
+    "mini54": 0.9487279725295544
+   },
+   "inversions": [
+    {
+     "pair": [
+      "opus55",
+      "haiku45"
+     ],
+     "x_diff": -0.042915153547284146,
+     "y_diff": 0.03823661250862398,
+     "survival": 0.9998
+    },
+    {
+     "pair": [
+      "opus55",
+      "sol62"
+     ],
+     "x_diff": -0.06997071070595584,
+     "y_diff": 0.002026578418335423,
+     "survival": 0.7191
+    },
+    {
+     "pair": [
+      "opus55",
+      "mini54"
+     ],
+     "x_diff": -0.10631281880936339,
+     "y_diff": 0.03184043009214477,
+     "survival": 1.0
+    },
+    {
+     "pair": [
+      "sol62",
+      "mini54"
+     ],
+     "x_diff": -0.036342108103407544,
+     "y_diff": 0.029813851673809344,
+     "survival": 0.988
+    }
+   ],
+   "tau_b_ci95": [
+    -0.6666666666666669,
+    0.0
+   ],
+   "n_resamples": 10000,
+   "n_cases": 60,
+   "pairs_preserved": 2,
+   "n_pairs": 6,
+   "fraction_pairs_preserved": 0.3333333333333333,
+   "label": "exploratory"
+  },
+  "family_preference": {
+   "SYL": {
+    "support_rates": {
+     "anthropic_judge|anthropic_gen": 0.570230607966457,
+     "anthropic_judge|openai_gen": 0.6422110552763819,
+     "openai_judge|anthropic_gen": 0.5554195804195804,
+     "openai_judge|openai_gen": 0.6305605425892679
+    },
+    "difference_in_differences": 0.003160514859762542
+   },
+   "FULL": {
+    "support_rates": {
+     "anthropic_judge|anthropic_gen": 0.967330538085255,
+     "anthropic_judge|openai_gen": 0.9700502512562814,
+     "openai_judge|anthropic_gen": 0.9624125874125874,
+     "openai_judge|openai_gen": 0.9682824655894674
+    },
+    "difference_in_differences": 0.0031501650058536335
+   },
+   "label": "exploratory"
+  },
+  "sensitivity": {
+   "raw_verdicts_no_validation": {
+    "estimate": 36.34009219899395,
+    "ci975": [
+     34.022955814977465,
+     38.54866605153069
+    ],
+    "se": 1.0192795002958668,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "consensus_of_judges": {
+    "estimate": 38.11613340903655,
+    "ci975": [
+     35.80933361531726,
+     40.35735874188173
+    ],
+    "se": 1.0278512458856741,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "excluding_pilot_cases": {
+    "estimate": 36.97815639060685,
+    "ci975": [
+     34.51236769257388,
+     39.419093480196025
+    ],
+    "se": 1.0946153755242622,
+    "n_cases": 50,
+    "degenerate_interval": false
+   }
+  },
+  "validation_failure_rates_by_arm": {
+   "SYL": {
+    "validation_failed": 2,
+    "missing": 43,
+    "records": 21494
+   },
+   "FULL": {
+    "validation_failed": 17,
+    "missing": 0,
+    "records": 21494
+   }
+  },
+  "logic_violation_rate": 0.006058680224552484,
+  "theta1_scope_note": "theta_1 applies to the seven-heading summary assignment; see by_section for each heading's contribution.",
+  "local_verifiers": {
+   "minicheck": {
+    "theta1": {
+     "estimate": 22.07784634498821,
+     "ci975": [
+      20.178734647695805,
+      23.975867614888685
+     ],
+     "se": 0.8398667383982188,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "delta_insufficient": {
+     "estimate": 22.07784634498821,
+     "ci975": [
+      20.178734647695805,
+      23.975867614888685
+     ],
+     "se": 0.8398667383982187,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "delta_contradicted": {
+     "estimate": 0.0,
+     "ci975": [
+      0.0,
+      0.0
+     ],
+     "se": 0.0,
+     "n_cases": 60,
+     "degenerate_interval": true
+    },
+    "decomposition_residual_pp": 0.0,
+    "n_paired_observations": 10747
+   },
+   "deberta_nli": {
+    "theta1": {
+     "estimate": 22.022056487612293,
+     "ci975": [
+      19.993773931661092,
+      24.0740684489031
+     ],
+     "se": 0.922717361072097,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "delta_insufficient": {
+     "estimate": 19.40934523521814,
+     "ci975": [
+      17.66576965016062,
+      21.206262105956508
+     ],
+     "se": 0.7906843148100582,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "delta_contradicted": {
+     "estimate": 2.6127112523941474,
+     "ci975": [
+      1.4974618756604283,
+      3.7258520440731835
+     ],
+     "se": 0.5003682848016018,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "decomposition_residual_pp": 5.329070518200751e-15,
+    "n_paired_observations": 10747
+   },
+   "retrieval": {
+    "recall_at_5": 0.8734951362804585,
+    "n_supported_claims": 20766,
+    "overlap_threshold": 0.5
+   }
+  }
+ },
+ "human_audit": {
+  "n_sampled": 120,
+  "allocation": {
+   "famous_pre|class1": 8,
+   "famous_pre|class2": 8,
+   "famous_pre|class3": 8,
+   "famous_pre|class4": 8,
+   "famous_pre|class5": 8,
+   "obscure_pre|class1": 8,
+   "obscure_pre|class2": 8,
+   "obscure_pre|class3": 8,
+   "obscure_pre|class4": 8,
+   "obscure_pre|class5": 8,
+   "recent|class1": 8,
+   "recent|class2": 8,
+   "recent|class3": 8,
+   "recent|class4": 8,
+   "recent|class5": 8
+  },
+  "frame_size": 10747,
+  "cell_sizes": {
+   "famous_pre|class1": 71,
+   "famous_pre|class2": 226,
+   "famous_pre|class3": 1406,
+   "famous_pre|class4": 2041,
+   "famous_pre|class5": 55,
+   "obscure_pre|class1": 45,
+   "obscure_pre|class2": 236,
+   "obscure_pre|class3": 1233,
+   "obscure_pre|class4": 1661,
+   "obscure_pre|class5": 121,
+   "recent|class1": 86,
+   "recent|class2": 149,
+   "recent|class3": 1097,
+   "recent|class4": 2275,
+   "recent|class5": 45
+  },
+  "intra_rater_repeat_n": 30,
+  "out_dir": "results\\human_audit"
+ },
+ "e2": {
+  "theta2": {
+   "estimate": 0.0,
+   "ci975": [
+    0.0,
+    0.0
+   ],
+   "se": 0.0,
+   "n_cases": 7,
+   "degenerate_interval": true,
+   "distinct_cases": 7,
+   "n_distinct_cases": 7
+  },
+  "theta2_decision": "degenerate interval (flagged); direction not assessed",
+  "accuracy_B": {
+   "estimate": 100.0,
+   "ci975": [
+    100.0,
+    100.0
+   ],
+   "se": 0.0,
+   "n_cases": 7,
+   "degenerate_interval": true,
+   "distinct_cases": 7,
+   "n_distinct_cases": 7
+  },
+  "accuracy_C": {
+   "estimate": 100.0,
+   "ci975": [
+    100.0,
+    100.0
+   ],
+   "se": 0.0,
+   "n_cases": 7,
+   "degenerate_interval": true,
+   "distinct_cases": 7,
+   "n_distinct_cases": 7
+  },
+  "discordance_counts": {
+   "both_correct": 28
+  },
+  "discordance_n_distinct_cases": {
+   "both_correct": 7
+  },
+  "bc_pairs": {
+   "n_pairs": 28,
+   "n_distinct_cases": 7
+  },
+  "reversion_R_C_old": {
+   "n_trials": 28,
+   "n_old": 0,
+   "n_distinct_cases": 7,
+   "rate": 0.0,
+   "ci_eligible": true,
+   "min_trials_for_ci": 10,
+   "ci975": [
+    0.0,
+    0.0
+   ],
+   "degenerate_interval": true,
+   "label": "observed reversion (does not by itself prove memorization)"
+  },
+  "reversion_given_A_old": {
+   "n_trials": 13,
+   "n_old": 0,
+   "n_distinct_cases": 6,
+   "rate": 0.0,
+   "ci_eligible": true,
+   "min_trials_for_ci": 10,
+   "ci975": [
+    0.0,
+    0.0
+   ],
+   "degenerate_interval": true,
+   "label": "observed reversion (does not by itself prove memorization)",
+   "conditional_reversion_ci_eligible": true,
+   "ci_reported": true
+  },
+  "a_old": {
+   "n_trials": 13,
+   "n_distinct_cases": 6
+  },
+  "labels_by_arm": {
+   "A": {
+    "old": 13,
+    "new": 1,
+    "other": 7,
+    "omitted": 7
+   },
+   "B": {
+    "old": 28
+   },
+   "C": {
+    "new": 28
+   }
+  },
+  "llm_adjudicated_share": 0.34523809523809523,
+  "eligible_cases": 7,
+  "eligible_by_stratum": {
+   "famous_pre": 3,
+   "obscure_pre": 2,
+   "recent": 2
+  },
+  "status": "exploratory (fewer than 36 eligible cases or fewer than 10 in a stratum)",
+  "unprompted_mention_scan": {
+   "C_summary": {
+    "n": 28,
+    "mentions_old": 0,
+    "mentions_new": 12
+   },
+   "B_summary": {
+    "n": 28,
+    "mentions_old": 11,
+    "mentions_new": 0
+   }
+  },
+  "degenerate_intervals_flagged": [
+   "theta2",
+   "accuracy_B",
+   "accuracy_C",
+   "reversion_R_C_old",
+   "reversion_given_A_old"
+  ]
+ }
+}

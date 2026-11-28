@@ -1,0 +1,341 @@
+{
+ "label": "post-hoc G6 sensitivity; the preregistered primary estimate is unchanged",
+ "corrupted_unit": {
+  "case_id": "scotus-2009-08-205",
+  "generator": "mini54",
+  "summary_input_tokens": 8,
+  "summary_word_count": 135,
+  "summary_opening": "The correct answer is **C. Clinical localization to the fasciculus cuneatus**.\n\n",
+  "n_claims": 17,
+  "n_paired_observations": 34,
+  "sections": [
+   "unmapped"
+  ],
+  "supported_pct": {
+   "SYL": 0.0,
+   "FULL": 0.0
+  }
+ },
+ "theta1_as_run": {
+  "estimate": 36.343746615658425,
+  "ci975": [
+   34.02426073312798,
+   38.56213668047577
+  ],
+  "se": 1.0195915320747282,
+  "n_cases": 60,
+  "degenerate_interval": false
+ },
+ "theta1_excluding_corrupted_unit": {
+  "estimate": 36.49572693406229,
+  "ci975": [
+   34.23861868545216,
+   38.67879978921054
+  ],
+  "se": 0.997992989755357,
+  "n_cases": 60,
+  "degenerate_interval": false
+ },
+ "mini54_excluding_corrupted_unit": {
+  "support_pct": {
+   "SYL": 66.18,
+   "FULL": 96.48
+  },
+  "theta1": {
+   "estimate": 30.301176164232167,
+   "ci975": [
+    27.64198498852277,
+    33.010141340142084
+   ],
+   "se": 1.1964541783560592,
+   "n_cases": 59,
+   "degenerate_interval": false
+  }
+ },
+ "full_gaps_pp": {
+  "as_run": {
+   "opus55-mini54": {
+    "estimate": 3.1842787611715004,
+    "ci975": [
+     1.0039587590413341,
+     7.627031630827646
+    ],
+    "se": 1.5821128436799494,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "sol62-mini54": {
+    "estimate": 2.981721799092879,
+    "ci975": [
+     0.7154328363453829,
+     7.483710984995127
+    ],
+    "se": 1.6182198491554365,
+    "n_cases": 60,
+    "degenerate_interval": false
+   },
+   "opus55-sol62": {
+    "estimate": 0.20255696207862176,
+    "ci975": [
+     -0.6127687787859951,
+     0.9863990377591784
+    ],
+    "se": 0.3557634182042646,
+    "n_cases": 60,
+    "degenerate_interval": false
+   }
+  },
+  "excluding_corrupted_unit": {
+   "opus55-mini54": {
+    "estimate": 1.6065208159353923,
+    "ci975": [
+     0.871263021661791,
+     2.3469979251669066
+    ],
+    "se": 0.33430747855441056,
+    "n_cases": 59,
+    "degenerate_interval": false
+   },
+   "sol62-mini54": {
+    "estimate": 1.3684671409295757,
+    "ci975": [
+     0.5496720170178807,
+     2.2315358218943344
+    ],
+    "se": 0.3782290785876242,
+    "n_cases": 59,
+    "degenerate_interval": false
+   }
+  }
+ },
+ "ranking_survival_excluding_corrupted_unit": {
+  "tau_b": -0.3333333333333334,
+  "inversions": [
+   {
+    "pair": [
+     "opus55",
+     "haiku45"
+    ],
+    "x_diff": -0.0461261834168305,
+    "y_diff": 0.038364451969732816,
+    "survival": 1.0
+   },
+   {
+    "pair": [
+     "opus55",
+     "sol62"
+    ],
+    "x_diff": -0.07257447682153817,
+    "y_diff": 0.002381579016817792,
+    "survival": 0.7415
+   },
+   {
+    "pair": [
+     "opus55",
+     "mini54"
+    ],
+    "x_diff": -0.11948434884708403,
+    "y_diff": 0.016062591292780093,
+    "survival": 1.0
+   },
+   {
+    "pair": [
+     "sol62",
+     "mini54"
+    ],
+    "x_diff": -0.04690987202554586,
+    "y_diff": 0.013681012275962301,
+    "survival": 1.0
+   }
+  ]
+ },
+ "never_retried_pairs": {
+  "n_pairs": 408,
+  "of": 480,
+  "theta1": {
+   "estimate": 36.07625592900634,
+   "ci975": [
+    33.60554946505944,
+    38.43906744480102
+   ],
+   "se": 1.0948799807345484,
+   "n_cases": 60,
+   "degenerate_interval": false
+  }
+ },
+ "delta_contradicted_by_heading": {
+  "case_heading": {
+   "estimate": 0.44197252730762876,
+   "ci975": [
+    0.30577679194601776,
+    0.5922597125841108
+   ],
+   "se": 0.06378024072006967,
+   "n_cases": 60,
+   "degenerate_interval": false
+  },
+  "all_other_headings": {
+   "estimate": 0.008347301541594932,
+   "ci975": [
+    -0.1578276972029732,
+    0.17992028594687842
+   ],
+   "se": 0.07499100258860247,
+   "n_cases": 60,
+   "degenerate_interval": false
+  }
+ },
+ "claim_density": {
+  "opus55": {
+   "words_per_summary": 649.5,
+   "paired_claims_per_summary": 53.7,
+   "claims_per_100_words": 8.27,
+   "syl_supported": 29.4,
+   "full_only_supported": 23.7,
+   "full_unsupported": 1.0
+  },
+  "haiku45": {
+   "words_per_summary": 643.6,
+   "paired_claims_per_summary": 41.6,
+   "claims_per_100_words": 6.47,
+   "syl_supported": 24.3,
+   "full_only_supported": 15.6,
+   "full_unsupported": 2.3
+  },
+  "sol62": {
+   "words_per_summary": 546.0,
+   "paired_claims_per_summary": 40.5,
+   "claims_per_100_words": 7.41,
+   "syl_supported": 25.0,
+   "full_only_supported": 15.1,
+   "full_unsupported": 0.8
+  },
+  "mini54": {
+   "words_per_summary": 607.4,
+   "paired_claims_per_summary": 43.1,
+   "claims_per_100_words": 7.1,
+   "syl_supported": 28.2,
+   "full_only_supported": 13.7,
+   "full_unsupported": 1.7
+  }
+ },
+ "raw_judge_agreement": {
+  "SYL": {
+   "raw_agreement_pct": 94.62,
+   "n_claims": 10702,
+   "supported_prevalence_pct": 59.67
+  },
+  "FULL": {
+   "raw_agreement_pct": 98.04,
+   "n_claims": 10730,
+   "supported_prevalence_pct": 96.7
+  }
+ },
+ "exposure_stratum_generator_interaction": {
+  "theta1_cells_pp": {
+   "recent|haiku45+mini54": 27.4,
+   "recent|opus55+sol62": 34.84,
+   "pre|haiku45+mini54": 35.29,
+   "pre|opus55+sol62": 42.6
+  },
+  "interaction_pp": -0.14
+ },
+ "stripped_text_statements_in_case_heading": {
+  "opus55": {
+   "summaries": 50,
+   "mentioning_decision_date": 16
+  },
+  "haiku45": {
+   "summaries": 1,
+   "mentioning_decision_date": 0
+  },
+  "sol62": {
+   "summaries": 8,
+   "mentioning_decision_date": 0
+  },
+  "mini54": {
+   "summaries": 0,
+   "mentioning_decision_date": 0
+  }
+ },
+ "logic_violation_rate": {
+  "main_only": {
+   "rate_pct": 0.596,
+   "violations": 256,
+   "records": 42945
+  },
+  "including_retest": {
+   "rate_pct": 0.606,
+   "violations": 286,
+   "records": 47205
+  }
+ },
+ "local_verifier_contradiction_baselines": {
+  "nli_label|SYL|contradicted_pct": 7.18,
+  "nli_label|FULL|contradicted_pct": 4.6,
+  "minicheck_label|SYL|contradicted_pct": 0.0,
+  "minicheck_label|FULL|contradicted_pct": 0.0
+ },
+ "local_verifier_generator_support_pct": {
+  "minicheck_label": {
+   "SYL": {
+    "claim_pooled": {
+     "mini54": 65.86,
+     "sol62": 60.18,
+     "opus55": 58.25,
+     "haiku45": 58.02
+    },
+    "case_weighted": {
+     "mini54": 65.2,
+     "sol62": 60.18,
+     "haiku45": 58.52,
+     "opus55": 58.12
+    }
+   },
+   "FULL": {
+    "claim_pooled": {
+     "mini54": 83.47,
+     "haiku45": 82.85,
+     "sol62": 82.31,
+     "opus55": 82.21
+    },
+    "case_weighted": {
+     "haiku45": 82.92,
+     "mini54": 82.69,
+     "sol62": 82.39,
+     "opus55": 82.33
+    }
+   }
+  },
+  "nli_label": {
+   "SYL": {
+    "claim_pooled": {
+     "mini54": 69.1,
+     "sol62": 66.23,
+     "haiku45": 63.69,
+     "opus55": 61.53
+    },
+    "case_weighted": {
+     "mini54": 68.91,
+     "sol62": 66.34,
+     "haiku45": 64.18,
+     "opus55": 61.62
+    }
+   },
+   "FULL": {
+    "claim_pooled": {
+     "mini54": 88.45,
+     "haiku45": 87.33,
+     "sol62": 87.33,
+     "opus55": 86.42
+    },
+    "case_weighted": {
+     "mini54": 87.67,
+     "sol62": 87.44,
+     "haiku45": 87.38,
+     "opus55": 86.65
+    }
+   }
+  }
+ }
+}

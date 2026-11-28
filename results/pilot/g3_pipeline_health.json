@@ -1,0 +1,39 @@
+{
+ "masked": "arm-level support rates and E2 accuracies are not computed",
+ "metrics": {
+  "parse_success": 1.0,
+  "strict_ok_rate": 0.9916666666666667,
+  "quote_validity_by_judge_arm": {
+   "sonnet55:SYL": 0.9991007194244604,
+   "sonnet55:FULL": 1.0,
+   "gpt55:SYL": 1.0,
+   "gpt55:FULL": 0.9994040524433849
+  },
+  "median_claims_per_summary": 44.0,
+  "min_claims_per_summary": 25,
+  "summary_words_in_range_share": 0.925,
+  "refusal_rate": 0.0,
+  "source_sentence_validity": 1.0,
+  "cache_read_share": 0.8562630878652093,
+  "cache_read_share_warm_calls": 0.41016143096073165,
+  "cache_read_share_all_calls": 0.5730292549972813,
+  "n_calls": 240,
+  "retries_by_arm": {
+   "SYL": 11,
+   "FULL": 5
+  },
+  "logic_violation_rate": 0.006795835743204164,
+  "symmetry_pass_rate": 1.0
+ },
+ "checks": {
+  "parse_success": true,
+  "quote_validity": true,
+  "median_claims": true,
+  "min_claims": true,
+  "summary_length": true,
+  "refusals": true,
+  "source_sentence_validity": true,
+  "cache_reads": true
+ },
+ "pass": true
+}

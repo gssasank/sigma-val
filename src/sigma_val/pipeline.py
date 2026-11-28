@@ -20,6 +20,7 @@ model, stop reason, usage with cache tokens, latency and attempts):
 
 from __future__ import annotations
 
+import gzip
 import json
 import random
 import re
@@ -79,10 +80,16 @@ def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> int:
 
 
 def read_jsonl(path: Path | str) -> list[dict[str, Any]]:
+    """Rows of ``path``; falls back to a gzipped sibling ``<path>.gz`` when ``path`` is absent."""
     p = Path(path)
-    if not p.exists():
+    if p.exists():
+        text = p.read_text(encoding="utf-8")
+    elif (gz := p.with_name(p.name + ".gz")).exists():
+        with gzip.open(gz, "rt", encoding="utf-8") as fh:
+            text = fh.read()
+    else:
         return []
-    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
+    return [json.loads(line) for line in text.splitlines() if line]
 
 
 def write_json(path: Path, obj: Any) -> None:
