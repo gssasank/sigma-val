@@ -205,6 +205,10 @@ def validate_json_schema(obj: Any, schema: dict[str, Any], path: str = "$") -> l
     ``additionalProperties: false`` and ``items``. Returns a list of error strings.
     """
     errors: list[str] = []
+    if "anyOf" in schema:
+        branch_errors = [validate_json_schema(obj, sub, path) for sub in schema["anyOf"]]
+        if not any(not errs for errs in branch_errors):
+            return [f"{path}: failed all anyOf branches"]
     types = schema.get("type")
     if types is not None:
         tlist = [types] if isinstance(types, str) else list(types)

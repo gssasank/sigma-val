@@ -6,7 +6,7 @@
     "configs/pilot.yaml": "58c27d9763940270d7d8e2d5f6116e202b46147e3d79c413385d78ceae5173e4",
     "data/corpus_manifest.json": "353720f1cd29f1ecf39359c83b0d5eeaed9230d1d291bda265b6b34e8e437b56",
     "data/corpus_stats.json": "54f50e6e721f3ad02d754c960acccc35fa6bdef33edd431345dd78a9a7a9f720",
-    "src/sigma_val/prompts.py": "3d697f18e393d48b16fb0804d8c11ad0cb3123c586fa05fedcb94f670b354b59"
+    "src/sigma_val/prompts.py": "0807fa09c4b14509c839a60464dc527af9fddf26bfea3c3bb5f250dd81cd1657"
   },
   "prompts": {
     "GEN_SYSTEM": "1885feb0f60861a0abbcdada0b745f7d3c31301e8bef4dbc059e5b4ab28fb25c",
@@ -18,7 +18,7 @@
     "JUDGE_SOURCE_TEMPLATE": "63d894612b39e99c100c8e9d4e55f23f857fe45dcc13d31e257068ca57656e15",
     "JUDGE_TASK_TEMPLATE": "3d2dc87d14391dd7e8b3dba9028f74544abe823e3b3b5102186bf949b41e43b4",
     "EVIDENCE_LABEL": "6fb87f196351ca8f23a1712e63d6cdb372e8ec189bcf179dee41adfc3d2d2803",
-    "JUDGE_SCHEMA": "4638a1627a68cdf3863b91704e2eb1f87153a50ee85344c45fece245074509d3",
+    "JUDGE_SCHEMA": "f21b1b3a51fed99f8c8a76fbac3399374a5a03ff1696f7b4e19b1ed624f63f6b",
     "DISCOVERY_SYSTEM": "8c0d31041395f9141551ae79082a763b2bb8d09e4d0ead00baa94215c2ef87b7",
     "DISCOVERY_INSTRUCTIONS": "f12f4e840fe98ef57d6f73f15b97a8d19c629a4ca932d09019a815101cf28361",
     "DISCOVERY_SCHEMA": "9334d8bf60b05bdef47df2a9c7d4921c7c35ecbd9232e1a252798a4fa5a26d8f",
@@ -31,11 +31,11 @@
     "CLASSIFIER_SYSTEM": "7e551e3291b4e68af34dbf2fb59f5a628b9d500eb169c3e9d8aa343169d4c3e6",
     "CLASSIFIER_TEMPLATE": "5947ef194d853fc0831debdff07d6bc288ea52e4b5957527abfddba06b175bda",
     "CLASSIFIER_SCHEMA": "baeafb3d44d55a786ba89fab3592e7f14d66431e50831943418738e48003d827",
-    "_all": "59f499236e3192cb289b78dad6f707cb7f2a9670f3b2dcb2d7faafd1d78ac7ef",
+    "_all": "cd63c3791fcbc05e7b4dc1c8f1a7d838eba677f45c8a417f3cd7c9a103bd13bb",
     "_version": "prereg-v1.0"
   },
   "code": {
-    "commit": "257d61c741e3e3c586e05f6ecf1f272235d043b4",
+    "commit": "49a45df0077815c8ebb9afc9a3b4b9c5679e44eb",
     "analysis_code_clean": false
   }
 }

@@ -325,8 +325,12 @@ JUDGE_SCHEMA: dict[str, Any] = {
             "evidence_quotes": {"type": "array", "items": {"type": "string"}},
             "verdict": {"type": "string", "enum": list(VERDICTS)},
             "attribution_match": {"type": ["boolean", "null"]},
-            "error_category": {"type": ["string", "null"],
-                               "enum": ["not_in_evidence", *CONTRADICTION_CATEGORIES, None]},
+            "error_category": {
+                "anyOf": [
+                    {"type": "string", "enum": ["not_in_evidence", *CONTRADICTION_CATEGORIES]},
+                    {"type": "null"},
+                ]
+            },
             "brief_reason": {"type": "string"},
         }}}},
 }

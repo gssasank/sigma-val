@@ -652,7 +652,8 @@ def classify(runner: Runner | None, probe_question: str, answer: str | None, *,
     req = P.classifier_request(probe_question, answer or "", old_value=old_value,
                                old_forms=old_forms, new_value=new_value, new_forms=new_forms,
                                old_is_x=old_is_x)
-    res = runner.call(fallback, req, case_id=case_id, arm=f"classify:{seed_key}",
+    res = runner.call(fallback, req, case_id=case_id,
+                      arm=f"classify:{seed_key.replace('|', ':')}",
                       prompt_names=("CLASSIFIER_SYSTEM", "CLASSIFIER_TEMPLATE",
                                     "CLASSIFIER_SCHEMA"),
                       output_schema=P.CLASSIFIER_SCHEMA, schema_name="classification")
