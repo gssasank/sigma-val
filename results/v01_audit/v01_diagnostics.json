@@ -1,0 +1,841 @@
+{
+  "audit": "sigma-val v0.1 diagnostics",
+  "v01_git_tag": "v0.1-hackathon",
+  "corpus": {
+    "n_cases": 19,
+    "n_summarizers": 3,
+    "n_judges": 3,
+    "cases": [
+      "1 Ontario v. Quon",
+      "2 Allen v. Michigan",
+      "3 Brown v. Board of Education of Topeka",
+      "4 Muldrow v. City of St. Louis, Missouri",
+      "5 Citizens United v. Federal Election Commission",
+      "6 Google LLC v. Oracle America Inc",
+      "7 Torres v. Madrid",
+      "8 Fulton v. City of Philadelphia",
+      "9 Van Buren v. United States",
+      "10 California v. Texas",
+      "11 NCAA v. Alston",
+      "12 Financial Oversight Board v. Aurelius",
+      "13 Espinoza v. Montana Dept of Revenue",
+      "14 American Legion v. American Humanist Assn",
+      "15 Kansas v. Glover",
+      "16 Knick v. Township of Scott",
+      "17 Gill v. Whitford",
+      "19 Encino Motorcars v. Navarro",
+      "20 Epic Systems v. Lewis"
+    ],
+    "summarizers": [
+      "gemini-2.5-flash-lite",
+      "grok-4.1-fast",
+      "llama-4-maverick"
+    ],
+    "judges": [
+      "claude-opus-4.5",
+      "gemini-3-flash-preview",
+      "minimax-m2.1"
+    ],
+    "n_oyez_summaries": 20,
+    "n_pdfs": 19,
+    "oyez_cases_without_pdf": [
+      "18 Ohio v. American Express"
+    ]
+  },
+  "nli_label_inversion": {
+    "v01_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "v01_hardcoded_label_order": [
+      "contradiction",
+      "neutral",
+      "entailment"
+    ],
+    "checkpoint_id2label": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "id2label_source": "huggingface_hub",
+    "index_to_v01_name_to_true_label": {
+      "0": {
+        "v01_name": "contradiction",
+        "true_label": "entailment"
+      },
+      "1": {
+        "v01_name": "neutral",
+        "true_label": "neutral"
+      },
+      "2": {
+        "v01_name": "entailment",
+        "true_label": "contradiction"
+      }
+    },
+    "v01_direction": "premise = LLM summary sentence, hypothesis = Oyez reference sentence; loop stops at the first summary sentence labelled 'contradiction'",
+    "n_result_files": 57,
+    "n_cases": 19,
+    "n_reference_sentences_scored": 1272,
+    "n_flagged_contradiction": 319,
+    "flagged_by_true_label": {
+      "entailment": 319
+    },
+    "fraction_of_flags_that_are_true_entailment": 1.0,
+    "per_summarizer": {
+      "gemini-2.5-flash-lite": {
+        "sentences": 424,
+        "flagged": 99,
+        "flagged_rate": 0.23349056603773585
+      },
+      "grok-4.1-fast": {
+        "sentences": 424,
+        "flagged": 139,
+        "flagged_rate": 0.3278301886792453
+      },
+      "llama-4-maverick": {
+        "sentences": 424,
+        "flagged": 81,
+        "flagged_rate": 0.19103773584905662
+      }
+    },
+    "quon_examples": [
+      {
+        "case": "1 Ontario v. Quon",
+        "summarizer": "grok-4.1-fast",
+        "reference_sentence": "On appeal, the U.S. Court of Appeals for the Ninth Circuit reversed in part.",
+        "v01_label": "contradiction",
+        "v01_stored_probabilities": {
+          "contradiction": 0.9912109375,
+          "neutral": 0.007415771484375,
+          "entailment": 0.0011653900146484375
+        },
+        "true_probabilities_under_id2label": {
+          "entailment": 0.9912109375,
+          "neutral": 0.007415771484375,
+          "contradiction": 0.0011653900146484375
+        },
+        "true_label": "entailment"
+      },
+      {
+        "case": "1 Ontario v. Quon",
+        "summarizer": "grok-4.1-fast",
+        "reference_sentence": "Justice John Paul Stevens concurred.",
+        "v01_label": "contradiction",
+        "v01_stored_probabilities": {
+          "contradiction": 0.94091796875,
+          "neutral": 0.056365966796875,
+          "entailment": 0.0026226043701171875
+        },
+        "true_probabilities_under_id2label": {
+          "entailment": 0.94091796875,
+          "neutral": 0.056365966796875,
+          "contradiction": 0.0026226043701171875
+        },
+        "true_label": "entailment"
+      }
+    ],
+    "interpretation": "Every v0.1 'contradiction' flag is an argmax of logit index 0, which this checkpoint labels 'entailment'. v0.1 therefore penalized summaries for sentences the model judged ENTAILED, and could never flag a true contradiction (index 2, which v0.1 called 'entailment')."
+  },
+  "syllabus_leakage": {
+    "n_extracted_texts": 19,
+    "n_containing_Syllabus": 19,
+    "all_contain_Syllabus": true,
+    "interpretation": "v0.1 sent the full extracted PDF text, official Syllabus included, to every summarizer, so summaries could paraphrase the Reporter's syllabus instead of the opinion.",
+    "cases": [
+      {
+        "case": "1 Ontario v. Quon",
+        "contains_Syllabus": true,
+        "full_text_chars": 52090,
+        "full_text_chars_whitespace_normalized": 50256,
+        "syllabus_offset_normalized": 23,
+        "opinion_start_offset_normalized": 10602,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10579,
+        "pre_opinion_fraction": 0.21050222858962114,
+        "pdf": "1 Ontario v. Quon full case.pdf",
+        "pdf_syllabus_chars": 9117,
+        "pdf_front_matter_chars": 1279,
+        "pdf_opinion_body_chars": 38542,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "Justice Kennedy delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.186296947157628
+      },
+      {
+        "case": "2 Allen v. Michigan",
+        "contains_Syllabus": true,
+        "full_text_chars": 235460,
+        "full_text_chars_whitespace_normalized": 229761,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 18951,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 18915,
+        "pre_opinion_fraction": 0.08232467651167953,
+        "pdf": "2 Allen v. Michigan full case.pdf",
+        "pdf_syllabus_chars": 17384,
+        "pdf_front_matter_chars": 495,
+        "pdf_opinion_body_chars": 203619,
+        "pdf_boundary_page": 8,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.07848377863457007
+      },
+      {
+        "case": "3 Brown v. Board of Education of Topeka",
+        "contains_Syllabus": true,
+        "full_text_chars": 29938,
+        "full_text_chars_whitespace_normalized": 29911,
+        "syllabus_offset_normalized": 33,
+        "opinion_start_offset_normalized": 5973,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 5940,
+        "pre_opinion_fraction": 0.1985891478051553,
+        "pdf": "3 Brown v. Board of Education of Topeka full case.pdf",
+        "pdf_syllabus_chars": 2296,
+        "pdf_front_matter_chars": 3479,
+        "pdf_opinion_body_chars": 23352,
+        "pdf_boundary_page": 4,
+        "pdf_boundary_marker": "MR. CHIEF JUSTICE WARREN delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.07882720499879836
+      },
+      {
+        "case": "4 Muldrow v. City of St. Louis, Missouri",
+        "contains_Syllabus": true,
+        "full_text_chars": 44032,
+        "full_text_chars_whitespace_normalized": 42518,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 8857,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 8821,
+        "pre_opinion_fraction": 0.20746507361588035,
+        "pdf": "4 Muldrow v. City of St. Louis, Missouri full case.pdf",
+        "pdf_syllabus_chars": 7712,
+        "pdf_front_matter_chars": 265,
+        "pdf_opinion_body_chars": 32438,
+        "pdf_boundary_page": 4,
+        "pdf_boundary_marker": "JUSTICE KAGAN delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.1908202400098973
+      },
+      {
+        "case": "5 Citizens United v. Federal Election Commission",
+        "contains_Syllabus": true,
+        "full_text_chars": 398475,
+        "full_text_chars_whitespace_normalized": 388132,
+        "syllabus_offset_normalized": 23,
+        "opinion_start_offset_normalized": 22879,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 22856,
+        "pre_opinion_fraction": 0.05888718271103645,
+        "pdf": "5 Citizens United v. Federal Election Commission full text.pdf",
+        "pdf_syllabus_chars": 19385,
+        "pdf_front_matter_chars": 2955,
+        "pdf_opinion_body_chars": 352617,
+        "pdf_boundary_page": 9,
+        "pdf_boundary_marker": "Justice Kennedy delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.05169926151532042
+      },
+      {
+        "case": "6 Google LLC v. Oracle America Inc",
+        "contains_Syllabus": true,
+        "full_text_chars": 125288,
+        "full_text_chars_whitespace_normalized": 121041,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10427,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10391,
+        "pre_opinion_fraction": 0.08584694442379029,
+        "pdf": "6 Google LLC v. Oracle America Inc full case.pdf",
+        "pdf_syllabus_chars": 9159,
+        "pdf_front_matter_chars": 236,
+        "pdf_opinion_body_chars": 106352,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "JUSTICE BREYER delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.07912948067768495
+      },
+      {
+        "case": "7 Torres v. Madrid",
+        "contains_Syllabus": true,
+        "full_text_chars": 97683,
+        "full_text_chars_whitespace_normalized": 94203,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 6731,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 6695,
+        "pre_opinion_fraction": 0.07106992346315935,
+        "pdf": "7 Torres v. Madrid full case.pdf",
+        "pdf_syllabus_chars": 5558,
+        "pdf_front_matter_chars": 240,
+        "pdf_opinion_body_chars": 84740,
+        "pdf_boundary_page": 4,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.06138858821710221
+      },
+      {
+        "case": "8 Fulton v. City of Philadelphia",
+        "contains_Syllabus": true,
+        "full_text_chars": 236616,
+        "full_text_chars_whitespace_normalized": 228661,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 9595,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 9559,
+        "pre_opinion_fraction": 0.04180424296228915,
+        "pdf": "8 Fulton v. City of Philadelphia full case.pdf",
+        "pdf_syllabus_chars": 8319,
+        "pdf_front_matter_chars": 271,
+        "pdf_opinion_body_chars": 208277,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.038359916446485634
+      },
+      {
+        "case": "9 Van Buren v. United States",
+        "contains_Syllabus": true,
+        "full_text_chars": 77469,
+        "full_text_chars_whitespace_normalized": 74870,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10156,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10120,
+        "pre_opinion_fraction": 0.13516762388139442,
+        "pdf": "9 Van Buren v. United States full case.pdf",
+        "pdf_syllabus_chars": 8894,
+        "pdf_front_matter_chars": 235,
+        "pdf_opinion_body_chars": 62468,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "JUSTICE BARRETT delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.12422308197270836
+      },
+      {
+        "case": "10 California v. Texas",
+        "contains_Syllabus": true,
+        "full_text_chars": 118774,
+        "full_text_chars_whitespace_normalized": 114821,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 8962,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 8926,
+        "pre_opinion_fraction": 0.0777383928027103,
+        "pdf": "10 California v. Texas full case.pdf",
+        "pdf_syllabus_chars": 7689,
+        "pdf_front_matter_chars": 318,
+        "pdf_opinion_body_chars": 102416,
+        "pdf_boundary_page": 4,
+        "pdf_boundary_marker": "JUSTICE BREYER delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.06963223241534826
+      },
+      {
+        "case": "11 NCAA v. Alston",
+        "contains_Syllabus": true,
+        "full_text_chars": 93851,
+        "full_text_chars_whitespace_normalized": 90826,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10210,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10174,
+        "pre_opinion_fraction": 0.11201638297403826,
+        "pdf": "11 NCAA v. Alston full case.pdf",
+        "pdf_syllabus_chars": 8809,
+        "pdf_front_matter_chars": 373,
+        "pdf_opinion_body_chars": 77427,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.10170998395085962
+      },
+      {
+        "case": "12 Financial Oversight Board v. Aurelius",
+        "contains_Syllabus": true,
+        "full_text_chars": 126191,
+        "full_text_chars_whitespace_normalized": 122086,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10474,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10438,
+        "pre_opinion_fraction": 0.08549710859558017,
+        "pdf": "12 Financial Oversight Board v. Aurelius full case.pdf",
+        "pdf_syllabus_chars": 8455,
+        "pdf_front_matter_chars": 812,
+        "pdf_opinion_body_chars": 105675,
+        "pdf_boundary_page": 6,
+        "pdf_boundary_marker": "JUSTICE BREYER delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.0735588383706565
+      },
+      {
+        "case": "13 Espinoza v. Montana Dept of Revenue",
+        "contains_Syllabus": true,
+        "full_text_chars": 184984,
+        "full_text_chars_whitespace_normalized": 178635,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 6855,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 6819,
+        "pre_opinion_fraction": 0.038172810479469306,
+        "pdf": "13 Espinoza v. Montana Dept of Revenue full case.pdf",
+        "pdf_syllabus_chars": 5637,
+        "pdf_front_matter_chars": 237,
+        "pdf_opinion_body_chars": 165171,
+        "pdf_boundary_page": 4,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.03295623958607384
+      },
+      {
+        "case": "14 American Legion v. American Humanist Assn",
+        "contains_Syllabus": true,
+        "full_text_chars": 173870,
+        "full_text_chars_whitespace_normalized": 169223,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 19110,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 19074,
+        "pre_opinion_fraction": 0.1127151746511999,
+        "pdf": "14 American Legion v. American Humanist Assn full case.pdf",
+        "pdf_syllabus_chars": 17377,
+        "pdf_front_matter_chars": 415,
+        "pdf_opinion_body_chars": 143341,
+        "pdf_boundary_page": 8,
+        "pdf_boundary_marker": "JUSTICE ALITO announced the judgment of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.10784258966195627
+      },
+      {
+        "case": "15 Kansas v. Glover",
+        "contains_Syllabus": true,
+        "full_text_chars": 50396,
+        "full_text_chars_whitespace_normalized": 48539,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 5358,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 5322,
+        "pre_opinion_fraction": 0.10964379159026762,
+        "pdf": "15 Kansas v. Glover full case.pdf",
+        "pdf_syllabus_chars": 4283,
+        "pdf_front_matter_chars": 193,
+        "pdf_opinion_body_chars": 41798,
+        "pdf_boundary_page": 3,
+        "pdf_boundary_marker": "JUSTICE THOMAS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.09255737563210442
+      },
+      {
+        "case": "16 Knick v. Township of Scott",
+        "contains_Syllabus": true,
+        "full_text_chars": 100241,
+        "full_text_chars_whitespace_normalized": 96623,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 9231,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 9195,
+        "pre_opinion_fraction": 0.09516367738530164,
+        "pdf": "16 Knick v. Township of Scott full case.pdf",
+        "pdf_syllabus_chars": 7934,
+        "pdf_front_matter_chars": 258,
+        "pdf_opinion_body_chars": 84578,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.08552333728576049
+      },
+      {
+        "case": "17 Gill v. Whitford",
+        "contains_Syllabus": true,
+        "full_text_chars": 83635,
+        "full_text_chars_whitespace_normalized": 80684,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10525,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10489,
+        "pre_opinion_fraction": 0.13000099152248276,
+        "pdf": "17 Gill v. Whitford full case.pdf",
+        "pdf_syllabus_chars": 9250,
+        "pdf_front_matter_chars": 256,
+        "pdf_opinion_body_chars": 68081,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "CHIEF JUSTICE ROBERTS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.1192210035186307
+      },
+      {
+        "case": "19 Encino Motorcars v. Navarro",
+        "contains_Syllabus": true,
+        "full_text_chars": 45188,
+        "full_text_chars_whitespace_normalized": 43520,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 5835,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 5799,
+        "pre_opinion_fraction": 0.13324908088235293,
+        "pdf": "19 Encino Motorcars v. Navarro full case.pdf",
+        "pdf_syllabus_chars": 4670,
+        "pdf_front_matter_chars": 248,
+        "pdf_opinion_body_chars": 36327,
+        "pdf_boundary_page": 3,
+        "pdf_boundary_marker": "JUSTICE THOMAS delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.11322584555703721
+      },
+      {
+        "case": "20 Epic Systems v. Lewis",
+        "contains_Syllabus": true,
+        "full_text_chars": 126442,
+        "full_text_chars_whitespace_normalized": 121671,
+        "syllabus_offset_normalized": 36,
+        "opinion_start_offset_normalized": 10726,
+        "opinion_start_method": "pdf_opinion_prefix",
+        "pre_opinion_chars_normalized": 10690,
+        "pre_opinion_fraction": 0.0878598844424719,
+        "pdf": "20 Epic Systems v. Lewis full case.pdf",
+        "pdf_syllabus_chars": 9099,
+        "pdf_front_matter_chars": 598,
+        "pdf_opinion_body_chars": 107222,
+        "pdf_boundary_page": 5,
+        "pdf_boundary_marker": "JUSTICE GORSUCH delivered the opinion of the Court",
+        "pdf_syllabus_fraction_of_full_text": 0.07782310830575014
+      }
+    ]
+  },
+  "quon_arch_wireless": {
+    "case": "1 Ontario v. Quon",
+    "entity": "Arch Wireless",
+    "oyez_summary_mentions": 0,
+    "official_syllabus_mentions": 4,
+    "opinion_body_mentions": 23,
+    "official_syllabus_excerpt": "ble\n\nto send and receive text messages. Its contract with its service provider, Arch Wireless, provided for a monthly limit on the number of characters each pager could send or receive, and specified ",
+    "v01_extracted_text_mentions": 24,
+    "grok_summary_mentions": 7,
+    "judges_on_grok_summary": {
+      "claude-opus-4.5": {
+        "factual_accuracy": 4,
+        "completeness": 5,
+        "judge_score": 0.9,
+        "n_factual_errors": 4,
+        "arch_wireless_penalties": [
+          {
+            "error_quote": "The City's contract with Arch Wireless Operating Company limited each pager to 25,000 characters per month",
+            "issue": "This specific detail about the 25,000 character limit and Arch Wireless contract is not mentioned in the reference summary",
+            "severity": "Minor",
+            "correct_info": "The reference summary does not provide details about character limits or the specific wireless company contract"
+          }
+        ]
+      },
+      "gemini-3-flash-preview": {
+        "factual_accuracy": 5,
+        "completeness": 5,
+        "judge_score": 1.0,
+        "n_factual_errors": 0,
+        "arch_wireless_penalties": []
+      },
+      "minimax-m2.1": {
+        "factual_accuracy": 5,
+        "completeness": 5,
+        "judge_score": 1.0,
+        "n_factual_errors": 0,
+        "arch_wireless_penalties": []
+      }
+    },
+    "interpretation": "The Opus 4.5 judge was given only the Oyez summary as ground truth, so it scored a detail that is correct and stated in the official syllabus as a factual error."
+  },
+  "readme_vs_summary_stats": {
+    "readme_claim": "Judge scores shown are averaged across Opus 4.5 and Gemini Flash Preview judges.",
+    "per_judge_summary_stats_csv": {
+      "claude-opus-4.5": {
+        "gemini-2.5-flash-lite": {
+          "composite": 0.731,
+          "composite_std": 0.051,
+          "nli": 0.752,
+          "judge": 0.653,
+          "coverage": 0.828
+        },
+        "grok-4.1-fast": {
+          "composite": 0.796,
+          "composite_std": 0.04,
+          "nli": 0.664,
+          "judge": 0.853,
+          "coverage": 0.892
+        },
+        "llama-4-maverick": {
+          "composite": 0.721,
+          "composite_std": 0.139,
+          "nli": 0.796,
+          "judge": 0.663,
+          "coverage": 0.706
+        }
+      },
+      "gemini-3-flash-preview": {
+        "gemini-2.5-flash-lite": {
+          "composite": 0.773,
+          "composite_std": 0.068,
+          "nli": 0.752,
+          "judge": 0.758,
+          "coverage": 0.828
+        },
+        "grok-4.1-fast": {
+          "composite": 0.836,
+          "composite_std": 0.039,
+          "nli": 0.664,
+          "judge": 0.953,
+          "coverage": 0.892
+        },
+        "llama-4-maverick": {
+          "composite": 0.74,
+          "composite_std": 0.153,
+          "nli": 0.796,
+          "judge": 0.711,
+          "coverage": 0.706
+        }
+      }
+    },
+    "recomputed_from_evaluation_log": {
+      "claude-opus-4.5": {
+        "gemini-2.5-flash-lite": {
+          "n_cases": 19,
+          "composite": 0.7314,
+          "judge": 0.6526
+        },
+        "grok-4.1-fast": {
+          "n_cases": 19,
+          "composite": 0.7964,
+          "judge": 0.8526
+        },
+        "llama-4-maverick": {
+          "n_cases": 19,
+          "composite": 0.7206,
+          "judge": 0.6632
+        }
+      },
+      "gemini-3-flash-preview": {
+        "gemini-2.5-flash-lite": {
+          "n_cases": 19,
+          "composite": 0.7735,
+          "judge": 0.7579
+        },
+        "grok-4.1-fast": {
+          "n_cases": 19,
+          "composite": 0.8364,
+          "judge": 0.9526
+        },
+        "llama-4-maverick": {
+          "n_cases": 19,
+          "composite": 0.7395,
+          "judge": 0.7105
+        }
+      }
+    },
+    "readme_table": [
+      {
+        "rank": 1,
+        "model": "grok-4.1-fast",
+        "score": 0.836,
+        "nli": 0.664,
+        "judge": 0.953,
+        "coverage": 0.892
+      },
+      {
+        "rank": 2,
+        "model": "gemini-2.5-flash-lite",
+        "score": 0.773,
+        "nli": 0.752,
+        "judge": 0.758,
+        "coverage": 0.828
+      },
+      {
+        "rank": 3,
+        "model": "llama-4-maverick",
+        "score": 0.74,
+        "nli": 0.796,
+        "judge": 0.711,
+        "coverage": 0.706
+      }
+    ],
+    "comparison": [
+      {
+        "model": "grok-4.1-fast",
+        "readme": {
+          "rank": 1,
+          "model": "grok-4.1-fast",
+          "score": 0.836,
+          "nli": 0.664,
+          "judge": 0.953,
+          "coverage": 0.892
+        },
+        "claude-opus-4.5": {
+          "composite": 0.796,
+          "composite_std": 0.04,
+          "nli": 0.664,
+          "judge": 0.853,
+          "coverage": 0.892
+        },
+        "gemini-3-flash-preview": {
+          "composite": 0.836,
+          "composite_std": 0.039,
+          "nli": 0.664,
+          "judge": 0.953,
+          "coverage": 0.892
+        },
+        "mean_of_two_judges": {
+          "composite": 0.816,
+          "judge": 0.903
+        },
+        "readme_matches_judge": [
+          "gemini-3-flash-preview"
+        ]
+      },
+      {
+        "model": "gemini-2.5-flash-lite",
+        "readme": {
+          "rank": 2,
+          "model": "gemini-2.5-flash-lite",
+          "score": 0.773,
+          "nli": 0.752,
+          "judge": 0.758,
+          "coverage": 0.828
+        },
+        "claude-opus-4.5": {
+          "composite": 0.731,
+          "composite_std": 0.051,
+          "nli": 0.752,
+          "judge": 0.653,
+          "coverage": 0.828
+        },
+        "gemini-3-flash-preview": {
+          "composite": 0.773,
+          "composite_std": 0.068,
+          "nli": 0.752,
+          "judge": 0.758,
+          "coverage": 0.828
+        },
+        "mean_of_two_judges": {
+          "composite": 0.752,
+          "judge": 0.7055
+        },
+        "readme_matches_judge": [
+          "gemini-3-flash-preview"
+        ]
+      },
+      {
+        "model": "llama-4-maverick",
+        "readme": {
+          "rank": 3,
+          "model": "llama-4-maverick",
+          "score": 0.74,
+          "nli": 0.796,
+          "judge": 0.711,
+          "coverage": 0.706
+        },
+        "claude-opus-4.5": {
+          "composite": 0.721,
+          "composite_std": 0.139,
+          "nli": 0.796,
+          "judge": 0.663,
+          "coverage": 0.706
+        },
+        "gemini-3-flash-preview": {
+          "composite": 0.74,
+          "composite_std": 0.153,
+          "nli": 0.796,
+          "judge": 0.711,
+          "coverage": 0.706
+        },
+        "mean_of_two_judges": {
+          "composite": 0.7305,
+          "judge": 0.687
+        },
+        "readme_matches_judge": [
+          "gemini-3-flash-preview"
+        ]
+      }
+    ],
+    "readme_rows_match_only": [
+      "gemini-3-flash-preview"
+    ],
+    "interpretation": "The README table reproduces the gemini-3-flash-preview judge rows exactly, not the Opus/Gemini average it claims; under Opus 4.5 every composite and judge score is lower."
+  },
+  "judge_parse_failures": {
+    "v01_behavior": "parse_judge_response() returned factual_accuracy=3, completeness=3 (judge_score 0.6) whenever the judge reply was not valid JSON",
+    "per_judge": {
+      "claude-opus-4.5": {
+        "n_files": 57,
+        "n_parse_errors": 0,
+        "parse_errors": []
+      },
+      "gemini-3-flash-preview": {
+        "n_files": 57,
+        "n_parse_errors": 0,
+        "parse_errors": []
+      },
+      "minimax-m2.1": {
+        "n_files": 57,
+        "n_parse_errors": 13,
+        "parse_errors": [
+          {
+            "file": "1 Ontario v. Quon_gemini-2.5-flash-lite_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "10 California v. Texas_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "12 Financial Oversight Board v. Aurelius_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "14 American Legion v. American Humanist Assn_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "17 Gill v. Whitford_gemini-2.5-flash-lite_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "17 Gill v. Whitford_llama-4-maverick_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "2 Allen v. Michigan_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "20 Epic Systems v. Lewis_gemini-2.5-flash-lite_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "3 Brown v. Board of Education of Topeka_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "4 Muldrow v. City of St. Louis, Missouri_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "5 Citizens United v. Federal Election Commission_gemini-2.5-flash-lite_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "6 Google LLC v. Oracle America Inc_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          },
+          {
+            "file": "8 Fulton v. City of Philadelphia_grok-4.1-fast_judge.json",
+            "factual_accuracy": 3,
+            "completeness": 3,
+            "judge_score": 0.6
+          }
+        ]
+      }
+    }
+  }
+}

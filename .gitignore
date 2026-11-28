@@ -1,4 +1,21 @@
-.venv/
+# Secrets
 .env
+.env.*
+
+# Python / tooling
+.venv/
 __pycache__/
-D:\Duke\SCAI-Hackathon-2026\.env
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Data and caches (raw PDFs are re-downloaded; LLM/model caches are local)
+data/raw_pdfs/
+data/cache/
+data/oyez_summaries/
+
+# Logs
+*.log
