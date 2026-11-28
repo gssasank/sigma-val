@@ -95,7 +95,11 @@ def test_judge_record_checks_validation_and_logic():
     assert none["errors"]
     ins = P.check_judge_record(_rec("c02", "insufficient_evidence", ["x"], None,
                                     "not_in_evidence"), norm)
-    assert ins["errors"]
+    assert ins["errors"] == [] and "insufficient_with_quotes" in ins["logic_violations"]
+    long_ev = " ".join(f"word{i}" for i in range(65))
+    long_chk = P.check_judge_record(_rec("c03", "supported", [long_ev], True),
+                                    P.normalize_quote_text(long_ev))
+    assert any("60 words" in e for e in long_chk["errors"])
     logic = P.check_judge_record(_rec("c01", "supported", ["was reasonable"], False), norm)
     assert logic["errors"] == [] and "supported_with_attribution_mismatch" in \
         logic["logic_violations"]

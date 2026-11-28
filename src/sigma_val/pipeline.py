@@ -256,22 +256,24 @@ def _evidence(case: dict[str, Any], arm: str) -> str:
 
 
 def _judge(runner: Runner, case: dict[str, Any], extraction: dict[str, Any], judge: str,
-           arm: str, symmetry: dict[str, Any], *, arm_label: str | None = None
-           ) -> dict[str, Any]:
+           arm: str, symmetry: dict[str, Any], *, arm_label: str | None = None,
+           schedule_pos: int | None = None) -> dict[str, Any]:
     claims = extraction["claims"]
     ids = [c["claim_id"] for c in claims]
     evidence = _evidence(case, arm)
     req = P.judge_request(case["case_name"], evidence, claims)
     res = runner.call(judge, req, case_id=case["case_id"],
-                      arm=arm_label or f"judge:{arm}:{extraction['generator']}",
+                      arm=arm_label or f"judge-v1.2:{arm}:{extraction['generator']}",
                       prompt_names=("JUDGE_SYSTEM", "JUDGE_SOURCE_TEMPLATE",
                                     "JUDGE_TASK_TEMPLATE", "JUDGE_SCHEMA"),
                       output_schema=P.JUDGE_SCHEMA, schema_name="verification",
                       validator=P.judge_validator(ids, evidence))
     records = P.finalize_judgments(res.parsed, ids, evidence, res.status)
     meta = call_meta(res)
+    first_usage = (res.attempts[0].get("usage") if res.attempts else None) or res.usage
     return {"case_id": case["case_id"], "stratum": case["stratum"],
             "generator": extraction["generator"], "judge": judge, "arm": arm,
+            "schedule_pos": schedule_pos, "first_attempt_usage": first_usage,
             "retest": arm_label is not None and arm_label.endswith("#retest"),
             **meta, **symmetry, "records": records}
 
@@ -304,8 +306,9 @@ def run_e1_case(runner: Runner, case: dict[str, Any], cfg: dict[str, Any]) -> di
     def group(judge: str, arm: str) -> list[dict[str, Any]]:
         # One evidence prefix per (case, judge, arm): warm with the first generator's claims.
         return warm_then_fanout([
-            lambda x=x: _judge(runner, case, x, judge, arm, sym[(x["generator"], judge)])
-            for x in usable
+            lambda x=x, pos=pos: _judge(runner, case, x, judge, arm, sym[(x["generator"], judge)],
+                                        schedule_pos=pos)
+            for pos, x in enumerate(usable)
         ])
 
     for out in parallel([lambda j=j, a=a: group(j, a) for j in e1["judges"] for a in ARMS_E1],
@@ -333,7 +336,7 @@ def run_test_retest(runner: Runner, cases: list[dict[str, Any]],
             for arm in ARMS_E1:
                 tasks.append(lambda c=case, x=x, j=j, a=arm: _judge(
                     runner, c, x, j, a, {"symmetry_ok": None},
-                    arm_label=f"judge:{a}:{x['generator']}#retest"))
+                    arm_label=f"judge-v1.2:{a}:{x['generator']}#retest"))
     return parallel(tasks, max_workers=cfg["workers"] * 2)
 
 
@@ -368,10 +371,21 @@ def call_failure_summary(*groups: list[dict[str, Any]]) -> dict[str, Any]:
     rows = [r for g in groups for r in g
             if "status" in r and r["status"] != "skipped_missing_summary"]
     n = len(rows)
-    failed = sum(r["status"] != "ok" for r in rows)
-    return {"n_calls": n, "n_failed_after_retries": failed,
-            "failure_rate": failed / n if n else 0.0,
+    # A judge call with status == "validation_error" parsed cleanly and retains all valid
+    # sibling claims (dropping only failed claims pairwise across arms per §§2.3, 6).
+    unusable = sum(r["status"] not in ("ok", "validation_error") for r in rows)
+    strict_failed = sum(r["status"] != "ok" for r in rows)
+    return {"n_calls": n, "n_failed_after_retries": unusable,
+            "n_strict_non_ok": strict_failed,
+            "failure_rate": unusable / n if n else 0.0,
+            "strict_non_ok_rate": strict_failed / n if n else 0.0,
             "by_status": dict(Counter(r["status"] for r in rows))}
+
+
+def _cache_share_from_usage(usages: list[dict[str, Any]]) -> float:
+    reads = sum(cached_input_tokens({"usage": u}) for u in usages if u)
+    total = sum(total_input_tokens({"usage": u}) for u in usages if u)
+    return reads / total if total else 0.0
 
 
 def pilot_health(summaries: list[dict], extractions: list[dict], judgments: list[dict],
@@ -380,7 +394,9 @@ def pilot_health(summaries: list[dict], extractions: list[dict], judgments: list
     main = [j for j in judgments if not j.get("retest")]
     all_calls = summaries + [x for x in extractions if "attempt" in x] + judgments
     n_calls = len(all_calls)
-    parse_ok = sum(c["status"] == "ok" for c in all_calls) / n_calls if n_calls else 0.0
+    parse_ok = sum(c["status"] in ("ok", "validation_error")
+                   for c in all_calls) / n_calls if n_calls else 0.0
+    strict_ok = sum(c["status"] == "ok" for c in all_calls) / n_calls if n_calls else 0.0
     refusals = sum(c["status"] == "refusal" for c in all_calls) / n_calls if n_calls else 0.0
     quote_validity: dict[str, float] = {}
     for (j, arm), rows in _group(judgments, ("judge", "arm")).items():
@@ -395,12 +411,19 @@ def pilot_health(summaries: list[dict], extractions: list[dict], judgments: list
     lo, hi = crit["summary_words_range"]
     claims = [c for x in extractions for c in x.get("claims", [])]
     mapped = sum(c["mapping_status"] == "mapped" for c in claims) / len(claims) if claims else 0.0
-    cacheable = [c for c in summaries + judgments
-                 if c["status"] == "ok" and not c["cache_hit"] and c["attempt_statuses"]]
-    reads = sum(cached_input_tokens(c) for c in cacheable)
-    total = sum(total_input_tokens(c) for c in cacheable)
+    # Scheduled repeat judge calls (positions 1..3 per case x judge x arm), first-attempt usage,
+    # retaining zero reads and validation failures with telemetry (Amendment 2).
+    repeat_usages = [c.get("first_attempt_usage") or c.get("usage") for c in main
+                     if (c.get("schedule_pos") or 0) >= 1
+                     and (c.get("first_attempt_usage") or c.get("usage"))]
+    warm_usages = [c.get("first_attempt_usage") or c.get("usage") for c in main
+                   if c.get("schedule_pos") == 0
+                   and (c.get("first_attempt_usage") or c.get("usage"))]
+    all_usages = [c.get("usage") for c in summaries + main if c.get("usage")]
+    repeat_cache_share = _cache_share_from_usage(repeat_usages)
     metrics = {
         "parse_success": parse_ok,
+        "strict_ok_rate": strict_ok,
         "quote_validity_by_judge_arm": quote_validity,
         "median_claims_per_summary": statistics.median(n_claims) if n_claims else None,
         "min_claims_per_summary": min(n_claims) if n_claims else None,
@@ -408,7 +431,9 @@ def pilot_health(summaries: list[dict], extractions: list[dict], judgments: list
                                          if words else 0.0),
         "refusal_rate": refusals,
         "source_sentence_validity": mapped,
-        "cache_read_share": reads / total if total else 0.0,
+        "cache_read_share": repeat_cache_share,
+        "cache_read_share_warm_calls": _cache_share_from_usage(warm_usages),
+        "cache_read_share_all_calls": _cache_share_from_usage(all_usages),
         "n_calls": n_calls,
         "retries_by_arm": {arm: sum(r["n_retries"] for r in judgments if r["arm"] == arm)
                            for arm in ARMS_E1},

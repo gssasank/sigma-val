@@ -17,7 +17,7 @@ max_failure_rate_after_retries: 0.02  # hard stop if more than 2% of calls fail 
 workers: 4                            # parallel cases; warm-first within (case, model, prefix)
 
 retries:
-  transport: 2                        # transport / rate-limit / 5xx, exponential backoff
+  transport: 4                        # transport / rate-limit / 5xx, jittered backoff + Retry-After
   backoff_s: 2.0
   schema_or_validation: 2             # identical request re-sent on parse/schema/validator failure
 

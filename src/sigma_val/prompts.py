@@ -382,18 +382,20 @@ def check_judge_record(rec: dict[str, Any], normalized_evidence: str) -> dict[st
     verdict = rec["verdict"]
     quotes = rec["evidence_quotes"]
     errors: list[str] = []
+    logic: list[str] = []
     if verdict in ("supported", "contradicted"):
         if not 1 <= len(quotes) <= 2:
             errors.append(f"{rec['claim_id']}: {verdict} needs 1-2 quotes, got {len(quotes)}")
         for q in quotes:
             if not q.strip():
                 errors.append(f"{rec['claim_id']}: empty quote")
+            elif len(q.split()) > 60:
+                errors.append(f"{rec['claim_id']}: quote exceeds 60 words ({len(q.split())})")
             elif not quote_in_evidence(q, normalized_evidence):
                 errors.append(f"{rec['claim_id']}: quote not found in evidence: {q[:60]!r}")
     elif quotes:
-        errors.append(f"{rec['claim_id']}: insufficient_evidence must have no quotes")
+        logic.append("insufficient_with_quotes")
 
-    logic: list[str] = []
     am, cat = rec["attribution_match"], rec["error_category"]
     if verdict == "supported":
         if am is False:

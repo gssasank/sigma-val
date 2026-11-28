@@ -31,8 +31,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import re
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
@@ -47,6 +49,25 @@ RETRYABLE_CONTENT_STATUSES = ("parse_error", "schema_error", "validation_error")
 NEVER_SEND = frozenset({"temperature", "top_p", "top_k", "fallbacks"})
 STREAM_THRESHOLD = 16_000
 _FORBIDDEN_REASONING = {"default", "none", ""}
+# Shared per-provider in-flight request limits (released before retry backoff sleep).
+_PROVIDER_SEMAPHORES: dict[str, threading.Semaphore] = {
+    "anthropic": threading.Semaphore(4),
+    "openai": threading.Semaphore(6),
+}
+
+
+def _retry_after_seconds(exc: Exception) -> float | None:
+    resp = getattr(exc, "response", None)
+    headers = getattr(resp, "headers", None) if resp is not None else None
+    if not headers:
+        return None
+    raw = headers.get("retry-after") or headers.get("Retry-After")
+    if raw is None:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return None
 
 
 def sha256_hex(text: str) -> str:
@@ -401,11 +422,16 @@ class _BaseClient:
         transport_left = self.max_transport_retries
         content_left = max_validation_retries
         attempt = 0
+        sem = _PROVIDER_SEMAPHORES.get(self.provider)
         while True:
             attempt += 1
             t0 = time.perf_counter()
             try:
-                raw = self._send(params)
+                if sem is not None:
+                    with sem:
+                        raw = self._send(params)
+                else:
+                    raw = self._send(params)
             except Exception as exc:  # SDK APIError and transport errors
                 err = f"{type(exc).__name__}: {exc}"
                 retry = is_retryable_transport(exc) and transport_left > 0
@@ -413,8 +439,10 @@ class _BaseClient:
                                  "retried": retry})
                 if retry:
                     transport_left -= 1
-                    self.sleep(self.backoff_s * 2 ** (self.max_transport_retries
-                                                      - transport_left - 1))
+                    base = self.backoff_s * 2 ** (self.max_transport_retries - transport_left - 1)
+                    ra = _retry_after_seconds(exc)
+                    delay = max(ra, base) if ra is not None else base * random.uniform(0.5, 1.5)
+                    self.sleep(delay)
                     continue
                 return LLMResult(status="api_error", provider=self.provider, model=self.model,
                                  error=err, request_sha256=req_hash, cache_key=full_key,

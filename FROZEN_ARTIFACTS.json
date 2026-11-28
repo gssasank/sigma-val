@@ -2,11 +2,11 @@
   "files": {
     "PREREGISTRATION.md": "56de99afc5446fe1f434de37a6293d06f304c98f6d0720321c08224a358595e7",
     "configs/models.yaml": "4942394272a13c886f76a01c6887d774788d4109e3d108d9660e47d8fa22f03d",
-    "configs/e1_e2.yaml": "a4d5d7d086f1c6ce324ed040ca048a169d632753fcf2ff3c9a832adafb18402e",
+    "configs/e1_e2.yaml": "83b941c47fa7ce5411669ac42b5c08a6af8c7a1d91eedeba5aaa3836ce35b70f",
     "configs/pilot.yaml": "58c27d9763940270d7d8e2d5f6116e202b46147e3d79c413385d78ceae5173e4",
     "data/corpus_manifest.json": "353720f1cd29f1ecf39359c83b0d5eeaed9230d1d291bda265b6b34e8e437b56",
     "data/corpus_stats.json": "54f50e6e721f3ad02d754c960acccc35fa6bdef33edd431345dd78a9a7a9f720",
-    "src/sigma_val/prompts.py": "0807fa09c4b14509c839a60464dc527af9fddf26bfea3c3bb5f250dd81cd1657"
+    "src/sigma_val/prompts.py": "2ddce14b64364efadb3cf5bf01387dd0a60502a64cf9541ca1e69042e1f3609d"
   },
   "prompts": {
     "GEN_SYSTEM": "1885feb0f60861a0abbcdada0b745f7d3c31301e8bef4dbc059e5b4ab28fb25c",
@@ -35,7 +35,7 @@
     "_version": "prereg-v1.0"
   },
   "code": {
-    "commit": "49a45df0077815c8ebb9afc9a3b4b9c5679e44eb",
+    "commit": "ee0dddd19488a0ea06103d047777eb2c12732356",
     "analysis_code_clean": false
   }
 }
