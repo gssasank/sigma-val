@@ -37,6 +37,7 @@ from sigma_val.analysis import (  # noqa: E402
     pair_arms,
     theta1_block,
 )
+from sigma_val.pipeline import load_config  # noqa: E402
 
 RESULTS = ROOT / "results"
 OUT = ROOT / "docs" / "figures"
@@ -44,7 +45,9 @@ OUT = ROOT / "docs" / "figures"
 # Preregistered bootstrap settings (PREREGISTRATION.md section 5).
 ACFG = {"n_resamples": 10_000, "bootstrap_seed": 20261128}
 
-GENERATORS = ["opus55", "sol62", "mini54", "haiku45"]
+_CFG = load_config(ROOT / "configs" / "e1_e2.yaml")
+GENERATORS = list(_CFG["e1"]["generators"])
+JUDGES = list(_CFG["e1"]["judges"])
 STRATA = ["famous_pre", "obscure_pre", "recent"]
 VERDICTS = ["supported", "insufficient_evidence", "contradicted"]
 VERDICT_SHORT = {"supported": "Supported", "insufficient_evidence": "Insufficient",
@@ -102,7 +105,7 @@ def per_judge_decomposition(summary: dict) -> dict:
     paired = pair_arms(flatten_judgments(judgments))
     attach_claim_attrs(paired, claim_index(extractions))
     out = {}
-    for judge in ("gpt55", "sonnet55"):
+    for judge in JUDGES:
         block = theta1_block([p for p in paired if p["judge"] == judge], ACFG)
         saved = summary["e1"]["by_judge"][judge]
         if not np.isclose(block["theta1"]["estimate"], saved["estimate"], atol=1e-9):
@@ -217,23 +220,26 @@ def fig_headline(d: dict, t: dict, theme: str) -> Path:
     s = d["summary"]["e1"]
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.2, 5.6),
                                  gridspec_kw={"width_ratios": [1.1, 1.2], "wspace": 0.66})
-    colors = dict(zip(GENERATORS, t["series"], strict=True))
-    syl = {g: 100 * d["support"]["SYL"][g] for g in GENERATORS}
-    full = {g: 100 * d["support"]["FULL"][g] for g in GENERATORS}
+    # Display generators in FULL-rank order for consistent palette assignment
+    gens = sorted(GENERATORS, key=lambda g: -d["support"]["FULL"][g])
+    colors = dict(zip(gens, t["series"], strict=True))
+    syl = {g: 100 * d["support"]["SYL"][g] for g in gens}
+    full = {g: 100 * d["support"]["FULL"][g] for g in gens}
     rank = d["support"]["rank"]
 
     ax.set_xlim(-1.18, 2.25)
-    ax.set_ylim(50, 101.5)
+    ymin = min(49.0, min(syl.values()) - 5.0)
+    ax.set_ylim(ymin, 102.5)
     for x in (0, 1):
         ax.axvline(x, color=t["grid"], linewidth=1.0, zorder=0)
-    for g in GENERATORS:
+    for g in gens:
         ax.plot([0, 1], [syl[g], full[g]], color=colors[g], linewidth=2.0, zorder=3,
                 solid_capstyle="round")
         ax.scatter([0, 1], [syl[g], full[g]], s=46, color=colors[g], zorder=4,
                    edgecolor=t["bg"], linewidth=1.6)
-    ly = spread([syl[g] for g in GENERATORS], 2.6)
-    ry = spread([full[g] for g in GENERATORS], 2.5)
-    for g, yl, yr in zip(GENERATORS, ly, ry, strict=True):
+    ly = spread([syl[g] for g in gens], 2.6)
+    ry = spread([full[g] for g in gens], 2.5)
+    for g, yl, yr in zip(gens, ly, ry, strict=True):
         ax.text(-0.07, yl, f"{g}  {syl[g]:.1f}%  #{rank['SYL'][g]}", ha="right", va="center",
                 fontsize=9.2, color=t["text"])
         ax.text(1.07, yr, f"#{rank['FULL'][g]}  {full[g]:.1f}%  {g}", ha="left", va="center",
@@ -246,17 +252,18 @@ def fig_headline(d: dict, t: dict, theme: str) -> Path:
     ax.set_ylabel("Claim support rate, pooled over judges (%)", color=t["text2"])
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(axis="y", length=3, colors=t["text2"])
-    ax.set_title("A   Generator ranking inverts when the reference changes")
+    ax.set_title("A   Syllabus grading spreads near-tied models & flips within-lab order")
 
-    inv = {tuple(i["pair"]): i["survival"] for i in d["inversions"]}
-    rows = [("opus55", "mini54"), ("opus55", "haiku45"), ("sol62", "mini54"),
-            ("opus55", "sol62")]
+    invs = sorted(d["inversions"], key=lambda x: -x["survival"])
     lines = ["Inversion survival (exploratory;",
              "10,000 case resamples)"]
-    for a, b in rows:
-        v = inv[(a, b)] * 100
+    for item in invs:
+        a, b = item["pair"]
+        v = item["survival"] * 100
         pct = f"{v:.2f}%" if 99.9 <= v < 100 else f"{v:.1f}%"
         lines.append(f"  {a} > {b}:  {pct}" + ("  (not robust)" if v < 95 else ""))
+    if not invs:
+        lines.append("  no rank inversions observed")
     lo, hi = d["tau_b_ci95"]
     lines.append(f"Kendall τ_b {d['tau_b']:+.2f} [{lo:+.2f}, {hi:+.2f}] (95%)")
     ax.text(0.985, 0.02, "\n".join(lines), transform=ax.transAxes, ha="right", va="bottom",
@@ -268,8 +275,7 @@ def fig_headline(d: dict, t: dict, theme: str) -> Path:
     lv = s["local_verifiers"]
     rows_b = [
         ("LLM judges, pooled", s["primary"]),
-        ("gpt55 judge", pj["gpt55"]),
-        ("sonnet55 judge", pj["sonnet55"]),
+        *[(f"{j} judge", pj[j]) for j in JUDGES],
         ("MiniCheck-Flan-T5-Large (GPU)", lv["minicheck"]),
         ("DeBERTa-v3-large NLI (GPU)", lv["deberta_nli"]),
     ]
@@ -363,9 +369,12 @@ def fig_anatomy(d: dict, t: dict, theme: str) -> Path:
               loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, fontsize=8.3,
               handlelength=1.2)
     th = e1["primary"]["theta1"]["estimate"]
-    un = e1["by_section"]["unmapped"]
-    footer(fig, t, f"Each panel sums to θ₁ = {th:+.2f} pp. Unmapped section omitted "
-           f"({un['n_observations']} observations, {un['estimate']:+.2f} pp).")
+    un = e1["by_section"].get("unmapped")
+    extra = f"Each panel sums to θ₁ = {th:+.2f} pp."
+    if un:
+        extra += (f" Unmapped section omitted ({un['n_observations']} observations, "
+                  f"{un['estimate']:+.2f} pp).")
+    footer(fig, t, extra)
     return save(fig, "section_attribution_anatomy", theme)
 
 
@@ -417,13 +426,14 @@ def fig_transition(d: dict, t: dict, theme: str) -> Path:
     rows = [("All 60 cases", e1["primary"]["theta1"], "header")]
     rows += [(f"{k}  (n = {e1['by_stratum'][k]['n_cases']})", e1["by_stratum"][k], "stratum")
              for k in STRATA]
-    rows += [(f"{k}  (n = {v['n_cases']})", v, "tier")
-             for k, v in e1["by_exposure_tier"].items()]
-    ys = [6.2, 4.6, 3.6, 2.6, 1.0, 0.0]
+    gen_rows = [(f"{g}  (n = {e1['by_generator'][g]['n_cases']})", e1["by_generator"][g], "gen")
+                for g in sorted(GENERATORS, key=lambda g: -e1["by_generator"][g]["estimate"])]
+    rows += gen_rows
+    ys = [8.2, 6.6, 5.6, 4.6, 3.0, 2.0, 1.0, 0.0]
     pooled = e1["primary"]["theta1"]["estimate"]
     bx.axvline(pooled, color=t["axis"], linewidth=1.0, linestyle=(0, (3, 3)), zorder=1)
     bx.axvline(10, color=t["red"], linewidth=1.0, linestyle=(0, (1, 2)), zorder=1)
-    bx.text(10.3, 6.95, "+10 pp\nmagnitude bar", fontsize=7.5, color=t["text2"], va="top")
+    bx.text(10.3, 8.95, "+10 pp\nmagnitude bar", fontsize=7.5, color=t["text2"], va="top")
     for (_label, b, kind), y in zip(rows, ys, strict=True):
         lo, hi = b["ci975"]
         col = t["text"] if kind == "header" else t["series"][0]
@@ -432,18 +442,18 @@ def fig_transition(d: dict, t: dict, theme: str) -> Path:
                     markersize=7, markeredgecolor=t["bg"], markeredgewidth=1.4, zorder=3)
         bx.text(hi + 0.8, y, ci_str(b), va="center", ha="left", fontsize=8.8, color=t["text"])
     bx.set_yticks(ys, [r[0] for r in rows], fontsize=9.2)
-    bx.text(-0.02, 5.35, "Corpus stratum", transform=bx.get_yaxis_transform(), ha="right",
+    bx.text(-0.02, 7.35, "Corpus stratum", transform=bx.get_yaxis_transform(), ha="right",
             va="center", fontsize=8.6, color=t["text2"], style="italic")
-    bx.text(-0.02, 1.75, "Exposure tier (per generator)", transform=bx.get_yaxis_transform(),
+    bx.text(-0.02, 3.75, "Generator", transform=bx.get_yaxis_transform(),
             ha="right", va="center", fontsize=8.6, color=t["text2"], style="italic")
-    bx.set_xlim(0, 60)
-    bx.set_ylim(-0.6, 7.0)
+    bx.set_xlim(0, 62)
+    bx.set_ylim(-0.6, 9.0)
     bx.set_xticks([0, 10, 20, 30, 40])
     bx.set_xlabel(r"$\theta_1$ (pp)", color=t["text2"])
     xgrid(bx, t)
     bx.spines["left"].set_visible(False)
-    bx.set_title(r"B   $\theta_1$ by stratum and exposure tier (exploratory)", pad=21)
-    footer(fig, t, "provably_unseen covers only the 20 recent cases for haiku45 and mini54.")
+    bx.set_title(r"B   $\theta_1$ by corpus stratum and generator (exploratory)", pad=21)
+    footer(fig, t)
     return save(fig, "transition_and_strata", theme)
 
 

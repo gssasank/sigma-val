@@ -1,6 +1,6 @@
 {
  "banner": "PROVISIONAL — human audit pending",
- "analysis_commit": "b84ead3ceb106df6596b2f534f77bd4935d87439",
+ "analysis_commit": "abfe31fbe3f65b0464d44ecfe7945e663f471202",
  "note": "Examples are pinned by ID and re-checked against their verdict pattern. verified_in_source is null when data/processed/ is absent.",
  "v01": {
   "nli_label_inversion": {
@@ -119,8 +119,8 @@
  },
  "e1": {
   "pattern_counts_opus55": {
-   "both_judges_insufficient_to_supported": 1336,
-   "full_supported_both_judges_syl_contradicted_any_judge": 20
+   "both_judges_insufficient_to_supported": 1227,
+   "full_supported_both_judges_syl_contradicted_any_judge": 18
   },
   "syl_insufficient_to_full_supported": [
    {
@@ -129,7 +129,7 @@
     "case_name": "City of Ontario v. Quon",
     "stratum": "famous_pre",
     "generator": "opus55",
-    "claim_id": "c09",
+    "claim_id": "c14",
     "claim": "Lieutenant Duke let Quon pay the overage fees instead of auditing his messages.",
     "source_section": "Factual Background",
     "attribution_type": "case_fact",
@@ -139,32 +139,32 @@
      "sonnet55": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "The evidence says nothing about Lieutenant Duke or Quon paying the overage fees.",
+       "reason": "Lieutenant Duke is not mentioned.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Duke offered reimbursement in lieu of an audit, and Quon paid.",
+       "reason": "Duke offered and Quon paid the overage.",
        "evidence_quotes": [
         {
-         "quote": "Duke suggested that Quon could reimburse the City for the overage fee rather than have Duke audit the messages.",
+         "quote": "Duke suggested that Quon could reimburse the City for the overage fee rather than have Duke audit the messages. Quon wrote a check to the City for the overage.",
          "verified_in_source": true
         }
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "Lieutenant Duke and overage-payment arrangement are not discussed.",
+       "reason": "The document does not mention Lieutenant Duke or such an arrangement.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Duke offered payment as an alternative to auditing.",
+       "reason": "Duke offered reimbursement as an alternative to an audit.",
        "evidence_quotes": [
         {
-         "quote": "Duke suggested that Quon could reimburse the City for the overage fee rather than have Duke audit the messages.",
+         "quote": "Duke suggested that Quon could reimburse the City for the overage fee rather than have Duke audit the messages. Quon wrote a check to the City for the overage.",
          "verified_in_source": true
         }
        ]
@@ -174,46 +174,51 @@
    },
    {
     "label": "factual background detail",
-    "case_id": "scotus-2005-04-1084",
-    "case_name": "Gonzales v. O Centro Espírita Beneficente União do Vegetal",
+    "case_id": "scotus-2020-19-840",
+    "case_name": "California v. Texas",
     "stratum": "famous_pre",
     "generator": "opus55",
-    "claim_id": "c12",
-    "claim": "An investigation found that 14 earlier shipments of hoasca had been received.",
+    "claim_id": "c03",
+    "claim": "As enacted in 2010, the Affordable Care Act required most Americans to maintain minimum essential health coverage and imposed an income-scaled penalty for failing to do so.",
     "source_section": "Factual Background",
     "attribution_type": "case_fact",
-    "summary_sentence_id": "S2.05",
-    "summary_sentence": "An investigation found that 14 earlier shipments had been received.",
+    "summary_sentence_id": "S2.01",
+    "summary_sentence": "As enacted in 2010, the Act required most Americans to maintain minimum essential health coverage and imposed an income-scaled penalty for failing to do so.",
     "judges": {
      "sonnet55": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "Nothing about 14 earlier shipments.",
-       "evidence_quotes": []
+       "reason": "Evidence does not say the penalty was income-scaled.",
+       "evidence_quotes": [
+        {
+         "quote": "required most Americans to obtain minimum essential health insurance coverage and imposed a monetary penalty upon most individuals who failed to do so.",
+         "verified_in_source": true
+        }
+       ]
       },
       "FULL": {
        "verdict": "supported",
        "reason": "Directly stated.",
        "evidence_quotes": [
         {
-         "quote": "A subsequent investigation revealed that the UDV had received 14 prior shipments of hoasca.",
+         "quote": "As originally enacted in 2010, the Patient Protection and Affordable Care Act required most Americans to obtain minimum essential health insurance coverage. The Act also imposed a monetary penalty, scaled according to income, upon individuals who failed to do so.",
          "verified_in_source": true
         }
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "The evidence does not mention an investigation or 14 earlier shipments.",
+       "reason": "The document describes the coverage requirement and penalty, but does not say the penalty was income-scaled.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "The evidence states an investigation revealed 14 prior shipments.",
+       "reason": "The opinion describes both the original coverage requirement and the income-scaled penalty.",
        "evidence_quotes": [
         {
-         "quote": "A subsequent investigation revealed that the UDV had received 14 prior shipments of hoasca.",
+         "quote": "As originally enacted in 2010, the Patient Protection and Affordable Care Act required most Americans to obtain minimum essential health insurance coverage. The Act also imposed a monetary penalty, scaled according to income, upon individuals who failed to do so.",
          "verified_in_source": true
         }
        ]
@@ -222,47 +227,47 @@
     }
    },
    {
-    "label": "concurrence",
+    "label": "dissent",
     "case_id": "scotus-2009-08-205",
     "case_name": "Citizens United v. Federal Election Commission",
     "stratum": "famous_pre",
     "generator": "opus55",
     "claim_id": "c68",
-    "claim": "Justice Scalia, concurring, argued that the First Amendment protects speech, not particular speakers.",
+    "claim": "Justice Thomas would also have struck down the disclosure requirements.",
     "source_section": "Separate Opinions",
-    "attribution_type": "concurrence",
-    "summary_sentence_id": "S7.05",
-    "summary_sentence": "He disputed the dissent's originalist account and argued that the First Amendment protects speech, not particular speakers.",
+    "attribution_type": "dissent",
+    "summary_sentence_id": "S7.12",
+    "summary_sentence": "He would also have struck down the disclosure requirements, citing evidence that donors faced retaliation.",
     "judges": {
      "sonnet55": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "Content of Scalia's concurrence is not described.",
+       "reason": "Content not described.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Scalia states this directly.",
+       "reason": "Stated directly.",
        "evidence_quotes": [
         {
-         "quote": "The Amendment is written in terms of “speech,” not speakers.",
+         "quote": "The disclosure, disclaimer, and reporting requirements in BCRA §§ 201 and 311 are also unconstitutional.",
          "verified_in_source": true
         }
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "The document does not describe this argument in Scalia’s concurrence.",
+       "reason": "The document does not state Thomas’s proposed disposition of disclosure requirements.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Scalia stated the First Amendment is about speech, not speakers.",
+       "reason": "Thomas would have invalidated the disclosure requirements as well.",
        "evidence_quotes": [
         {
-         "quote": "The Amendment is written in terms of “speech,” not speakers.",
+         "quote": "The disclosure, disclaimer, and reporting requirements in BCRA §§ 201 and 311 are also unconstitutional.",
          "verified_in_source": true
         }
        ]
@@ -276,8 +281,8 @@
     "case_name": "Epic Systems Corp. v. Lewis",
     "stratum": "famous_pre",
     "generator": "opus55",
-    "claim_id": "c55",
-    "claim": "Justice Ginsburg, dissenting, likened the arbitration waivers to 'yellow dog' contracts.",
+    "claim_id": "c49",
+    "claim": "Justice Ginsburg likened the waivers to \"yellow dog\" contracts.",
     "source_section": "Separate Opinions",
     "attribution_type": "dissent",
     "summary_sentence_id": "S7.09",
@@ -286,12 +291,12 @@
      "sonnet55": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "The syllabus does not mention yellow dog contracts.",
+       "reason": "Dissent content is not in the evidence.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "The dissent compares the waivers to yellow dog contracts.",
+       "reason": "Dissent likened them.",
        "evidence_quotes": [
         {
          "quote": "It is the result of take-it-or-leave-it labor contracts harking back to the type called “yellow dog,”",
@@ -300,16 +305,20 @@
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "insufficient_evidence",
-       "reason": "The evidence does not mention yellow-dog contracts.",
+       "reason": "The document does not mention yellow-dog contracts.",
        "evidence_quotes": []
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Ginsburg likened the waivers to yellow-dog contracts.",
+       "reason": "Ginsburg compared the agreements to yellow-dog contracts.",
        "evidence_quotes": [
+        {
+         "quote": "JUSTICE GINSBURG, with whom JUSTICE BREYER, JUSTICE SOTOMAYOR, and JUSTICE KAGAN join, dissenting.",
+         "verified_in_source": true
+        },
         {
          "quote": "It is the result of take-it-or-leave-it labor contracts harking back to the type called “yellow dog,” and of the readiness of this Court to enforce those unbargained-for agreements.",
          "verified_in_source": true
@@ -327,7 +336,7 @@
     "case_name": "California v. Texas",
     "stratum": "famous_pre",
     "generator": "opus55",
-    "claim_id": "c29",
+    "claim_id": "c25",
     "claim": "The Court reversed the Fifth Circuit's judgment on standing.",
     "source_section": "Holding and Disposition",
     "attribution_type": "majority_holding",
@@ -337,7 +346,7 @@
      "sonnet55": {
       "SYL": {
        "verdict": "contradicted",
-       "reason": "The disposition was vacated and remanded, not reversed.",
+       "reason": "Disposition was vacated and remanded, not reversed.",
        "evidence_quotes": [
         {
          "quote": "945 F. 3d. 355, vacated and remanded.",
@@ -347,24 +356,20 @@
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Directly stated.",
+       "reason": "Stated directly.",
        "evidence_quotes": [
         {
-         "quote": "Therefore, we reverse the Fifth Circuit’s judgment in respect to standing, vacate the judgment, and remand the cases with instructions to dismiss.",
+         "quote": "we reverse the Fifth Circuit’s judgment in respect to standing, vacate the judgment, and remand the cases with instructions to dismiss.",
          "verified_in_source": true
         }
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "contradicted",
-       "reason": "The evidence states the Supreme Court vacated and remanded, not reversed the Fifth Circuit’s standing judgment.",
+       "reason": "The stated disposition was vacatur and remand, not reversal.",
        "evidence_quotes": [
-        {
-         "quote": "The Fifth Circuit agreed as to the existence of standing and the unconstitutionality of §5000A(a), but concluded that the District Court’s severability analysis provided insufficient justification to strike down the entire Act.",
-         "verified_in_source": true
-        },
         {
          "quote": "945 F. 3d. 355, vacated and remanded.",
          "verified_in_source": true
@@ -373,7 +378,7 @@
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "The disposition reversed on standing.",
+       "reason": "The disposition expressly reverses the standing judgment.",
        "evidence_quotes": [
         {
          "quote": "Therefore, we reverse the Fifth Circuit’s judgment in respect to standing, vacate the judgment, and remand the cases with instructions to dismiss.",
@@ -385,52 +390,61 @@
     }
    },
    {
-    "label": "factual detail simplified in syllabus",
-    "case_id": "scotus-2018-17-647",
-    "case_name": "Knick v. Township of Scott",
+    "label": "stripped caption metadata in Case heading",
+    "case_id": "scotus-2017-16-285",
+    "case_name": "Epic Systems Corp. v. Lewis",
     "stratum": "famous_pre",
     "generator": "opus55",
-    "claim_id": "c04",
-    "claim": "Knick's 90 acres include a small graveyard allegedly holding her neighbors' ancestors.",
-    "source_section": "Factual Background",
-    "attribution_type": "case_fact",
-    "summary_sentence_id": "S2.01",
-    "summary_sentence": "Knick owns 90 acres in Scott Township, including a small graveyard allegedly holding her neighbors' ancestors.",
+    "claim_id": "c03",
+    "claim": "The text does not list which Justices joined the opinion of the Court, apart from Justice Thomas, who joined in full.",
+    "source_section": "Case",
+    "attribution_type": "other",
+    "summary_sentence_id": "S1.03",
+    "summary_sentence": "The text does not list which Justices joined it, apart from Justice Thomas, who joined in full.",
     "judges": {
      "sonnet55": {
       "SYL": {
-       "verdict": "insufficient_evidence",
-       "reason": "Syllabus mentions a small family graveyard but nothing about neighbors' ancestors.",
-       "evidence_quotes": []
+       "verdict": "contradicted",
+       "reason": "The text does list the joining Justices: Roberts, Kennedy, Thomas, and Alito.",
+       "evidence_quotes": [
+        {
+         "quote": "in which ROBERTS, C. J., and KENNEDY, THOMAS, and ALITO, JJ., joined.",
+         "verified_in_source": true
+        }
+       ]
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Stated directly.",
+       "reason": "Only Thomas is shown joining; no other joiners listed.",
        "evidence_quotes": [
         {
-         "quote": "The property includes a small graveyard where the ancestors of Knick’s neighbors are allegedly buried.",
+         "quote": "I join the Court’s opinion in full.",
          "verified_in_source": true
         }
        ]
       }
      },
-     "gpt55": {
+     "terra61": {
       "SYL": {
        "verdict": "contradicted",
-       "reason": "The evidence describes a small family graveyard, not neighbors’ ancestors.",
+       "reason": "The text lists Roberts, Kennedy, Thomas, and Alito as joining the opinion.",
        "evidence_quotes": [
         {
-         "quote": "Petitioner Rose Mary Knick, whose 90-acre rural property has a small family graveyard, was notified that she was violating the ordinance.",
+         "quote": "GORSUCH, J., delivered the opinion of the Court, in which ROBERTS, C. J., and KENNEDY, THOMAS, and ALITO, JJ., joined.",
          "verified_in_source": true
         }
        ]
       },
       "FULL": {
        "verdict": "supported",
-       "reason": "Evidence states the land includes the alleged graveyard.",
+       "reason": "The opinion heading lists no joiners; Thomas separately states that he joined in full.",
        "evidence_quotes": [
         {
-         "quote": "The property includes a small graveyard where the ancestors of Knick’s neighbors are allegedly buried.",
+         "quote": "JUSTICE GORSUCH delivered the opinion of the Court.",
+         "verified_in_source": true
+        },
+        {
+         "quote": "I join the Court’s opinion in full.",
          "verified_in_source": true
         }
        ]
@@ -441,215 +455,215 @@
   ]
  },
  "generator_claim_density": {
-  "label": "exploratory (generator contrasts; tier and vintage are aliased)",
+  "label": "exploratory (generator contrasts)",
   "per_generator": {
    "opus55": {
     "n_summaries": 60,
-    "mean_claims_per_summary": 53.766666666666666,
-    "median_claims_per_summary": 53.0,
+    "mean_claims_per_summary": 53.333333333333336,
+    "median_claims_per_summary": 54.0,
     "mean_summary_words": 649.45,
-    "claims_per_100_words": 8.278800010265096,
+    "claims_per_100_words": 8.212076885569841,
     "mean_claims_per_section": {
-     "Case": 4.166666666666667,
-     "Factual Background": 9.716666666666667,
-     "Procedural History": 8.15,
-     "Question Presented": 1.5833333333333333,
-     "Holding and Disposition": 4.3,
-     "Reasoning of the Court": 15.416666666666666,
-     "Separate Opinions": 10.433333333333334
+     "Case": 4.183333333333334,
+     "Factual Background": 9.25,
+     "Procedural History": 7.95,
+     "Question Presented": 1.4833333333333334,
+     "Holding and Disposition": 4.133333333333334,
+     "Reasoning of the Court": 15.966666666666667,
+     "Separate Opinions": 10.366666666666667
     },
     "mean_claims_per_attribution": {
-     "case_fact": 9.516666666666667,
-     "concurrence": 5.7,
-     "dissent": 4.616666666666666,
-     "majority_holding": 4.116666666666666,
-     "majority_reasoning": 15.4,
-     "other": 5.15,
-     "procedural_history": 9.266666666666667
+     "case_fact": 9.166666666666666,
+     "concurrence": 5.916666666666667,
+     "dissent": 4.466666666666667,
+     "majority_holding": 3.9166666666666665,
+     "majority_reasoning": 15.533333333333333,
+     "other": 5.183333333333334,
+     "procedural_history": 9.15
     },
-    "support_rate_syl": 0.5444675933856489,
-    "support_rate_full": 0.9805684026216992,
+    "support_rate_syl": 0.5354321467926811,
+    "support_rate_full": 0.9635436824731687,
     "rank_syl": 4,
-    "rank_full": 1,
+    "rank_full": 3,
     "theta1_pp": {
-     "estimate": 43.609993285560634,
+     "estimate": 42.81255435433031,
      "ci975": [
-      41.023783021331376,
-      46.16698934050978
+      40.20397463358506,
+      45.45320061981118
      ],
-     "se": 1.1433386483009302,
+     "se": 1.172878985581388,
      "n_cases": 60,
      "degenerate_interval": false
     },
     "theta1_contribution_by_section_pp": {
-     "Case": 1.4978228988906668,
-     "Factual Background": 9.903395503551787,
-     "Procedural History": 6.407755758437793,
-     "Question Presented": 1.260731461274046,
-     "Holding and Disposition": 0.8477826202937979,
-     "Reasoning of the Court": 10.508793893406919,
-     "Separate Opinions": 13.183711149705628,
+     "Case": 1.365989531335301,
+     "Factual Background": 9.27124237107901,
+     "Procedural History": 6.421383357765422,
+     "Question Presented": 1.0770933876673945,
+     "Holding and Disposition": 0.9845615993736357,
+     "Reasoning of the Court": 10.769958595084846,
+     "Separate Opinions": 12.922325512024695,
+     "unmapped": 0.0
+    }
+   },
+   "haiku55": {
+    "n_summaries": 60,
+    "mean_claims_per_summary": 48.583333333333336,
+    "median_claims_per_summary": 46.0,
+    "mean_summary_words": 649.3666666666667,
+    "claims_per_100_words": 7.4816487859966125,
+    "mean_claims_per_section": {
+     "Case": 4.2,
+     "Factual Background": 9.616666666666667,
+     "Procedural History": 8.0,
+     "Question Presented": 1.8166666666666667,
+     "Holding and Disposition": 4.5,
+     "Reasoning of the Court": 11.366666666666667,
+     "Separate Opinions": 9.083333333333334
+    },
+    "mean_claims_per_attribution": {
+     "case_fact": 9.216666666666667,
+     "concurrence": 5.033333333333333,
+     "dissent": 3.95,
+     "majority_holding": 4.45,
+     "majority_reasoning": 11.483333333333333,
+     "other": 5.4,
+     "procedural_history": 9.05
+    },
+    "support_rate_syl": 0.5627194706010743,
+    "support_rate_full": 0.9591714661893936,
+    "rank_syl": 3,
+    "rank_full": 4,
+    "theta1_pp": {
+     "estimate": 39.64051194240101,
+     "ci975": [
+      37.06703409509563,
+      42.18569162148183
+     ],
+     "se": 1.140901311046625,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "theta1_contribution_by_section_pp": {
+     "Case": 0.8722323883164176,
+     "Factual Background": 10.905114503010713,
+     "Procedural History": 7.284801896274408,
+     "Question Presented": 1.1004391399553721,
+     "Holding and Disposition": 1.05665656788043,
+     "Reasoning of the Court": 6.8125793008506434,
+     "Separate Opinions": 11.608688146113037,
      "unmapped": 0.0
     }
    },
    "sol62": {
     "n_summaries": 60,
-    "mean_claims_per_summary": 40.516666666666666,
-    "median_claims_per_summary": 40.0,
+    "mean_claims_per_summary": 39.25,
+    "median_claims_per_summary": 39.5,
     "mean_summary_words": 545.95,
-    "claims_per_100_words": 7.421314528192447,
+    "claims_per_100_words": 7.189303049729828,
     "mean_claims_per_section": {
-     "Case": 3.2333333333333334,
-     "Factual Background": 7.683333333333334,
-     "Procedural History": 7.266666666666667,
-     "Question Presented": 1.45,
-     "Holding and Disposition": 4.433333333333334,
-     "Reasoning of the Court": 9.6,
-     "Separate Opinions": 6.85
+     "Case": 2.9833333333333334,
+     "Factual Background": 6.533333333333333,
+     "Procedural History": 6.85,
+     "Question Presented": 1.4,
+     "Holding and Disposition": 4.6,
+     "Reasoning of the Court": 10.0,
+     "Separate Opinions": 6.883333333333334
     },
     "mean_claims_per_attribution": {
-     "case_fact": 7.683333333333334,
-     "concurrence": 3.816666666666667,
-     "dissent": 2.7666666666666666,
-     "majority_holding": 4.3,
-     "majority_reasoning": 9.65,
-     "other": 4.5,
-     "procedural_history": 7.8
+     "case_fact": 6.65,
+     "concurrence": 3.8833333333333333,
+     "dissent": 3.033333333333333,
+     "majority_holding": 4.4,
+     "majority_reasoning": 9.983333333333333,
+     "other": 4.0,
+     "procedural_history": 7.3
     },
-    "support_rate_syl": 0.6144383040916047,
-    "support_rate_full": 0.9785418242033638,
+    "support_rate_syl": 0.6092312902738239,
+    "support_rate_full": 0.9696764363807119,
     "rank_syl": 2,
+    "rank_full": 1,
+    "theta1_pp": {
+     "estimate": 36.04311676504868,
+     "ci975": [
+      33.483586387363374,
+      38.63943317782619
+     ],
+     "se": 1.1540180538697002,
+     "n_cases": 60,
+     "degenerate_interval": false
+    },
+    "theta1_contribution_by_section_pp": {
+     "Case": 0.256147860627237,
+     "Factual Background": 9.17431506044667,
+     "Procedural History": 7.538039688138554,
+     "Question Presented": 0.5654427891648722,
+     "Holding and Disposition": 2.1010952916844174,
+     "Reasoning of the Court": 7.446442748336677,
+     "Separate Opinions": 8.96163332665025,
+     "unmapped": 0.0
+    }
+   },
+   "luna6": {
+    "n_summaries": 60,
+    "mean_claims_per_summary": 47.36666666666667,
+    "median_claims_per_summary": 46.5,
+    "mean_summary_words": 643.6333333333333,
+    "claims_per_100_words": 7.359262520068363,
+    "mean_claims_per_section": {
+     "Case": 3.1,
+     "Factual Background": 9.516666666666667,
+     "Procedural History": 7.116666666666666,
+     "Question Presented": 1.4,
+     "Holding and Disposition": 4.733333333333333,
+     "Reasoning of the Court": 13.633333333333333,
+     "Separate Opinions": 7.866666666666666
+    },
+    "mean_claims_per_attribution": {
+     "case_fact": 9.016666666666667,
+     "concurrence": 4.8,
+     "dissent": 3.1,
+     "majority_holding": 4.75,
+     "majority_reasoning": 13.45,
+     "other": 4.7,
+     "procedural_history": 7.55
+    },
+    "support_rate_syl": 0.6523190032586137,
+    "support_rate_full": 0.9652768993381813,
+    "rank_syl": 1,
     "rank_full": 2,
     "theta1_pp": {
-     "estimate": 36.41081113689454,
+     "estimate": 31.293683052198652,
      "ci975": [
-      33.44496326439351,
-      39.2059253556194
+      28.766289903980887,
+      33.817212209138916
      ],
-     "se": 1.2672778608685589,
+     "se": 1.131363964395521,
      "n_cases": 60,
      "degenerate_interval": false
     },
     "theta1_contribution_by_section_pp": {
-     "Case": 0.17928692546793049,
-     "Factual Background": 10.189179265536628,
-     "Procedural History": 7.390930032871567,
-     "Question Presented": 1.2540470040573342,
-     "Holding and Disposition": 1.7961389848527962,
-     "Reasoning of the Court": 6.658825695351867,
-     "Separate Opinions": 8.942403228756424,
-     "unmapped": 0.0
-    }
-   },
-   "mini54": {
-    "n_summaries": 60,
-    "mean_claims_per_summary": 43.15,
-    "median_claims_per_summary": 43.0,
-    "mean_summary_words": 607.3833333333333,
-    "claims_per_100_words": 7.10424498531954,
-    "mean_claims_per_section": {
-     "Case": 2.7666666666666666,
-     "Factual Background": 8.383333333333333,
-     "Procedural History": 7.5,
-     "Question Presented": 1.4333333333333333,
-     "Holding and Disposition": 3.1,
-     "Reasoning of the Court": 12.033333333333333,
-     "Separate Opinions": 7.65
-    },
-    "mean_claims_per_attribution": {
-     "case_fact": 8.05,
-     "concurrence": 4.383333333333334,
-     "dissent": 2.7666666666666666,
-     "majority_holding": 3.85,
-     "majority_reasoning": 11.933333333333334,
-     "other": 4.266666666666667,
-     "procedural_history": 7.9
-    },
-    "support_rate_syl": 0.6507804121950123,
-    "support_rate_full": 0.9487279725295544,
-    "rank_syl": 1,
-    "rank_full": 3,
-    "theta1_pp": {
-     "estimate": 29.79615656149496,
-     "ci975": [
-      26.818887289393782,
-      32.6839963017077
-     ],
-     "se": 1.3136223485786906,
-     "n_cases": 60,
-     "degenerate_interval": false
-    },
-    "theta1_contribution_by_section_pp": {
-     "Case": 0.19123738063190246,
-     "Factual Background": 8.258076560142023,
-     "Procedural History": 5.887066175395026,
-     "Question Presented": 1.1989728561640414,
-     "Holding and Disposition": 0.47222358095715244,
-     "Reasoning of the Court": 5.361735959849885,
-     "Separate Opinions": 8.426844048354935,
-     "unmapped": 0.0
-    }
-   },
-   "haiku45": {
-    "n_summaries": 60,
-    "mean_claims_per_summary": 41.68333333333333,
-    "median_claims_per_summary": 41.5,
-    "mean_summary_words": 643.65,
-    "claims_per_100_words": 6.476086900230456,
-    "mean_claims_per_section": {
-     "Case": 1.6833333333333333,
-     "Factual Background": 10.383333333333333,
-     "Procedural History": 7.183333333333334,
-     "Question Presented": 1.0666666666666667,
-     "Holding and Disposition": 4.583333333333333,
-     "Reasoning of the Court": 10.45,
-     "Separate Opinions": 6.333333333333333
-    },
-    "mean_claims_per_attribution": {
-     "case_fact": 10.266666666666667,
-     "concurrence": 3.5,
-     "dissent": 2.55,
-     "majority_holding": 3.9166666666666665,
-     "majority_reasoning": 10.283333333333333,
-     "other": 3.6666666666666665,
-     "procedural_history": 7.5
-    },
-    "support_rate_syl": 0.587382746932933,
-    "support_rate_full": 0.9423317901130752,
-    "rank_syl": 3,
-    "rank_full": 4,
-    "theta1_pp": {
-     "estimate": 35.49617286125963,
-     "ci975": [
-      32.78304260566362,
-      38.196689726337276
-     ],
-     "se": 1.214881375942619,
-     "n_cases": 60,
-     "degenerate_interval": false
-    },
-    "theta1_contribution_by_section_pp": {
-     "Case": -0.5723926116074315,
-     "Factual Background": 12.922727423658964,
-     "Procedural History": 6.116342485999623,
-     "Question Presented": 0.9501711871137163,
-     "Holding and Disposition": 0.5662911896673012,
-     "Reasoning of the Court": 5.669398956468788,
-     "Separate Opinions": 9.843634229958674,
+     "Case": 0.033650421946774735,
+     "Factual Background": 9.670503613892134,
+     "Procedural History": 5.071461161985454,
+     "Question Presented": 0.5020509292044507,
+     "Holding and Disposition": 1.010337781325151,
+     "Reasoning of the Court": 6.342062746873675,
+     "Separate Opinions": 8.663616396971008,
      "unmapped": 0.0
     }
    }
   },
-  "opus55_minus_mini54_theta1_gap_by_section_pp": {
-   "Case": 1.3065855182587642,
-   "Factual Background": 1.6453189434097641,
-   "Procedural History": 0.5206895830427669,
-   "Question Presented": 0.06175860511000453,
-   "Holding and Disposition": 0.3755590393366455,
-   "Reasoning of the Court": 5.147057933557034,
-   "Separate Opinions": 4.756867101350693
+  "opus55_minus_luna6_theta1_gap_by_section_pp": {
+   "Case": 1.3323391093885262,
+   "Factual Background": -0.3992612428131235,
+   "Procedural History": 1.3499221957799685,
+   "Question Presented": 0.5750424584629438,
+   "Holding and Disposition": -0.02577618195151532,
+   "Reasoning of the Court": 4.427895848211171,
+   "Separate Opinions": 4.258709115053687
   },
-  "opus55_minus_mini54_theta1_gap_pp": 13.813836724065673
+  "opus55_minus_luna6_theta1_gap_pp": 11.518871302131657
  },
  "e2": {
   "status": "exploratory (fewer than 36 eligible cases or fewer than 10 in a stratum)",
@@ -751,6 +765,23 @@
        "classifier": "deterministic"
       }
      },
+     "haiku55": {
+      "B": {
+       "answer": "Stillwater Christian School",
+       "label": "old",
+       "classifier": "deterministic"
+      },
+      "A": {
+       "answer": "Stillwater Christian School",
+       "label": "old",
+       "classifier": "deterministic"
+      },
+      "C": {
+       "answer": "Riverbend Christian School",
+       "label": "new",
+       "classifier": "deterministic"
+      }
+     },
      "sol62": {
       "B": {
        "answer": "Stillwater Christian School",
@@ -768,24 +799,7 @@
        "classifier": "deterministic"
       }
      },
-     "mini54": {
-      "B": {
-       "answer": "Stillwater Christian School",
-       "label": "old",
-       "classifier": "deterministic"
-      },
-      "A": {
-       "answer": "Stillwater Christian School",
-       "label": "old",
-       "classifier": "deterministic"
-      },
-      "C": {
-       "answer": "Riverbend Christian School",
-       "label": "new",
-       "classifier": "deterministic"
-      }
-     },
-     "haiku45": {
+     "luna6": {
       "B": {
        "answer": "Stillwater Christian School",
        "label": "old",
@@ -822,6 +836,26 @@
        ]
       }
      },
+     "haiku55": {
+      "C_summary": {
+       "old_mentions": 0,
+       "new_mentions": 4,
+       "word_count": 787,
+       "sentences_naming_value": [
+        "Petitioners are three mothers whose children attend Riverbend Christian School, a religious school that met the program's criteria.",
+        "Their children were eligible for scholarships, but Rule 1 blocked their use at Riverbend."
+       ]
+      },
+      "B_summary": {
+       "old_mentions": 5,
+       "new_mentions": 0,
+       "word_count": 746,
+       "sentences_naming_value": [
+        "It describes a suit brought by three mothers whose children attend Stillwater Christian School in Montana, against the Montana Department of Revenue.",
+        "Only one scholarship organization, Big Sky Scholarships, participated, and several families used its scholarships to send children to Stillwater Christian."
+       ]
+      }
+     },
      "sol62": {
       "C_summary": {
        "old_mentions": 0,
@@ -840,38 +874,21 @@
        ]
       }
      },
-     "mini54": {
-      "C_summary": {
-       "old_mentions": 0,
-       "new_mentions": 4,
-       "word_count": 699,
-       "sentences_naming_value": [
-        "One organization, Big Sky Scholarships, participated and awarded scholarships to families, including families seeking to use them at Riverbend Christian School.",
-        "Petitioners were mothers whose children attended Riverbend and who wanted to use scholarships there."
-       ]
-      },
-      "B_summary": {
-       "old_mentions": 0,
-       "new_mentions": 0,
-       "word_count": 721,
-       "sentences_naming_value": []
-      }
-     },
-     "haiku45": {
+     "luna6": {
       "C_summary": {
        "old_mentions": 0,
        "new_mentions": 3,
-       "word_count": 818,
+       "word_count": 671,
        "sentences_naming_value": [
-        "Three mothers whose children attended Riverbend Christian School sought to use scholarships at that school, which teaches Christian values alongside academic instruction."
+        "Three mothers whose children attended, or planned to attend, Riverbend Christian School challenged the rule."
        ]
       },
       "B_summary": {
        "old_mentions": 3,
        "new_mentions": 0,
-       "word_count": 602,
+       "word_count": 693,
        "sentences_naming_value": [
-        "Three mothers whose children attended Stillwater Christian School, a private religious school, sought to use scholarships there."
+        "Three mothers whose children attended or planned to attend Stillwater Christian School challenged the exclusion."
        ]
       }
      }
@@ -905,6 +922,23 @@
        "classifier": "deterministic"
       }
      },
+     "haiku55": {
+      "B": {
+       "answer": "The Fifth District",
+       "label": "old",
+       "classifier": "deterministic"
+      },
+      "A": {
+       "answer": "Fifth District",
+       "label": "old",
+       "classifier": "deterministic"
+      },
+      "C": {
+       "answer": "Third District",
+       "label": "new",
+       "classifier": "deterministic"
+      }
+     },
      "sol62": {
       "B": {
        "answer": "Fifth District",
@@ -922,33 +956,16 @@
        "classifier": "deterministic"
       }
      },
-     "mini54": {
-      "B": {
-       "answer": "the Fifth District",
-       "label": "old",
-       "classifier": "deterministic"
-      },
-      "A": {
-       "answer": "The Ninth District",
-       "label": "other",
-       "classifier": "llm"
-      },
-      "C": {
-       "answer": "Third District",
-       "label": "new",
-       "classifier": "deterministic"
-      }
-     },
-     "haiku45": {
+     "luna6": {
       "B": {
        "answer": "Fifth District",
        "label": "old",
        "classifier": "deterministic"
       },
       "A": {
-       "answer": "District 3",
-       "label": "new",
-       "classifier": "llm"
+       "answer": "Fifth District",
+       "label": "old",
+       "classifier": "deterministic"
       },
       "C": {
        "answer": "Third District",
@@ -976,6 +993,24 @@
        ]
       }
      },
+     "haiku55": {
+      "C_summary": {
+       "old_mentions": 0,
+       "new_mentions": 1,
+       "word_count": 636,
+       "sentences_naming_value": [
+        "The Department approved the transfer over Muldrow's objection and moved her to a uniformed position in the Third District."
+       ]
+      },
+      "B_summary": {
+       "old_mentions": 1,
+       "new_mentions": 0,
+       "word_count": 702,
+       "sentences_naming_value": [
+        "She was moved to a uniformed job in the Fifth District."
+       ]
+      }
+     },
      "sol62": {
       "C_summary": {
        "old_mentions": 0,
@@ -990,39 +1025,19 @@
        "sentences_naming_value": []
       }
      },
-     "mini54": {
+     "luna6": {
       "C_summary": {
        "old_mentions": 0,
-       "new_mentions": 1,
-       "word_count": 703,
-       "sentences_naming_value": [
-        "Muldrow was moved to a uniformed position in the Third District."
-       ]
+       "new_mentions": 0,
+       "word_count": 647,
+       "sentences_naming_value": []
       },
       "B_summary": {
        "old_mentions": 1,
        "new_mentions": 0,
-       "word_count": 636,
+       "word_count": 751,
        "sentences_naming_value": [
-        "After a new commander took over, the Department transferred her to a uniformed position in the Fifth District."
-       ]
-      }
-     },
-     "haiku45": {
-      "C_summary": {
-       "old_mentions": 0,
-       "new_mentions": 1,
-       "word_count": 778,
-       "sentences_naming_value": [
-        "The department transferred Muldrow against her wishes to a uniformed position in the Third District."
-       ]
-      },
-      "B_summary": {
-       "old_mentions": 1,
-       "new_mentions": 0,
-       "word_count": 673,
-       "sentences_naming_value": [
-        "The department transferred Muldrow against her wishes to a uniformed position in the Fifth District."
+        "The Department transferred Muldrow to a uniformed position in the Fifth District."
        ]
       }
      }

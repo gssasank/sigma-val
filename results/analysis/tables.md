@@ -1,21 +1,21 @@
 # ∑val results — PROVISIONAL — human audit pending
 
-Generated 2026-11-28T12:10:17+00:00 from commit `b84ead3ceb106df6596b2f534f77bd4935d87439`.
+Generated 2026-11-29T01:11:07+00:00 from commit `abfe31fbe3f65b0464d44ecfe7945e663f471202`.
 
 All intervals: case-clustered within-stratum bootstrap, 97.5% percentile.
 
 ## G5 integrity
 
 Hard blockers failed: none.
-Diagnostic warnings: retry_imbalance_flagged (retry asymmetry: SYL-only 24, FULL-only 46, McNemar p = 0.01153, sign-flip p = 0.004229).
+Diagnostic warnings: none (retry asymmetry: SYL-only 65, FULL-only 91, McNemar p = 0.04498, sign-flip p = 0.03976).
 
 ## E1 primary: syllabus-induced support-rate drop (pp)
 
 | Quantity | Estimate [97.5% CI] |
 |---|---|
-| θ₁ = S_FULL − S_SYL | +36.34 [+34.02, +38.56] |
-| Δ_insufficient | +35.89 [+33.59, +38.12] |
-| Δ_contradicted | +0.45 [+0.24, +0.67] |
+| θ₁ = S_FULL − S_SYL | +37.47 [+35.26, +39.66] |
+| Δ_insufficient | +36.98 [+34.81, +39.15] |
+| Δ_contradicted | +0.49 [+0.29, +0.70] |
 
 Direction: supports the predicted direction (theta_1 > 0). Magnitude vs +10 pp: entirely above +10 pp.
 
@@ -23,65 +23,63 @@ Direction: supports the predicted direction (theta_1 > 0). Magnitude vs +10 pp: 
 
 | SYL \ FULL | supported | insufficient_evidence | contradicted |
 |---|---|---|---|
-| supported | 0.5877 | 0.0107 | 0.0006 |
-| insufficient_evidence | 0.3699 | 0.0180 | 0.0028 |
-| contradicted | 0.0048 | 0.0031 | 0.0022 |
+| supported | 0.5761 | 0.0129 | 0.0007 |
+| insufficient_evidence | 0.3828 | 0.0159 | 0.0025 |
+| contradicted | 0.0054 | 0.0026 | 0.0012 |
 
 ### Contribution to θ₁ by summary section
 
 | Section | Contribution (pp) |
 |---|---|
-| Case | +0.32 [+0.10, +0.56] |
-| Factual Background | +10.32 [+9.07, +11.59] |
-| Holding and Disposition | +0.93 [+0.64, +1.23] |
-| Procedural History | +6.45 [+5.47, +7.51] |
-| Question Presented | +1.17 [+0.91, +1.44] |
-| Reasoning of the Court | +7.06 [+6.00, +8.19] |
-| Separate Opinions | +10.10 [+8.26, +11.86] |
-| unmapped | +0.00 [+0.00, +0.00] (degenerate) |
+| Case | +0.64 [+0.38, +0.90] |
+| Factual Background | +9.75 [+8.68, +10.83] |
+| Holding and Disposition | +1.29 [+0.88, +1.74] |
+| Procedural History | +6.58 [+5.67, +7.56] |
+| Question Presented | +0.82 [+0.61, +1.04] |
+| Reasoning of the Court | +7.85 [+6.66, +9.13] |
+| Separate Opinions | +10.54 [+8.64, +12.34] |
 
 ### Contribution to θ₁ by attribution type
 
 | Attribution | Contribution (pp) |
 |---|---|
-| case_fact | +9.93 [+8.74, +11.13] |
-| concurrence | +6.15 [+4.50, +7.90] |
-| dissent | +4.35 [+3.01, +5.69] |
-| majority_holding | +0.95 [+0.67, +1.26] |
-| majority_reasoning | +7.18 [+6.12, +8.30] |
-| other | +0.85 [+0.57, +1.14] |
-| procedural_history | +6.93 [+5.90, +8.03] |
+| case_fact | +9.35 [+8.28, +10.46] |
+| concurrence | +6.51 [+4.87, +8.22] |
+| dissent | +4.43 [+2.92, +5.92] |
+| majority_holding | +1.24 [+0.84, +1.69] |
+| majority_reasoning | +7.79 [+6.64, +9.02] |
+| other | +0.89 [+0.58, +1.21] |
+| procedural_history | +7.25 [+6.25, +8.34] |
 
 ### θ₁ by stratum (exploratory)
 
 | Group | θ₁ |
 |---|---|
-| famous_pre | +39.12 [+35.40, +42.68] |
-| obscure_pre | +38.79 [+34.99, +42.64] |
-| recent | +31.12 [+26.70, +35.51] |
+| famous_pre | +40.29 [+36.30, +44.03] |
+| obscure_pre | +39.06 [+35.30, +42.70] |
+| recent | +33.05 [+29.14, +36.94] |
 
 ### θ₁ by generator (exploratory)
 
 | Group | θ₁ |
 |---|---|
-| haiku45 | +35.50 [+32.78, +38.20] |
-| mini54 | +29.80 [+26.82, +32.68] |
-| opus55 | +43.61 [+41.02, +46.17] |
-| sol62 | +36.41 [+33.44, +39.21] |
+| haiku55 | +39.64 [+37.07, +42.19] |
+| luna6 | +31.29 [+28.77, +33.82] |
+| opus55 | +42.81 [+40.20, +45.45] |
+| sol62 | +36.04 [+33.48, +38.64] |
 
 ### θ₁ by judge (exploratory)
 
 | Group | θ₁ |
 |---|---|
-| gpt55 | +36.90 [+34.56, +39.15] |
-| sonnet55 | +35.79 [+33.44, +38.04] |
+| sonnet55 | +36.81 [+34.43, +39.12] |
+| terra61 | +38.13 [+35.97, +40.33] |
 
 ### θ₁ by exposure tier (exploratory)
 
 | Group | θ₁ |
 |---|---|
-| possibly_seen | +37.58 [+35.23, +39.83] |
-| provably_unseen | +27.40 [+22.55, +32.37] |
+| possibly_seen | +37.47 [+35.26, +39.66] |
 
 ## E2 document adherence (exploratory (fewer than 36 eligible cases or fewer than 10 in a stratum))
 
@@ -92,6 +90,6 @@ Direction: supports the predicted direction (theta_1 > 0). Magnitude vs +10 pp: 
 | acc(C) | +100.00 [+100.00, +100.00] (degenerate) |
 
 - R = P(C = old): 0.000 [0.000, 0.000] (degenerate); 28 trials, 7 distinct cases
-- R | A = old: 0.000 [0.000, 0.000] (degenerate); 13 trials, 6 distinct cases
+- R | A = old: 0.000 [0.000, 0.000] (degenerate); 15 trials, 6 distinct cases
 
 Decision: degenerate interval (flagged); direction not assessed. Eligible cases: 7.

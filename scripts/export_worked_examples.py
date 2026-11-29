@@ -37,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from g4_taxonomy import categorise  # noqa: E402
 
+from sigma_val.pipeline import load_config  # noqa: E402
 from sigma_val.prompts import (  # noqa: E402
     canonicalize_summary,
     normalize_quote_text,
@@ -46,22 +47,23 @@ from sigma_val.text_utils import split_legal_sentences  # noqa: E402
 
 RESULTS = ROOT / "results"
 OUT = RESULTS / "analysis" / "worked_examples.json"
-JUDGES = ("sonnet55", "gpt55")
+_CFG = load_config(ROOT / "configs" / "e1_e2.yaml")
+JUDGES = tuple(_CFG["e1"]["judges"])
 ARMS = ("SYL", "FULL")
-GENERATORS = ["opus55", "sol62", "mini54", "haiku45"]
+GENERATORS = list(_CFG["e1"]["generators"])
 SECTIONS = ["Case", "Factual Background", "Procedural History", "Question Presented",
             "Holding and Disposition", "Reasoning of the Court", "Separate Opinions"]
 
 # (case_id, generator, claim_id, label)
 INSUFFICIENT_TO_SUPPORTED = [
-    ("scotus-2009-08-1332", "opus55", "c09", "factual background detail"),
-    ("scotus-2005-04-1084", "opus55", "c12", "factual background detail"),
-    ("scotus-2009-08-205", "opus55", "c68", "concurrence"),
-    ("scotus-2017-16-285", "opus55", "c55", "dissent"),
+    ("scotus-2009-08-1332", "opus55", "c14", "factual background detail"),
+    ("scotus-2020-19-840", "opus55", "c03", "factual background detail"),
+    ("scotus-2009-08-205", "opus55", "c68", "dissent"),
+    ("scotus-2017-16-285", "opus55", "c49", "dissent"),
 ]
 CONTRADICTED_TO_SUPPORTED = [
-    ("scotus-2020-19-840", "opus55", "c29", "disposition worded differently in syllabus"),
-    ("scotus-2018-17-647", "opus55", "c04", "factual detail simplified in syllabus"),
+    ("scotus-2020-19-840", "opus55", "c25", "disposition worded differently in syllabus"),
+    ("scotus-2017-16-285", "opus55", "c03", "stripped caption metadata in Case heading"),
 ]
 G4_REJECTION_EXAMPLES = ["scotus-2019-18-556", "scotus-2020-19-783", "scotus-2019-18-1334",
                          "scotus-2019-18-1048"]
@@ -287,14 +289,16 @@ def generator_stats(ctx: dict, summary: dict) -> dict:
             "theta1_pp": theta,
             "theta1_contribution_by_section_pp": contrib,
         }
-    gap = {s: out["opus55"]["theta1_contribution_by_section_pp"][s]
-           - out["mini54"]["theta1_contribution_by_section_pp"][s] for s in SECTIONS}
+    hi_g = max(GENERATORS, key=lambda g: out[g]["theta1_pp"]["estimate"])
+    lo_g = min(GENERATORS, key=lambda g: out[g]["theta1_pp"]["estimate"])
+    gap = {s: out[hi_g]["theta1_contribution_by_section_pp"][s]
+           - out[lo_g]["theta1_contribution_by_section_pp"][s] for s in SECTIONS}
     return {
-        "label": "exploratory (generator contrasts; tier and vintage are aliased)",
+        "label": "exploratory (generator contrasts)",
         "per_generator": out,
-        "opus55_minus_mini54_theta1_gap_by_section_pp": gap,
-        "opus55_minus_mini54_theta1_gap_pp": (out["opus55"]["theta1_pp"]["estimate"]
-                                              - out["mini54"]["theta1_pp"]["estimate"]),
+        f"{hi_g}_minus_{lo_g}_theta1_gap_by_section_pp": gap,
+        f"{hi_g}_minus_{lo_g}_theta1_gap_pp": (out[hi_g]["theta1_pp"]["estimate"]
+                                               - out[lo_g]["theta1_pp"]["estimate"]),
     }
 
 

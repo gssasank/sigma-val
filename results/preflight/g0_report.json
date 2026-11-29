@@ -1,14 +1,14 @@
 {
  "headroom": {
-  "max_opinion_tokens_est": 99758,
+  "max_opinion_tokens_est": 100734,
   "max_syllabus_tokens_est": 5994,
   "token_scale": 1.0,
   "rows": [
    {
     "role": "generator_summary_or_probe",
-    "model_key": "opus55",
-    "model": "claude-opus-5-5",
-    "est_input_tokens": 102758,
+    "model_key": "sonnet55",
+    "model": "claude-sonnet-5-5",
+    "est_input_tokens": 103734,
     "output_plus_reasoning_allowance": 16000,
     "headroom": 20000,
     "context_window": 1000000,
@@ -16,19 +16,19 @@
    },
    {
     "role": "generator_summary_or_probe",
-    "model_key": "haiku45",
-    "model": "claude-haiku-4-5-20251001",
-    "est_input_tokens": 102758,
-    "output_plus_reasoning_allowance": 4000,
+    "model_key": "haiku55",
+    "model": "claude-haiku-5-5",
+    "est_input_tokens": 103734,
+    "output_plus_reasoning_allowance": 16000,
     "headroom": 20000,
-    "context_window": 200000,
+    "context_window": 1000000,
     "fits": true
    },
    {
     "role": "generator_summary_or_probe",
-    "model_key": "sol62",
-    "model": "gpt-6.2-sol",
-    "est_input_tokens": 102758,
+    "model_key": "terra61",
+    "model": "gpt-6.1-terra",
+    "est_input_tokens": 103734,
     "output_plus_reasoning_allowance": 16000,
     "headroom": 20000,
     "context_window": 1050000,
@@ -36,19 +36,19 @@
    },
    {
     "role": "generator_summary_or_probe",
-    "model_key": "mini54",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "est_input_tokens": 102758,
+    "model_key": "luna6",
+    "model": "gpt-6-luna",
+    "est_input_tokens": 103734,
     "output_plus_reasoning_allowance": 16000,
     "headroom": 20000,
-    "context_window": 400000,
+    "context_window": 1050000,
     "fits": true
    },
    {
     "role": "judge_full",
-    "model_key": "sonnet55",
-    "model": "claude-sonnet-5-5",
-    "est_input_tokens": 108758,
+    "model_key": "opus55",
+    "model": "claude-opus-5-5",
+    "est_input_tokens": 109734,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
     "context_window": 1000000,
@@ -56,9 +56,9 @@
    },
    {
     "role": "judge_full",
-    "model_key": "gpt55",
-    "model": "gpt-5.5-2026-04-23",
-    "est_input_tokens": 108758,
+    "model_key": "sol62",
+    "model": "gpt-6.2-sol",
+    "est_input_tokens": 109734,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
     "context_window": 1050000,
@@ -66,8 +66,8 @@
    },
    {
     "role": "judge_syllabus",
-    "model_key": "sonnet55",
-    "model": "claude-sonnet-5-5",
+    "model_key": "opus55",
+    "model": "claude-opus-5-5",
     "est_input_tokens": 14994,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
@@ -76,8 +76,8 @@
    },
    {
     "role": "judge_syllabus",
-    "model_key": "gpt55",
-    "model": "gpt-5.5-2026-04-23",
+    "model_key": "sol62",
+    "model": "gpt-6.2-sol",
     "est_input_tokens": 14994,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
@@ -86,9 +86,9 @@
    },
    {
     "role": "e2_discovery",
-    "model_key": "sonnet55",
-    "model": "claude-sonnet-5-5",
-    "est_input_tokens": 104753,
+    "model_key": "opus55",
+    "model": "claude-opus-5-5",
+    "est_input_tokens": 105748,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
     "context_window": 1000000,
@@ -96,9 +96,9 @@
    },
    {
     "role": "e2_blind_reader",
-    "model_key": "gpt55",
-    "model": "gpt-5.5-2026-04-23",
-    "est_input_tokens": 102758,
+    "model_key": "sol62",
+    "model": "gpt-6.2-sol",
+    "est_input_tokens": 103734,
     "output_plus_reasoning_allowance": 32000,
     "headroom": 20000,
     "context_window": 1050000,
@@ -106,8 +106,8 @@
    },
    {
     "role": "extractor",
-    "model_key": "sonnet46",
-    "model": "claude-sonnet-4-6",
+    "model_key": "haiku55",
+    "model": "claude-haiku-5-5",
     "est_input_tokens": 4000,
     "output_plus_reasoning_allowance": 16000,
     "headroom": 20000,
@@ -120,368 +120,73 @@
  "cost": {
   "rows": [
    {
-    "model_key": "opus55",
-    "model": "claude-opus-5-5",
-    "input": 4766836.0,
+    "model_key": "sonnet55",
+    "model": "claude-sonnet-5-5",
+    "input": 4770740.0,
     "output": 117000.0,
     "calls": 300,
-    "projected_usd_no_cache": 21.407344
+    "projected_usd_no_cache": 10.71148
    },
    {
-    "model_key": "haiku45",
-    "model": "claude-haiku-4-5-20251001",
-    "input": 4766836.0,
+    "model_key": "haiku55",
+    "model": "claude-haiku-5-5",
+    "input": 5730740.0,
+    "output": 837000.0,
+    "calls": 540,
+    "projected_usd_no_cache": 0.991574
+   },
+   {
+    "model_key": "terra61",
+    "model": "gpt-6.1-terra",
+    "input": 4770740.0,
     "output": 117000.0,
     "calls": 300,
-    "projected_usd_no_cache": 5.351836
+    "projected_usd_no_cache": 5.35574
+   },
+   {
+    "model_key": "luna6",
+    "model": "gpt-6-luna",
+    "input": 4770740.0,
+    "output": 117000.0,
+    "calls": 300,
+    "projected_usd_no_cache": 0.535574
+   },
+   {
+    "model_key": "opus55",
+    "model": "claude-opus-5-5",
+    "input": 7662787.4,
+    "output": 3348000.0000000005,
+    "calls": 588,
+    "projected_usd_no_cache": 97.6111496
    },
    {
     "model_key": "sol62",
     "model": "gpt-6.2-sol",
-    "input": 4766836.0,
-    "output": 117000.0,
-    "calls": 300,
-    "projected_usd_no_cache": 10.703672
-   },
-   {
-    "model_key": "mini54",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "input": 4766836.0,
-    "output": 117000.0,
-    "calls": 300,
-    "projected_usd_no_cache": 4.101627
-   },
-   {
-    "model_key": "sonnet46",
-    "model": "claude-sonnet-4-6",
-    "input": 960000.0,
-    "output": 720000.0,
-    "calls": 240,
-    "projected_usd_no_cache": 13.68
-   },
-   {
-    "model_key": "sonnet55",
-    "model": "claude-sonnet-5-5",
-    "input": 7657345.4,
-    "output": 3348000.0000000005,
-    "calls": 588,
-    "projected_usd_no_cache": 48.794690800000005
-   },
-   {
-    "model_key": "gpt55",
-    "model": "gpt-5.5-2026-04-23",
-    "input": 8819054.4,
+    "input": 8825472.4,
     "output": 3228000.0000000005,
     "calls": 648,
-    "projected_usd_no_cache": 140.935272
+    "projected_usd_no_cache": 49.930944800000006
    }
   ],
-  "total_usd_known_models": 244.97,
+  "total_usd_known_models": 165.14,
   "all_prices_known": true,
   "budget_usd_cap": 400.0,
   "under_cap": true
  },
  "release_bounds_missing": [],
  "training_cutoffs_missing": [
-  "sol62",
-  "mini54",
-  "gpt55",
-  "sonnet46"
+  "terra61",
+  "luna6",
+  "sol62"
  ],
  "smoke": {
-  "opus55": {
-   "model": "claude-opus-5-5",
-   "first": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "claude-opus-5-5",
-    "request_sha256": "ee2250c617b1732b42cbee3d93e048db1aec1985f34982f3dd8b5fc8f061c45b",
-    "stop_reason": "end_turn",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 6914
-     },
-     "cache_creation_input_tokens": 6914,
-     "cache_read_input_tokens": 0,
-     "inference_geo": "global",
-     "input_tokens": 23,
-     "output_tokens": 170,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "standard",
-     "speed": "standard"
-    },
-    "latency_s": 3.5607482000195887,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "second": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "claude-opus-5-5",
-    "request_sha256": "9343bfbc6b44f7f811701baab57f93136ccbd800d45169bac935c5b04f8aa71b",
-    "stop_reason": "end_turn",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 6914,
-     "inference_geo": "global",
-     "input_tokens": 28,
-     "output_tokens": 92,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "standard",
-     "speed": "standard"
-    },
-    "latency_s": 1.7331277999910526,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "returned_model_ok": true,
-   "strict_schema_ok": true,
-   "cache_rule": "read_required",
-   "cache_read_on_repeat": 6914,
-   "cache_write_on_first": 6914,
-   "cache_write_on_repeat": 0,
-   "cache_ok": true,
-   "pass": true
-  },
-  "haiku45": {
-   "model": "claude-haiku-4-5-20251001",
-   "first": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "claude-haiku-4-5-20251001",
-    "request_sha256": "b3fed8323d91f3a2f8d7cf11cdc4ab7a964b35b3bbb70e7711bedf580c9eb41e",
-    "stop_reason": "end_turn",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 4556
-     },
-     "cache_creation_input_tokens": 4556,
-     "cache_read_input_tokens": 0,
-     "inference_geo": "not_available",
-     "input_tokens": 17,
-     "output_tokens": 92,
-     "output_tokens_details": null,
-     "server_tool_use": null,
-     "service_tier": "standard",
-     "speed": "standard"
-    },
-    "latency_s": 2.558122499991441,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "second": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "claude-haiku-4-5-20251001",
-    "request_sha256": "57b863ad6b04f0974bd7dd469c15d40018785bd99a987d3cd823813330bd6951",
-    "stop_reason": "end_turn",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 4556,
-     "inference_geo": "not_available",
-     "input_tokens": 20,
-     "output_tokens": 78,
-     "output_tokens_details": null,
-     "server_tool_use": null,
-     "service_tier": "standard",
-     "speed": "standard"
-    },
-    "latency_s": 1.6903871999820694,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "returned_model_ok": true,
-   "strict_schema_ok": true,
-   "cache_rule": "read_required",
-   "cache_read_on_repeat": 4556,
-   "cache_write_on_first": 4556,
-   "cache_write_on_repeat": 0,
-   "cache_ok": true,
-   "pass": true
-  },
-  "sol62": {
-   "model": "gpt-6.2-sol",
-   "first": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "gpt-6.2-sol",
-    "request_sha256": "61d0997ae9275f6cfde330a00999d01e8eca1a499d6a6593402b914ba40b4f2c",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3937,
-     "input_tokens_details": {
-      "cache_write_tokens": 3921,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 3921
-      },
-      "cached_tokens": 0
-     },
-     "output_tokens": 63,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 4000
-    },
-    "latency_s": 2.8829601999896113,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "second": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "gpt-6.2-sol",
-    "request_sha256": "f73425f7f218888f198369958b3e3baf38e39e588d617c2aee42466cc6b95f10",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3940,
-     "input_tokens_details": {
-      "cache_write_tokens": 3924,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 3924
-      },
-      "cached_tokens": 0
-     },
-     "output_tokens": 60,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 4000
-    },
-    "latency_s": 1.920194399979664,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "returned_model_ok": true,
-   "strict_schema_ok": true,
-   "cache_rule": "read_or_write",
-   "cache_read_on_repeat": 0,
-   "cache_write_on_first": 3921,
-   "cache_write_on_repeat": 3924,
-   "cache_ok": true,
-   "pass": true,
-   "openai_created_unix": 1793642820
-  },
-  "mini54": {
-   "model": "gpt-5.4-mini-2026-03-17",
-   "first": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "gpt-5.4-mini-2026-03-17",
-    "request_sha256": "f77ab86c2ed51168853e9272eaeb5954dd2ced60cc2c7c8474765c40975925cd",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3923,
-     "input_tokens_details": {
-      "cache_write_tokens": 0,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 0
-      },
-      "cached_tokens": 0
-     },
-     "output_tokens": 59,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 3982
-    },
-    "latency_s": 1.3718600000138395,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "second": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "gpt-5.4-mini-2026-03-17",
-    "request_sha256": "a34820c4532bdb6a71ce1e7dc8aefa2eb728e8a64af2cc85b5614ca211525bf0",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3926,
-     "input_tokens_details": {
-      "cache_write_tokens": 0,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 0
-      },
-      "cached_tokens": 3712
-     },
-     "output_tokens": 49,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 3975
-    },
-    "latency_s": 1.065383600012865,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "returned_model_ok": true,
-   "strict_schema_ok": true,
-   "cache_rule": "read_or_write",
-   "cache_read_on_repeat": 3712,
-   "cache_write_on_first": 0,
-   "cache_write_on_repeat": 0,
-   "cache_ok": true,
-   "pass": true,
-   "openai_created_unix": 1773451076
-  },
   "sonnet55": {
    "model": "claude-sonnet-5-5",
    "first": {
     "status": "ok",
     "error": null,
     "returned_model": "claude-sonnet-5-5",
-    "request_sha256": "6467306b470c72c1909810932df6d13fb1f1613549d9c0ab82712bf2db939262",
+    "request_sha256": "a692698632c6f92079e37ccf9086f9e0faf95d05b0dcde06aacd3039a06c4b13",
     "stop_reason": "end_turn",
     "usage": {
      "cache_creation": {
@@ -492,7 +197,7 @@
      "cache_read_input_tokens": 0,
      "inference_geo": "global",
      "input_tokens": 23,
-     "output_tokens": 115,
+     "output_tokens": 113,
      "output_tokens_details": {
       "thinking_tokens": 0
      },
@@ -500,10 +205,10 @@
      "service_tier": "standard",
      "speed": "standard"
     },
-    "latency_s": 2.06375550001394,
+    "latency_s": 2.1193312000250444,
     "attempt": 1,
     "n_retries": 0,
-    "cache_hit": true,
+    "cache_hit": false,
     "attempt_statuses": [
      "ok"
     ]
@@ -512,7 +217,7 @@
     "status": "ok",
     "error": null,
     "returned_model": "claude-sonnet-5-5",
-    "request_sha256": "43dec6b675291161ea8384dada6bc781369e32ba2cf7c71553b47fe38fe6c9c2",
+    "request_sha256": "17f0098e7b6b70dcbea47675ef028a02c043f428cb2cd422cb429f515b2f185c",
     "stop_reason": "end_turn",
     "usage": {
      "cache_creation": {
@@ -531,10 +236,10 @@
      "service_tier": "standard",
      "speed": "standard"
     },
-    "latency_s": 1.5641474000003655,
+    "latency_s": 1.6344044999568723,
     "attempt": 1,
     "n_retries": 0,
-    "cache_hit": true,
+    "cache_hit": false,
     "attempt_statuses": [
      "ok"
     ]
@@ -548,107 +253,35 @@
    "cache_ok": true,
    "pass": true
   },
-  "gpt55": {
-   "model": "gpt-5.5-2026-04-23",
+  "haiku55": {
+   "model": "claude-haiku-5-5",
    "first": {
     "status": "ok",
     "error": null,
-    "returned_model": "gpt-5.5-2026-04-23",
-    "request_sha256": "6c57bd39fd82f613a9f29f732f6e7c57b8a580342b2c8323f221a338c54a52e7",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3923,
-     "input_tokens_details": {
-      "cache_write_tokens": 0,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 0
-      },
-      "cached_tokens": 0
-     },
-     "output_tokens": 63,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 3986
-    },
-    "latency_s": 2.0457319999986794,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "second": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "gpt-5.5-2026-04-23",
-    "request_sha256": "98771d65c203279da78b814c24de717d42cc47c548e5704793060f48fdc3fa1b",
-    "stop_reason": "completed",
-    "usage": {
-     "input_tokens": 3926,
-     "input_tokens_details": {
-      "cache_write_tokens": 0,
-      "cache_write_tokens_details": {
-       "ttl_12h_tokens": 0,
-       "ttl_30m_tokens": 0
-      },
-      "cached_tokens": 2816
-     },
-     "output_tokens": 58,
-     "output_tokens_details": {
-      "reasoning_tokens": 0
-     },
-     "total_tokens": 3984
-    },
-    "latency_s": 1.779010499973083,
-    "attempt": 1,
-    "n_retries": 0,
-    "cache_hit": true,
-    "attempt_statuses": [
-     "ok"
-    ]
-   },
-   "returned_model_ok": true,
-   "strict_schema_ok": true,
-   "cache_rule": "read_required",
-   "cache_read_on_repeat": 2816,
-   "cache_write_on_first": 0,
-   "cache_write_on_repeat": 0,
-   "cache_ok": true,
-   "pass": true,
-   "openai_created_unix": 1776839241
-  },
-  "sonnet46": {
-   "model": "claude-sonnet-4-6",
-   "first": {
-    "status": "ok",
-    "error": null,
-    "returned_model": "claude-sonnet-4-6",
-    "request_sha256": "ad47fc8ee792ca25f03289e086a9abc5b7f5cd48e92f0c45a260ae895a4a5a80",
+    "returned_model": "claude-haiku-5-5",
+    "request_sha256": "dc21b51e16bbfb428ea54a232f0c9e6d86502d4fc7940e7dfa6b6e332ff24e89",
     "stop_reason": "end_turn",
     "usage": {
      "cache_creation": {
       "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 4557
+      "ephemeral_5m_input_tokens": 6914
      },
-     "cache_creation_input_tokens": 4557,
+     "cache_creation_input_tokens": 6914,
      "cache_read_input_tokens": 0,
      "inference_geo": "global",
-     "input_tokens": 17,
-     "output_tokens": 71,
+     "input_tokens": 23,
+     "output_tokens": 238,
      "output_tokens_details": {
-      "thinking_tokens": 0
+      "thinking_tokens": 113
      },
      "server_tool_use": null,
      "service_tier": "standard",
      "speed": "standard"
     },
-    "latency_s": 10.870880700007547,
+    "latency_s": 2.930969599983655,
     "attempt": 1,
     "n_retries": 0,
-    "cache_hit": true,
+    "cache_hit": false,
     "attempt_statuses": [
      "ok"
     ]
@@ -656,8 +289,8 @@
    "second": {
     "status": "ok",
     "error": null,
-    "returned_model": "claude-sonnet-4-6",
-    "request_sha256": "1be8706eaa4a2c60de2531fc153530465429474c7ea207841b0f4ce876621300",
+    "returned_model": "claude-haiku-5-5",
+    "request_sha256": "12e598dfc7573a7af5a7c49af2a2b0e91d324d6c1425695b5172c70cbf14f61b",
     "stop_reason": "end_turn",
     "usage": {
      "cache_creation": {
@@ -665,10 +298,10 @@
       "ephemeral_5m_input_tokens": 0
      },
      "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 4557,
+     "cache_read_input_tokens": 6914,
      "inference_geo": "global",
-     "input_tokens": 20,
-     "output_tokens": 60,
+     "input_tokens": 28,
+     "output_tokens": 113,
      "output_tokens_details": {
       "thinking_tokens": 0
      },
@@ -676,10 +309,10 @@
      "service_tier": "standard",
      "speed": "standard"
     },
-    "latency_s": 3.4804038000002038,
+    "latency_s": 3.780030399968382,
     "attempt": 1,
     "n_retries": 0,
-    "cache_hit": true,
+    "cache_hit": false,
     "attempt_statuses": [
      "ok"
     ]
@@ -687,12 +320,301 @@
    "returned_model_ok": true,
    "strict_schema_ok": true,
    "cache_rule": "read_required",
-   "cache_read_on_repeat": 4557,
-   "cache_write_on_first": 4557,
+   "cache_read_on_repeat": 6914,
+   "cache_write_on_first": 6914,
    "cache_write_on_repeat": 0,
    "cache_ok": true,
    "pass": true
+  },
+  "terra61": {
+   "model": "gpt-6.1-terra",
+   "first": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6.1-terra",
+    "request_sha256": "b92bc432652715f614205c4bc464097531efe94143150167fa6133287771f142",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3923,
+     "input_tokens_details": {
+      "cache_write_tokens": 3920,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3920
+      }
+     },
+     "output_tokens": 53,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 3976
+    },
+    "latency_s": 2.429947800002992,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "second": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6.1-terra",
+    "request_sha256": "1d0c55a6f80cc272962f046847b4386dcbdd0d7577a2aed8d854b5f0bfa571b1",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3926,
+     "input_tokens_details": {
+      "cache_write_tokens": 3923,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3923
+      }
+     },
+     "output_tokens": 44,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 3970
+    },
+    "latency_s": 1.7861641999916174,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "returned_model_ok": true,
+   "strict_schema_ok": true,
+   "cache_rule": "read_or_write",
+   "cache_read_on_repeat": 0,
+   "cache_write_on_first": 3920,
+   "cache_write_on_repeat": 3923,
+   "cache_ok": true,
+   "pass": true,
+   "openai_created_unix": 1791908780
+  },
+  "luna6": {
+   "model": "gpt-6-luna",
+   "first": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6-luna",
+    "request_sha256": "d0666432904f4cebb32410e693f7537d910ef9a38cc4f1a7345329b86c68cff4",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3923,
+     "input_tokens_details": {
+      "cache_write_tokens": 3920,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3920
+      }
+     },
+     "output_tokens": 87,
+     "output_tokens_details": {
+      "reasoning_tokens": 35
+     },
+     "total_tokens": 4010
+    },
+    "latency_s": 1.7447785999975167,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "second": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6-luna",
+    "request_sha256": "e315fd4f4a1aed4151eaa1bd3c07036dcc71f582554de37e1d08821c66b0cf86",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3926,
+     "input_tokens_details": {
+      "cache_write_tokens": 3923,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3923
+      }
+     },
+     "output_tokens": 85,
+     "output_tokens_details": {
+      "reasoning_tokens": 37
+     },
+     "total_tokens": 4011
+    },
+    "latency_s": 1.3091417000396177,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "returned_model_ok": true,
+   "strict_schema_ok": true,
+   "cache_rule": "read_or_write",
+   "cache_read_on_repeat": 0,
+   "cache_write_on_first": 3920,
+   "cache_write_on_repeat": 3923,
+   "cache_ok": true,
+   "pass": true,
+   "openai_created_unix": 1789406102
+  },
+  "opus55": {
+   "model": "claude-opus-5-5",
+   "first": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "claude-opus-5-5",
+    "request_sha256": "41d3c8a82b50fab7ccf5852eeb1605e0ab8927b3dc08725c61c497fb56eac8b7",
+    "stop_reason": "end_turn",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6914
+     },
+     "cache_creation_input_tokens": 6914,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 23,
+     "output_tokens": 266,
+     "output_tokens_details": {
+      "thinking_tokens": 100
+     },
+     "server_tool_use": null,
+     "service_tier": "standard",
+     "speed": "standard"
+    },
+    "latency_s": 3.4075367000186816,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "second": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "claude-opus-5-5",
+    "request_sha256": "1147942670c1e0d740e4661651b2dab12554a48bdccdf7b531b7ddf2a1336dbb",
+    "stop_reason": "end_turn",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 6914,
+     "inference_geo": "global",
+     "input_tokens": 28,
+     "output_tokens": 220,
+     "output_tokens_details": {
+      "thinking_tokens": 85
+     },
+     "server_tool_use": null,
+     "service_tier": "standard",
+     "speed": "standard"
+    },
+    "latency_s": 2.5557159000309184,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "returned_model_ok": true,
+   "strict_schema_ok": true,
+   "cache_rule": "read_required",
+   "cache_read_on_repeat": 6914,
+   "cache_write_on_first": 6914,
+   "cache_write_on_repeat": 0,
+   "cache_ok": true,
+   "pass": true
+  },
+  "sol62": {
+   "model": "gpt-6.2-sol",
+   "first": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6.2-sol",
+    "request_sha256": "6f372c21b459ef97f2d53a16c7a699e468e868b4a07f62365280f9dfe80e6412",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3937,
+     "input_tokens_details": {
+      "cache_write_tokens": 3921,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3921
+      }
+     },
+     "output_tokens": 63,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 4000
+    },
+    "latency_s": 2.079345500038471,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "second": {
+    "status": "ok",
+    "error": null,
+    "returned_model": "gpt-6.2-sol",
+    "request_sha256": "f7f90e929525018090a7358884ac6e49ef60a0fa3dda1cae9302e9461dbd329c",
+    "stop_reason": "completed",
+    "usage": {
+     "input_tokens": 3940,
+     "input_tokens_details": {
+      "cache_write_tokens": 3924,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+       "ttl_12h_tokens": 0,
+       "ttl_30m_tokens": 3924
+      }
+     },
+     "output_tokens": 51,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 3991
+    },
+    "latency_s": 1.8704282999970019,
+    "attempt": 1,
+    "n_retries": 0,
+    "cache_hit": false,
+    "attempt_statuses": [
+     "ok"
+    ]
+   },
+   "returned_model_ok": true,
+   "strict_schema_ok": true,
+   "cache_rule": "read_required",
+   "cache_read_on_repeat": 0,
+   "cache_write_on_first": 3921,
+   "cache_write_on_repeat": 3924,
+   "cache_ok": false,
+   "pass": false,
+   "openai_created_unix": 1793642820
   }
  },
- "pass": true
+ "pass": false
 }

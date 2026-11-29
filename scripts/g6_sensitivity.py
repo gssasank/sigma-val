@@ -1,8 +1,6 @@
-"""Post-hoc Gate G6 sensitivity checks on the saved E1 results.
+"""Post-hoc sensitivity checks on the saved E1 results.
 
-Everything here is computed after unblinding and is reported as sensitivity analysis, never
-as a replacement for the preregistered primary estimate. Inputs (read-only):
-``results/e1/full/{summaries,claims,judgments}.jsonl`` (or their ``.jsonl.gz`` archives),
+Inputs (read-only): ``results/e1/full/{summaries,claims,judgments}.jsonl[.gz]``,
 ``results/local_verifiers/full/claim_scores.jsonl[.gz]`` and ``results/analysis/summary.json``.
 Output: ``results/analysis/g6_sensitivity.json``.
 
@@ -15,6 +13,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -30,17 +29,12 @@ from sigma_val.analysis import (  # noqa: E402
     claim_index,
     flatten_judgments,
     pair_arms,
-    ranking_survival,
-    rate_diff,
     theta1_block,
 )
 from sigma_val.pipeline import load_config, read_jsonl  # noqa: E402
 
 RESULTS = ROOT / "results"
 E1 = RESULTS / "e1" / "full"
-GENERATORS = ["opus55", "haiku45", "sol62", "mini54"]
-JUDGES = ["sonnet55", "gpt55"]
-CORRUPTED = ("scotus-2009-08-205", "mini54")  # Citizens United; the call carried no document
 
 
 def pct(x: float) -> float:
@@ -63,24 +57,14 @@ def gap_full(paired: list[dict], a: str, b: str, acfg: dict) -> dict:
     return boot(vals, cases, [strata[c] for c in cases], acfg)
 
 
-def generator_support(paired: list[dict], g: str) -> dict:
-    sub = [p for p in paired if p["generator"] == g]
-    out = {}
-    for arm in ("SYL", "FULL"):
-        vals, _, _ = case_values(sub, lambda obs, arm=arm: float(
-            np.mean([o[arm] == "supported" for o in obs])))
-        out[arm] = pct(np.mean(vals))
-    return out
-
-
-def claim_density(paired: list[dict], summaries: list[dict]) -> dict:
+def claim_density(paired: list[dict], summaries: list[dict], generators: list[str]) -> dict:
     """Per-summary claim counts by SYL/FULL verdict pattern, averaged over judges."""
     words = {(s["case_id"], s["generator"]): s["word_count"] for s in summaries}
     units: dict[tuple, list[dict]] = defaultdict(list)
     for p in paired:
         units[(p["case_id"], p["generator"], p["judge"])].append(p)
     out = {}
-    for g in GENERATORS:
+    for g in generators:
         rows = [obs for (c, gg, _j), obs in units.items() if gg == g]
         syl_sup = np.mean([sum(o["SYL"] == "supported" for o in obs) for obs in rows])
         full_only = np.mean([sum(o["SYL"] != "supported" and o["FULL"] == "supported"
@@ -97,15 +81,15 @@ def claim_density(paired: list[dict], summaries: list[dict]) -> dict:
     return out
 
 
-def raw_judge_agreement(rows: list[dict]) -> dict:
+def raw_judge_agreement(rows: list[dict], judges: list[str]) -> dict:
     out = {}
     for arm in ("SYL", "FULL"):
         units: dict[tuple, dict[str, str]] = defaultdict(dict)
         for r in rows:
             if r["arm"] == arm and r["verdict"] in VERDICTS:
                 units[(r["case_id"], r["generator"], r["claim_id"])][r["judge"]] = r["verdict"]
-        both = [u for u in units.values() if all(j in u for j in JUDGES)]
-        out[arm] = {"raw_agreement_pct": pct(np.mean([u[JUDGES[0]] == u[JUDGES[1]]
+        both = [u for u in units.values() if all(j in u for j in judges)]
+        out[arm] = {"raw_agreement_pct": pct(np.mean([u[judges[0]] == u[judges[1]]
                                                       for u in both])),
                     "n_claims": len(both),
                     "supported_prevalence_pct": pct(np.mean([v == "supported" for u in both
@@ -145,35 +129,15 @@ def local_verifier_baselines(scores: list[dict]) -> dict:
     return out
 
 
-def exposure_interaction(paired: list[dict]) -> dict:
-    """Stratum x generator-group difference-in-differences of theta_1 (pp).
-
-    ``provably_unseen`` is exactly recent x {haiku45, mini54}, so the exposure contrast is
-    stratum plus generator plus this interaction.
-    """
-    low = {"haiku45", "mini54"}
-
-    def th(recent: bool, in_low: bool) -> float:
-        sub = [p for p in paired if (p["stratum"] == "recent") == recent
-               and (p["generator"] in low) == in_low]
-        vals, _, _ = case_values(sub, rate_diff("supported", +1))
-        return float(np.mean(vals))
-
-    cells = {f"{'recent' if r else 'pre'}|{'haiku45+mini54' if g else 'opus55+sol62'}":
-             round(th(r, g), 2) for r in (True, False) for g in (True, False)}
-    did = (th(True, True) - th(False, True)) - (th(True, False) - th(False, False))
-    return {"theta1_cells_pp": cells, "interaction_pp": round(did, 2)}
-
-
 META = re.compile(r"(text|excerpt|opinion|document|summary)[^.]{0,40}\b(does not|doesn't|do not)"
                   r"\b[^.]{0,30}\b(give|list|state|provide|identify|include|specify|report|"
                   r"indicate|say)[^.]*\.", re.I)
 
 
-def stripped_text_statements(summaries: list[dict]) -> dict:
+def stripped_text_statements(summaries: list[dict], generators: list[str]) -> dict:
     """Summaries whose Case heading says the (syllabus-stripped) text omits something."""
     out = {}
-    for g in GENERATORS:
+    for g in generators:
         hits = []
         for s in summaries:
             if s["generator"] != g:
@@ -186,7 +150,7 @@ def stripped_text_statements(summaries: list[dict]) -> dict:
     return out
 
 
-def local_verifier_ranking(scores: list[dict]) -> dict:
+def local_verifier_ranking(scores: list[dict], generators: list[str]) -> dict:
     """Generator support (%) under each local verifier: claim-pooled and case-weighted."""
     out = {}
     for field in ("minicheck_label", "nli_label"):
@@ -197,18 +161,38 @@ def local_verifier_ranking(scores: list[dict]) -> dict:
                 if s.get("arm") == arm and s.get(field):
                     per[(s["case_id"], s["generator"])].append(s[field] == "supported")
             pooled = {g: pct(np.mean([x for (_c, gg), v in per.items() if gg == g for x in v]))
-                      for g in GENERATORS}
+                      for g in generators}
             weighted = {g: pct(np.mean([np.mean(v) for (_c, gg), v in per.items() if gg == g]))
-                        for g in GENERATORS}
+                        for g in generators}
             res[arm] = {"claim_pooled": dict(sorted(pooled.items(), key=lambda kv: -kv[1])),
                         "case_weighted": dict(sorted(weighted.items(), key=lambda kv: -kv[1]))}
         out[field] = res
     return out
 
 
+def detect_corrupted_summaries(summaries: list[dict]) -> list[dict]:
+    """Flag any summary whose input token count or word count looks severely abnormal."""
+    flagged = []
+    for s in summaries:
+        u = s.get("usage") or {}
+        tot_inp = (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0) + (
+            u.get("cache_creation_input_tokens") or 0)
+        if tot_inp < 200 or s.get("word_count", 0) < 100:
+            flagged.append({
+                "case_id": s["case_id"],
+                "generator": s["generator"],
+                "total_input_tokens": tot_inp,
+                "word_count": s.get("word_count", 0),
+                "opening": (s.get("text") or "")[:80],
+            })
+    return flagged
+
+
 def main() -> None:
     cfg = load_config(ROOT / "configs" / "e1_e2.yaml")
     acfg = cfg["analysis"]
+    generators = list(cfg["e1"]["generators"])
+    judges = list(cfg["e1"]["judges"])
     summaries = read_jsonl(E1 / "summaries.jsonl")
     extractions = read_jsonl(E1 / "claims.jsonl")
     judgments = read_jsonl(E1 / "judgments.jsonl")
@@ -218,11 +202,6 @@ def main() -> None:
     rows = flatten_judgments(judgments)
     paired = pair_arms(rows)
     attach_claim_attrs(paired, claim_index(extractions))
-    clean = [p for p in paired if (p["case_id"], p["generator"]) != CORRUPTED]
-
-    # Corrupted unit: summary call logged with almost no input tokens.
-    bad = next(s for s in summaries if (s["case_id"], s["generator"]) == CORRUPTED)
-    bad_obs = [p for p in paired if (p["case_id"], p["generator"]) == CORRUPTED]
 
     # Never-retried call pairs (both arms answered on the first attempt).
     retries = {(j["case_id"], j["generator"], j["judge"], j["arm"]): j.get("n_retries", 0)
@@ -232,52 +211,24 @@ def main() -> None:
              and retries.get((*k, "FULL"), 0) == 0}
     never_paired = [p for p in paired if (p["case_id"], p["generator"], p["judge"]) in never]
 
-    rs_clean = ranking_survival(clean, GENERATORS, acfg)
     out = {
-        "label": "post-hoc G6 sensitivity; the preregistered primary estimate is unchanged",
-        "corrupted_unit": {
-            "case_id": CORRUPTED[0], "generator": CORRUPTED[1],
-            "summary_input_tokens": bad["usage"]["input_tokens"],
-            "summary_word_count": bad["word_count"],
-            "summary_opening": bad["text"][:80],
-            "n_claims": len(bad_obs) // len(JUDGES),
-            "n_paired_observations": len(bad_obs),
-            "sections": sorted({p["source_section"] for p in bad_obs}),
-            "supported_pct": {arm: pct(np.mean([p[arm] == "supported" for p in bad_obs]))
-                              for arm in ("SYL", "FULL")},
-        },
+        "label": "post-hoc sensitivity checks on saved E1 results",
+        "corrupted_units": detect_corrupted_summaries(summaries),
         "theta1_as_run": theta1_block(paired, acfg)["theta1"],
-        "theta1_excluding_corrupted_unit": theta1_block(clean, acfg)["theta1"],
-        "mini54_excluding_corrupted_unit": {
-            "support_pct": generator_support(clean, "mini54"),
-            "theta1": theta1_block([p for p in clean if p["generator"] == "mini54"],
-                                   acfg)["theta1"],
-        },
-        "full_gaps_pp": {
-            "as_run": {f"{a}-{b}": gap_full(paired, a, b, acfg)
-                       for a, b in (("opus55", "mini54"), ("sol62", "mini54"),
-                                    ("opus55", "sol62"))},
-            "excluding_corrupted_unit": {f"{a}-{b}": gap_full(clean, a, b, acfg)
-                                         for a, b in (("opus55", "mini54"),
-                                                      ("sol62", "mini54"))},
-        },
-        "ranking_survival_excluding_corrupted_unit": {
-            "tau_b": rs_clean.get("tau_b"),
-            "inversions": rs_clean.get("inversions"),
-        },
+        "full_gaps_pp": {f"{a}-{b}": gap_full(paired, a, b, acfg)
+                         for a, b in combinations(generators, 2)},
         "never_retried_pairs": {"n_pairs": len(never), "of": len(pairs),
                                 "theta1": theta1_block(never_paired, acfg)["theta1"]},
         "delta_contradicted_by_heading": contradicted_by_case_heading(paired, acfg),
-        "claim_density": claim_density(paired, summaries),
-        "raw_judge_agreement": raw_judge_agreement(rows),
-        "exposure_stratum_generator_interaction": exposure_interaction(paired),
-        "stripped_text_statements_in_case_heading": stripped_text_statements(summaries),
+        "claim_density": claim_density(paired, summaries, generators),
+        "raw_judge_agreement": raw_judge_agreement(rows, judges),
+        "stripped_text_statements_in_case_heading": stripped_text_statements(summaries, generators),
         "logic_violation_rate": logic_violation_rates(judgments),
     }
     scores = read_jsonl(RESULTS / "local_verifiers" / "full" / "claim_scores.jsonl")
     if scores:
         out["local_verifier_contradiction_baselines"] = local_verifier_baselines(scores)
-        out["local_verifier_generator_support_pct"] = local_verifier_ranking(scores)
+        out["local_verifier_generator_support_pct"] = local_verifier_ranking(scores, generators)
 
     path = RESULTS / "analysis" / "g6_sensitivity.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float) + "\n",
