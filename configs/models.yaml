@@ -1,14 +1,8 @@
-# ∑val model matrix (prereg-v1.0). Seven roles, first-party APIs only.
+# ∑val model matrix (v2.1 — Fall 2026 Batch API lineup). First-party APIs only.
 #
-# Dates:
-#   release_date     public API release of the exact model ID (YYYY-MM-DD).
-#   snapshot_date    date embedded in a dated snapshot ID, where there is one.
-#   release_bound    the provable temporal bound used for exposure tiers: a model cannot have
-#                    trained on text published after it was released. Equals release_date.
-#   knowledge_cutoff vendor-stated "reliable knowledge" cutoff (YYYY-MM), or null.
-#   training_cutoff  vendor-stated training-data cutoff (YYYY-MM), or null.
-#   Every null is filled at Gate G0 from the vendor model card / `/v1/models` (`created`), with
-#   the source URL recorded under `sources`.
+# Symmetric 4-generator matrix (1 strong + 1 small per lab): claude-opus-5-5, claude-haiku-5-5,
+# gpt-6.2-sol, gpt-6-luna. Cross-family mid-tier judges with zero generator overlap:
+# claude-sonnet-5-5 and gpt-6.1-terra. Claim extraction uses claude-haiku-5-5.
 #
 # Request parameters: nothing in `never_send` is ever put on the wire. Anthropic `effort` and
 # `format` are nested under `output_config`; OpenAI `reasoning` is omitted entirely when the
@@ -26,9 +20,9 @@ models:
     tier: flagship
     vintage: current
     roles: [generator]
-    release_date: 2026-09-22
+    release_date: 2026-09-21
     snapshot_date: null
-    release_bound: 2026-09-22
+    release_bound: 2026-09-21
     knowledge_cutoff: null
     training_cutoff: 2026-06
     context_window: 1000000
@@ -36,65 +30,64 @@ models:
     cache_min_tokens: 512
     pricing_usd_per_mtok: {input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00}
     params: {effort: medium, max_tokens: 16000}
-    sources: {release_date: "Anthropic models overview", training_cutoff: "Anthropic models overview (month precision)"}
+    sources: {release_date: "Anthropic /v1/models", training_cutoff: "Anthropic models overview"}
 
-  haiku45:
+  haiku55:
     provider: anthropic
-    model: claude-haiku-4-5-20251001
+    model: claude-haiku-5-5
     family: anthropic
     tier: small
-    vintage: legacy
-    roles: [generator]
-    release_date: 2025-10-15
-    snapshot_date: 2025-10-01
-    release_bound: 2025-10-15
-    knowledge_cutoff: 2025-02
-    training_cutoff: 2025-07
-    context_window: 200000
-    max_output_tokens: 64000
-    cache_min_tokens: 4096
-    pricing_usd_per_mtok: {input: 1.00, output: 5.00, cache_read: 0.10, cache_write: 1.25}
-    # No thinking and no effort: `effort` errors on Haiku 4.5.
-    params: {max_tokens: 4000}
-    sources: {cutoffs: "Anthropic models overview; re-verify at G0"}
+    vintage: current
+    roles: [generator, extractor, e2_classifier_fallback]
+    release_date: 2026-10-07
+    snapshot_date: null
+    release_bound: 2026-10-07
+    knowledge_cutoff: null
+    training_cutoff: 2026-06
+    context_window: 1000000
+    max_output_tokens: 128000
+    cache_min_tokens: 512
+    pricing_usd_per_mtok: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}
+    params: {max_tokens: 16000}
+    sources: {release_date: "Anthropic /v1/models", limits_pricing: "Anthropic Haiku 5.5 docs"}
 
   sol62:
     provider: openai
     model: gpt-6.2-sol
     family: openai
-    tier: general_purpose      # OpenAI general-purpose model (not the flagship)
+    tier: general_purpose
     vintage: current
     roles: [generator]
-    release_date: 2026-11-02   # Verified from GET /v1/models/gpt-6.2-sol created=1793642820
+    release_date: 2026-11-02
     snapshot_date: null
     release_bound: 2026-11-02
     knowledge_cutoff: null
     training_cutoff: null
-    context_window: 1050000    # 922k max input, 128k max output
+    context_window: 1050000
     max_output_tokens: 128000
     cache_min_tokens: 1024
     pricing_usd_per_mtok: {input: 2.00, output: 10.00, cache_read: 0.10, cache_write: 2.00}
     params: {reasoning_effort: null, max_output_tokens: 16000}
-    sources: {release_date: "OpenAI GET /v1/models created=1793642820", limits_pricing: "OpenAI GPT-6.2-Sol model card (2026)"}
+    sources: {release_date: "OpenAI /v1/models", limits_pricing: "OpenAI GPT-6.2-Sol docs"}
 
-  mini54:
+  luna6:
     provider: openai
-    model: gpt-5.4-mini-2026-03-17
+    model: gpt-6-luna
     family: openai
     tier: small
-    vintage: legacy
+    vintage: current
     roles: [generator]
-    release_date: 2026-03-17
-    snapshot_date: 2026-03-17
-    release_bound: 2026-03-17
-    knowledge_cutoff: 2025-08
+    release_date: 2026-09-14
+    snapshot_date: null
+    release_bound: 2026-09-14
+    knowledge_cutoff: null
     training_cutoff: null
-    context_window: 400000
+    context_window: 1050000
     max_output_tokens: 128000
     cache_min_tokens: 1024
-    pricing_usd_per_mtok: {input: 0.75, output: 4.50, cache_read: 0.075, cache_write: 0.75}
+    pricing_usd_per_mtok: {input: 0.10, output: 0.50, cache_read: 0.005, cache_write: 0.10}
     params: {reasoning_effort: null, max_output_tokens: 16000}
-    sources: {limits_pricing: "OpenAI GPT-5.4-mini model card (2026)", knowledge_cutoff: "OpenAI GPT-5.4-mini model card (2025-08-31)"}
+    sources: {release_date: "OpenAI /v1/models", limits_pricing: "OpenAI GPT-6-Luna docs"}
 
   sonnet55:
     provider: anthropic
@@ -112,52 +105,32 @@ models:
     max_output_tokens: 128000
     cache_min_tokens: 512
     pricing_usd_per_mtok: {input: 2.00, output: 10.00, cache_read: 0.10, cache_write: 2.50}
-    params: {effort: high, max_tokens: 32000}   # streamed (>= stream threshold)
+    params: {effort: low, max_tokens: 32000}
+    sources: {release_date: "Anthropic /v1/models", training_cutoff: "Anthropic models overview"}
 
-  gpt55:
+  terra61:
     provider: openai
-    model: gpt-5.5-2026-04-23
+    model: gpt-6.1-terra
     family: openai
     tier: judge
     vintage: current
     roles: [judge, e2_blind_reader]
-    release_date: 2026-04-23
-    snapshot_date: 2026-04-23
-    release_bound: 2026-04-23
-    knowledge_cutoff: null
-    training_cutoff: null
-    context_window: 1050000    # 922k max input, 128k max output
-    max_output_tokens: 128000
-    cache_min_tokens: 1024
-    pricing_usd_per_mtok: {input: 5.00, output: 30.00, cache_read: 0.50, cache_write: 5.00}
-    params: {reasoning_effort: null, max_output_tokens: 32000}
-    sources: {limits_pricing: "OpenAI GPT-5.5 model card (2026)"}
-
-  sonnet46:
-    provider: anthropic
-    model: claude-sonnet-4-6
-    family: anthropic
-    tier: extractor
-    vintage: legacy
-    roles: [extractor, e2_classifier_fallback]
-    release_date: 2026-02-17
+    release_date: 2026-10-13
     snapshot_date: null
-    release_bound: 2026-02-17
+    release_bound: 2026-10-13
     knowledge_cutoff: null
     training_cutoff: null
-    context_window: 1000000
+    context_window: 1050000
     max_output_tokens: 128000
     cache_min_tokens: 1024
-    pricing_usd_per_mtok: {input: 3.00, output: 15.00, cache_read: 0.30, cache_write: 3.75}
-    params: {thinking: adaptive, effort: low, max_tokens: 16000}
+    pricing_usd_per_mtok: {input: 1.00, output: 5.00, cache_read: 0.05, cache_write: 1.00}
+    params: {reasoning_effort: null, max_output_tokens: 32000}
+    sources: {release_date: "OpenAI /v1/models", limits_pricing: "OpenAI GPT-6.1-Terra docs"}
 
 roles:
-  generators: [opus55, haiku45, sol62, mini54]
-  judges: [sonnet55, gpt55]
-  extractor: sonnet46
+  generators: [opus55, haiku55, sol62, luna6]
+  judges: [sonnet55, terra61]
+  extractor: haiku55
   e2_discovery: sonnet55
-  e2_blind_reader: gpt55
-  e2_classifier_fallback: sonnet46
-
-# Wave 2 de-aliasing of tier and vintage (not run in prereg-v1.0).
-wave2_candidates: [claude-haiku-5-5, claude-opus-4-5-20251101, gpt-5.2-2025-12-11, gpt-5.4-nano-2026-03-17]
+  e2_blind_reader: terra61
+  e2_classifier_fallback: haiku55

@@ -217,9 +217,10 @@ def test_full_pipeline_offline(tmp_path):
                                                            "claims.jsonl"), cfg["analysis"])
     assert g7["n_labelled"] == 48
     assert g7["human_theta1_pp"]["estimate"] == 0.0
-    assert g7["judge_accuracy"]["sonnet55:FULL"]["estimate"] == 1.0
-    assert g7["judge_accuracy"]["sonnet55:SYL"]["estimate"] == 0.5
-    assert g7["among_human_full_supported"]["gpt55"]["contradiction_rate_SYL"]["estimate"] == 0
+    j0, j1 = cfg["e1"]["judges"]
+    assert g7["judge_accuracy"][f"{j0}:FULL"]["estimate"] == 1.0
+    assert g7["judge_accuracy"][f"{j0}:SYL"]["estimate"] == 0.5
+    assert g7["among_human_full_supported"][j1]["contradiction_rate_SYL"]["estimate"] == 0
 
 
 def test_pilot_reports_only_masked_health(tmp_path):

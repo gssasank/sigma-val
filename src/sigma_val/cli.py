@@ -240,6 +240,16 @@ def cmd_run_e1(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_run_e1_batch(args: argparse.Namespace) -> int:
+    from sigma_val.batch_runner import run_e1_batch
+
+    report = run_e1_batch(
+        args.scope, cfg_path=args.config, chunk_size=args.chunk_size, poll_s=args.poll_s
+    )
+    _print_json(report)
+    return 0
+
+
 def cmd_run_local_verifiers(args: argparse.Namespace) -> int:
     from sigma_val.pipeline import run_local_verifiers
 
@@ -338,6 +348,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workers", type=int, default=None)
     p.add_argument("--config", default="configs/e1_e2.yaml")
     p.set_defaults(func=cmd_run_e1)
+
+    p = sub.add_parser("run-e1-batch", help="E1 via Anthropic & OpenAI Batch APIs (50% off)")
+    p.add_argument("--scope", choices=["pilot", "full"], default="full")
+    p.add_argument("--chunk-size", type=int, default=180)
+    p.add_argument("--poll-s", type=float, default=15.0)
+    p.add_argument("--config", default="configs/e1_e2.yaml")
+    p.set_defaults(func=cmd_run_e1_batch)
 
     p = sub.add_parser("run-local-verifiers", help="MiniCheck + DeBERTa over BM25 top-5")
     p.add_argument("--scope", choices=["pilot", "full"], required=True)

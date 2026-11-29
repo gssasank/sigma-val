@@ -632,8 +632,12 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
     sym = [j.get("symmetry_ok") for j in main]
     retry = retry_balance(main)
     failure_rows = summaries + [x for x in extractions if "attempt" in x] + main
-    failed = sum(r["status"] != "ok" for r in failure_rows)
-    fail_rate = failed / len(failure_rows) if failure_rows else 0.0
+    # Consistent with pipeline.call_failure_summary: a judge call with status == "validation_error"
+    # parsed cleanly and retains all valid sibling claims; only failed claims are dropped pairwise.
+    unusable_calls = sum(r["status"] not in ("ok", "validation_error") for r in failure_rows)
+    strict_non_ok = sum(r["status"] != "ok" for r in failure_rows)
+    fail_rate = unusable_calls / len(failure_rows) if failure_rows else 0.0
+    strict_non_ok_rate = strict_non_ok / len(failure_rows) if failure_rows else 0.0
     failures_by_arm = {arm: {
         "validation_failed": sum(r["record_status"] == "validation_failed"
                                  for j in main if j["arm"] == arm for r in j["records"]),
@@ -641,6 +645,9 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
                        for j in main if j["arm"] == arm for r in j["records"]),
         "records": sum(len(j["records"]) for j in main if j["arm"] == arm)}
         for arm in ("SYL", "FULL")}
+    total_records = sum(v["records"] for v in failures_by_arm.values())
+    lost_records = sum(v["validation_failed"] + v["missing"] for v in failures_by_arm.values())
+    record_loss_rate = lost_records / total_records if total_records else 0.0
     code = code_state()
     covs = (summary_cov, extraction_cov, judge_cov)
     checks = {
@@ -656,7 +663,8 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
         "arm_symmetry_100pct": bool(sym) and all(s is True for s in sym),
         "claim_ids_intact": not claim_problems,
         "failure_rate_within_2pct": bool(failure_rows)
-        and fail_rate <= cfg["max_failure_rate_after_retries"],
+        and fail_rate <= cfg["max_failure_rate_after_retries"]
+        and record_loss_rate <= cfg["max_failure_rate_after_retries"],
         "analysis_code_committed": code["analysis_code_clean"],
     }
     warnings = {"retry_imbalance_flagged": retry["retry_imbalance_flagged"]}
@@ -672,6 +680,8 @@ def g5_integrity(summaries: list[dict], extractions: list[dict], judgments: list
             "duplicate_calls": judge_cov["duplicates"],
             "claim_problems": claim_problems[:20], "retry_balance": retry,
             "failure_rate_after_retries": fail_rate,
+            "strict_non_ok_call_rate": strict_non_ok_rate,
+            "claim_record_loss_rate": record_loss_rate,
             "validation_failures_by_arm": failures_by_arm, "code": code}
 
 

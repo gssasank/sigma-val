@@ -22,9 +22,9 @@ retries:
   schema_or_validation: 2             # identical request re-sent on parse/schema/validator failure
 
 e1:
-  generators: [opus55, haiku45, sol62, mini54]
-  judges: [sonnet55, gpt55]
-  extractor: sonnet46
+  generators: [opus55, haiku55, sol62, luna6]
+  judges: [sonnet55, terra61]
+  extractor: haiku55
   arms: [SYL, FULL]
   evidence_label: "Evidence document"
   test_retest:
@@ -33,9 +33,9 @@ e1:
 
 e2:
   discovery: sonnet55
-  blind_reader: gpt55
-  classifier_fallback: sonnet46
-  generators: [opus55, haiku45, sol62, mini54]
+  blind_reader: terra61
+  classifier_fallback: haiku55
+  generators: [opus55, haiku55, sol62, luna6]
   arms: [A, B, C]
   max_candidates: 3
   replacements_min: 1
