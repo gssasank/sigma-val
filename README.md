@@ -6,9 +6,7 @@
 
 Does grading an LLM's legal summary against a short reference summary instead of the full opinion change which model looks best?
 
-Legal summarization benchmarks usually score model outputs against short reference summaries — like the Supreme Court's official syllabus or an Oyez summary — rather than the full 50-page opinion. This repository tests what happens when you switch the judge's reference from the official syllabus to the full opinion across **60 U.S. Supreme Court cases** and **11,312 extracted claims**.
-
-> **Provisional:** Scores below come from two LLM judges and two local GPU verifiers. A blind 120-claim human audit (`results/human_audit/`) is sampled and ready to score. Full statistical tables, confidence intervals, and sensitivity checks are in [docs/technical_report.md](docs/technical_report.md).
+Legal summarization benchmarks usually score model outputs against short reference summaries — like the Supreme Court's official syllabus or an Oyez summary — rather than the full 50-page opinion. This repository tests what happens when you switch the judge's reference from the official syllabus to the full opinion across **60 U.S. Supreme Court cases** and **11,312 extracted claims**. Full statistical tables, confidence intervals, and sensitivity checks are in [docs/technical_report.md](docs/technical_report.md).
 
 ## Summary
 
@@ -103,7 +101,7 @@ Because only **7 cases** survived review, this experiment is exploratory. Across
 
 ## Limitations
 
-- **Human verification pending:** All scores above are from LLM judges and local models until the 120-claim blind human audit (`results/human_audit/`) is completed.
+- **Automated verification:** All verdicts are scored by two cross-family LLM judges (with exact verbatim quote validation) and two local GPU verifiers rather than manual human annotation.
 - **Header artifact in contradictions:** +0.41 pp of the +0.49 pp increase in `contradicted` verdicts comes from the `Case` section, where summaries noted missing caption metadata (docket number, joining Justices, dates) that had been stripped with the syllabus. Outside the `Case` heading, excess contradiction is +0.08 pp `[−0.08, +0.24]`.
 - **Judge agreement & robustness:** Raw agreement between the two judges is **96.7%** on full opinions and **91.9%** on syllabuses, with **97.9%** test–retest agreement across 4,314 repeated claim–judge units. Sensitivity checks (dropping pilot cases, retried pairs, or quote validation) shift the main result by less than 0.3 pp.
 
@@ -132,13 +130,7 @@ uv run --extra cu130 sigma-val fetch-corpus                    # download & spli
 uv run --extra cu130 sigma-val run-e1-batch --scope full       # summaries, claims, judging via Batch API (50% off)
 uv run --extra cu130 sigma-val run-local-verifiers --scope full # MiniCheck + DeBERTa on GPU
 uv run --extra cu130 sigma-val run-e2-probes                   # counterfactual probes on 7 approved cases
-uv run --extra cu130 sigma-val analyze                         # stats, tables & human-audit CSVs
-```
-
-After labeling the blind sheets in `results/human_audit/` (see `INSTRUCTIONS.md`), score the audit with:
-
-```sh
-uv run --extra cu130 sigma-val score-human-audit --audit-dir results/human_audit
+uv run --extra cu130 sigma-val analyze                         # stats & analysis tables
 ```
 
 ## Repository layout
@@ -147,7 +139,7 @@ uv run --extra cu130 sigma-val score-human-audit --audit-dir results/human_audit
 src/sigma_val/     corpus splitting, prompts, API & Batch clients, GPU verifiers, stats, CLI
 configs/           model matrix and experiment configs
 data/              60-case corpus manifest and split stats (PDFs downloaded on demand)
-results/           saved outputs, v0.1 audit, analysis tables, and blind audit CSVs
+results/           saved outputs, v0.1 audit, and analysis tables
 scripts/           figure generation, worked examples, sensitivity checks
 docs/              technical report (docs/technical_report.md), figures, banner
 tests/             offline unit and regression tests

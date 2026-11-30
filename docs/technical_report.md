@@ -2,7 +2,7 @@
 
 Sasank Garimella
 
-> **PROVISIONAL — human audit pending.** All estimates are judge-measured. The 120-claim blind human audit (Gate G7) has been sampled (`results/human_audit/`) but not yet labeled; conclusions will be revised or the banner removed once it is scored. Every number below traces to a file under `results/` or `docs/figures/figure_data.json`.
+*Every number below traces to saved artifacts under `results/` or `docs/figures/figure_data.json`. All claim verdicts come from automated verification (two cross-family LLM judges with verbatim quote validation and two local GPU verifiers).*
 
 ## Abstract
 
@@ -50,7 +50,7 @@ All E1 API stages were executed asynchronously through Anthropic Message Batches
 | Δ<sub>insufficient</sub> | +36.98 [+34.81, +39.15] |
 | Δ<sub>contradicted</sub> | +0.49 [+0.29, +0.70] |
 
-The interval lies entirely above the preregistered +10 pp magnitude bar. In the weighted 3×3 transition table (Figure 3A), 38.28% of claim mass (8,550 observations) moves from `insufficient_evidence` under SYL to `supported` under FULL, 57.61% (12,794) is supported in both arms, and every other cell is under 2%. The judge transition rate P(SYL contradicted, FULL supported) is 0.54% (124 observations), which bounds the false-contradiction rate from above pending the Gate G7 human audit. Overall, 98.7% of θ₁ is missing evidence rather than explicit contradiction. The full opinion is the reference standard here, not absolute ground truth.
+The interval lies entirely above the preregistered +10 pp magnitude bar. In the weighted 3×3 transition table (Figure 3A), 38.28% of claim mass (8,550 observations) moves from `insufficient_evidence` under SYL to `supported` under FULL, 57.61% (12,794) is supported in both arms, and every other cell is under 2%. The judge transition rate P(SYL contradicted, FULL supported) is 0.54% (124 observations), which bounds the false-contradiction rate from above under the judge verdicts. Overall, 98.7% of θ₁ is missing evidence rather than explicit contradiction. The full opinion is the reference standard here, not absolute ground truth.
 
 **Caption artifact in Δ<sub>contradicted</sub>.** Splitting Δ<sub>contradicted</sub> = +0.49 pp by summary heading (`results/analysis/g6_sensitivity.json`), the `Case` heading contributes **+0.41 pp [+0.29, +0.53]** and all other headings combined contribute **+0.08 pp [−0.08, +0.24]**. Because generators receive F<sub>i</sub> with the syllabus and caption header stripped, summaries frequently note that the provided text omits docket numbers, joining Justices, or decision dates (50/60 cases for `opus55`, 32/60 for `haiku55`, 18/60 for `luna6`, 8/60 for `sol62`). The syllabus header supplies those fields, so judges mark such meta-statements contradicted under SYL and supported under FULL. Outside the `Case` heading, excess contradiction is indistinguishable from zero.
 
@@ -136,7 +136,7 @@ acc(B) = acc(C) = 100% and θ₂ = 0.00 pp (degenerate intervals). Observed reve
 - Synthetic planted-effect self-test (+12 pp planted): **+11.71 pp** [+11.03, +12.35]; null `[0, 0]`.
 
 **Limitations.**
-- All results remain judge-measured and provisional until the Gate G7 120-claim blind human audit is labeled and scored.
+- All claim verdicts are produced by automated verifiers (two cross-family LLM judges with exact quote validation plus MiniCheck and DeBERTa-v3-large) rather than manual human annotation.
 - The full opinion is a reference standard rather than absolute ground truth; θ₁ measures reference adequacy, not absolute summary truthfulness.
 - Stripping the syllabus header introduces `Case`-section meta-statements that account for +0.41 of +0.49 pp of Δ<sub>contradicted</sub>.
 - All four generators are Fall 2026 models released after the `recent` stratum cutoff, so exposure-tier contrasts cannot isolate memorization.

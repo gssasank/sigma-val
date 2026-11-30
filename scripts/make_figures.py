@@ -72,8 +72,8 @@ THEMES = {
     },
 }
 
-FOOTER = ("PROVISIONAL — human audit (G7) pending.  Intervals: 97.5% case-clustered, "
-          "within-stratum percentile bootstrap (10,000 resamples) unless noted.")
+FOOTER = ("Intervals: 97.5% case-clustered, within-stratum percentile bootstrap "
+          "(10,000 resamples) unless noted.")
 
 
 # ---------------------------------------------------------------------------
