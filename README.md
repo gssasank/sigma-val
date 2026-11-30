@@ -24,7 +24,7 @@ Legal summarization benchmarks usually score model outputs against short referen
 
 ## Background
 
-The first version of this project (`v0.1-hackathon`) was built at the Duke SCAI 2026 hackathon with Adelene Chong, Siddharth Bellad, Tom Sun, and Ben Wang. An audit of that prototype found three issues:
+The first version of this project (`v0.1-hackathon`) was a finalist at the Duke SCAI 2026 Hackathon, built with Adelene Chong, Siddharth Bellad, Tom Sun, and Ben Wang. An audit of that prototype found three issues:
 
 1. **Inverted NLI labels:** The prototype hardcoded `[contradiction, neutral, entailment]`, whereas the DeBERTa checkpoint uses `{0: entailment, 1: neutral, 2: contradiction}`. All 319 flagged "contradictions" were actually entailments.
 2. **Syllabus leakage:** All 19 input PDFs still included the official syllabus at the front (3.3%–19.1% of the input text).
@@ -149,4 +149,4 @@ tests/             offline unit and regression tests
 
 Code is licensed under the [MIT License](LICENSE). U.S. Supreme Court opinions and syllabuses are public domain (`17 U.S.C. § 105(a)`).
 
-Built from the Duke SCAI 2026 hackathon project (`v0.1-hackathon`) created with Adelene Chong, Siddharth Bellad, Tom Sun, and Ben Wang.
+Built from the Duke SCAI 2026 Hackathon finalist project (`v0.1-hackathon`) created with Adelene Chong, Siddharth Bellad, Tom Sun, and Ben Wang.
