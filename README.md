@@ -6,16 +6,16 @@
 
 Does grading an LLM's legal summary against a short reference summary instead of the full opinion change which model looks best?
 
-Legal summarization benchmarks usually score model outputs against short reference summaries — like the Supreme Court's official syllabus or an Oyez summary — rather than the full 50-page opinion. This repository tests what happens when you switch the judge's reference from the official syllabus to the full opinion across **60 U.S. Supreme Court cases** and **11,312 extracted claims**. Full statistical tables, confidence intervals, and sensitivity checks are in [docs/technical_report.md](docs/technical_report.md).
+Legal summarization benchmarks (such as CaseSumm or Oyez-based evals) often score model outputs against short reference summaries — like the Supreme Court's official syllabus — rather than the full 50-page opinion. This repository tests what happens when you switch the judge's reference from the official syllabus to the full opinion across **60 U.S. Supreme Court cases** and **11,312 extracted claims**. Full statistical tables, confidence intervals, and sensitivity checks are in [docs/technical_report.md](docs/technical_report.md).
 
 ## Summary
 
-- **Support drops by 37.5 percentage points under syllabus references.** Across 11,312 claims (22,254 paired claim–judge observations), summaries are **96.4%** supported against the full opinion, compared to **59.0%** against the official syllabus.
+- **Support drops by 37.5 percentage points under syllabus references.** Across 11,312 claims (22,254 paired claim–judge observations), judge-measured support is **96.4%** against the full opinion, compared to **59.0%** against the official syllabus.
 - **Almost all of the drop is missing evidence, not contradictions.** **98.7%** of the drop comes from claims marked `insufficient_evidence` because the syllabus omits the detail. Explicit contradictions rise by only **+0.49 pp** — and **+0.41 pp** of that is from stripped case headers.
-- **Syllabus grading manufactures an 11.7-point spread among nearly tied models.** Against the full opinion, all four Fall 2026 generators score within 1.1 percentage points of each other (`95.9%`–`97.0%`). Against the syllabus, they spread from `65.2%` (`gpt-6-luna`) down to `53.5%` (`claude-opus-5-5`), reversing the strong-vs-small ordering inside both labs (`gpt-6.2-sol` overtakes `gpt-6-luna` to #1; `claude-opus-5-5` overtakes `claude-haiku-5-5`).
-- **Cause:** `claude-opus-5-5` extracts far more detail from the opinion body and separate opinions (**52.4** claims/summary: 28.0 syllabus-verifiable + **23.1** opinion-only) than `gpt-6-luna` (**46.8** claims/summary: 30.6 syllabus-verifiable + **15.4** opinion-only). Because support is a percentage, extra true opinion-only claims lower a model's syllabus score.
-- **Local GPU verifiers show the same direction.** `MiniCheck-Flan-T5-Large` and `DeBERTa-v3-large` both drop by **~22–23 pp** under syllabus references.
-- **Counterfactual legal edits rarely survive manual review.** In a second experiment swapping minor record facts to test memorization, an automated pipeline passed 44 of 60 cases, but manual audit rejected 37 for legal or contextual leaks, leaving **7 clean cases** (where models followed the edited text 28/28 times).
+- **Syllabus grading manufactures an 11.7-point spread among nearly tied models.** Against the full opinion, all four Fall 2026 generators score within 1.1 percentage points of each other (`95.9%`–`97.0%`). Against the syllabus, they spread from `65.2%` (`gpt-6-luna`) down to `53.5%` (`claude-opus-5-5`), reversing the strong-vs-small ordering inside both labs.
+- **Cause:** `claude-opus-5-5` extracts far more detail from the opinion body and separate opinions (**52.4** paired claims/summary: 28.0 syllabus-verifiable + **23.1** opinion-only) than `gpt-6-luna` (**46.8** paired claims/summary: 30.6 syllabus-verifiable + **15.4** opinion-only). Because support is a percentage, extra true opinion-only claims lower a model's syllabus score.
+- **Local GPU verifiers show the same direction, not the rank flips.** `MiniCheck-Flan-T5-Large` and `DeBERTa-v3-large` both drop by **~22–23 pp** under syllabus references, though `gpt-6-luna` stays #1 in both arms under both local models.
+- **Counterfactual legal edits rarely survive semantic review.** In a second experiment swapping minor record facts to test memorization, an automated pipeline passed 44 of 60 cases, but an independent semantic review rejected 37 for legal or contextual leaks, leaving **7 clean cases** (where models followed the edited text 28/28 times).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/headline_inversion-dark.png">
@@ -53,14 +53,14 @@ This repository fixes the first two issues and directly measures the third.
 
 *Ranking comparisons are exploratory. Under FULL judging, all four models sit within 1.1 pp of each other. Within each lab, the ordering flips between SYL and FULL (`gpt-6.2-sol` over `gpt-6-luna` survives in 93.4% of 10,000 case-clustered bootstrap resamples; `claude-opus-5-5` over `claude-haiku-5-5` survives in 85.1%).*
 
-Raw claim counts per summary show why syllabus support diverges so widely when full-opinion accuracy is nearly identical:
+Raw paired claim counts per summary show why syllabus support diverges so widely when full-opinion accuracy is nearly identical (note: ~0.6–0.7 claims/summary are supported only in SYL and not FULL, so SYL-supported + FULL-only slightly exceeds FULL-supported):
 
-| Generator | Supported in syllabus | Supported only in full opinion | Unsupported in full opinion |
+| Generator | Paired claims / summary | Supported in syllabus | Supported only in full opinion |
 | --- | --- | --- | --- |
-| `claude-opus-5-5` | 28.0 | **23.1** | 1.9 |
-| `claude-haiku-5-5` | 27.1 | 19.4 | 1.9 |
-| `gpt-6-luna` | 30.6 | 15.4 | 1.6 |
-| `gpt-6.2-sol` | 23.6 | 14.5 | 1.1 |
+| `claude-opus-5-5` | 52.4 | 28.0 | **23.1** |
+| `claude-haiku-5-5` | 47.9 | 27.1 | 19.4 |
+| `gpt-6-luna` | 46.8 | 30.6 | 15.4 |
+| `gpt-6.2-sol` | 38.7 | 23.6 | 14.5 |
 
 ### Breakdown by section
 
@@ -78,7 +78,7 @@ Examples from `results/analysis/worked_examples.json`:
 
 ### Local GPU verifiers
 
-Both local verifiers show a large drop in the same direction, at roughly 60% of the LLM-judge magnitude (BM25 top-5 retrieval captures 88.1% of the passages quoted by the full-context judges):
+Both local verifiers show a large drop in the same direction, at roughly 60% of the LLM-judge magnitude (BM25 top-5 retrieval captures 88.1% of the passages quoted by the full-context judges). Neither local verifier reproduces the within-lab ranking flips (`gpt-6-luna` ranks #1 in both arms under both models):
 
 | Verifier | FULL − SYL support drop |
 | --- | --- |
@@ -90,7 +90,7 @@ Both local verifiers show a large drop in the same direction, at roughly 60% of 
 
 To test whether models follow the input document or recite memorized case facts, an automated pipeline swapped one legally immaterial record detail per opinion and verified consistency across both versions.
 
-The automated screen passed **44 of 60** cases, but manual review rejected **37**: 11 altered a legally material fact, 9 changed a party identity, 9 left contextual clues that revealed the original fact, 5 modified a hypothetical rather than record facts, and 3 used near-synonyms (e.g., `patrol-car` → `squad-car`).
+The automated screen passed **44 of 60** cases, but an independent semantic review rejected **37**: 11 altered a legally material fact, 9 changed a party identity, 9 left contextual clues that revealed the original fact, 5 modified a hypothetical rather than record facts, and 3 used near-synonyms (e.g., `patrol-car` → `squad-car`).
 
 Because only **7 cases** survived review, this experiment is exploratory. Across those 7 cases, all four generators followed the edited opinion **28/28 times (100%)** with zero observed reversions (including 0/15 on trials where the model named the original value with no document).
 
@@ -101,7 +101,7 @@ Because only **7 cases** survived review, this experiment is exploratory. Across
 
 ## Limitations
 
-- **Automated verification:** All verdicts are scored by two cross-family LLM judges (with exact verbatim quote validation) and two local GPU verifiers rather than manual human annotation.
+- **Automated verification & model overlap:** All verdicts come from automated verifiers (two cross-family LLM judges with exact verbatim quote validation plus two local GPU verifiers) rather than manual human annotation. The judges come from the same two labs as the generators, and `claude-haiku-5-5` served as both claim extractor and one of the four generators.
 - **Header artifact in contradictions:** +0.41 pp of the +0.49 pp increase in `contradicted` verdicts comes from the `Case` section, where summaries noted missing caption metadata (docket number, joining Justices, dates) that had been stripped with the syllabus. Outside the `Case` heading, excess contradiction is +0.08 pp `[−0.08, +0.24]`.
 - **Judge agreement & robustness:** Raw agreement between the two judges is **96.7%** on full opinions and **91.9%** on syllabuses, with **97.9%** test–retest agreement across 4,314 repeated claim–judge units. Sensitivity checks (dropping pilot cases, retried pairs, or quote validation) shift the main result by less than 0.3 pp.
 
